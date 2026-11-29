@@ -1,0 +1,483 @@
+/**
+ * Estilos especificos da Home oficial (`https://dula.one/`) no ecossistema Dula.One.
+ * Reutiliza tokens, `.glass`, `.hero-section`, `.stats-bar`, `.method-grid` e `.cta-banner`,
+ * mantendo `.site-header` inalterado e ampliando escala tipografica e respiro vertical na Home.
+ */
+
+/* Palco principal da Home: dobra inicial em 100svh encerrando o fundo rente a base da stats-bar */
+body[data-page="home"] .hero-section {
+  display: block;
+  min-height: auto;
+  padding: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.home-hero-stage {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-height) + clamp(1.25rem, 3.2vh, 2.75rem));
+  padding-bottom: clamp(1.25rem, 3.2vh, 2.75rem);
+}
+
+.home-hero-stage .hero-layout {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.28fr) minmax(240px, 0.72fr);
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
+}
+
+body[data-page="home"] .hero-copy {
+  gap: clamp(0.95rem, 1.7vh, 1.5rem);
+}
+
+body[data-page="home"] .hero-copy .eyebrow {
+  font-size: clamp(0.875rem, 0.98vw, 1.02rem);
+  letter-spacing: 0.16em;
+}
+
+/* Titulo principal da Home em 3 linhas equilibradas dentro da dobra de 100svh */
+.hero-title--home {
+  font-size: clamp(2.25rem, 4.15vw, 4.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+}
+
+.hero-title--home .hero-title-highlight {
+  display: inline;
+  background: linear-gradient(90deg, #b8f7ff 0%, #3ce8ff 42%, #7d96ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+body[data-page="home"] .hero-lead {
+  font-size: clamp(1.0625rem, 1.24vw, 1.28rem);
+  line-height: 1.62;
+  max-width: 58ch;
+}
+
+body[data-page="home"] .hero-cta-row {
+  margin-top: clamp(0.85rem, 2vh, 1.75rem);
+  gap: 1.05rem;
+}
+
+body[data-page="home"] .hero-cta-row .btn-primary,
+body[data-page="home"] .hero-cta-row .btn-secondary {
+  min-height: 48px;
+  padding: 0.85rem 1.55rem;
+  font-size: clamp(0.95rem, 1.04vw, 1.0625rem);
+}
+
+/* Atalho direto da Home para o funil de Servicos Rapidos em /projetos/ */
+.hero-quickwin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.hero-quickwin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-cyan-32t);
+  background: rgba(12, 11, 32, 0.52);
+  color: var(--color-cyan);
+  font-family: var(--font-title);
+  font-size: clamp(0.95rem, 1.02vw, 1.02rem);
+  font-weight: 600;
+  transition:
+    transform 160ms var(--ease-out-strong),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-quickwin-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-magenta-50t);
+    background: rgba(25, 18, 56, 0.78);
+    box-shadow: 0 0 24px rgba(0, 242, 255, 0.28);
+  }
+}
+
+/* Base da barra de indicadores alinhada rente ao limite inferior da Hero (zero sobra de fundo abaixo) */
+.home-stats-band {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+}
+
+body[data-page="home"] .stats-bar {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: clamp(1.65rem, 2.6vw, 2.35rem) clamp(1.5rem, 2.8vw, 2.5rem);
+  gap: clamp(1.35rem, 2.2vw, 2.2rem);
+}
+
+body[data-page="home"] .stat-card {
+  gap: 0.55rem;
+}
+
+body[data-page="home"] .stat-value {
+  font-size: clamp(1.65rem, 2.25vw, 2.45rem);
+  white-space: nowrap;
+}
+
+body[data-page="home"] .stat-value--text {
+  font-size: clamp(1.25rem, 1.55vw, 1.65rem);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+body[data-page="home"] .stat-label {
+  font-size: clamp(1.0625rem, 1.18vw, 1.24rem);
+}
+
+body[data-page="home"] .stat-detail {
+  font-size: clamp(0.98rem, 1.04vw, 1.08rem);
+  line-height: 1.5;
+}
+
+/* Secoes da Home com maior espacamento vertical e hierarquia tipografica ampliada */
+body[data-page="home"] .page-section {
+  padding-block: clamp(5.25rem, 8.5vw, 8.25rem);
+}
+
+body[data-page="home"] .section-header {
+  gap: 1.1rem;
+  margin-bottom: clamp(3rem, 5vw, 4.25rem);
+}
+
+body[data-page="home"] .section-title {
+  font-size: clamp(1.95rem, 3.1vw, 3.35rem);
+}
+
+body[data-page="home"] .section-subtitle {
+  font-size: clamp(1.125rem, 1.32vw, 1.38rem);
+  line-height: 1.7;
+}
+
+/* Grid de 5 cards usados em Para Todos, Servicos e Projetos Ideais */
+.home-five-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2vw, 2rem);
+}
+
+/* Grid de 4 cards usados em Experiencia que Gera Resultados */
+.home-results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.2vw, 2.2rem);
+}
+
+/* Card centralizado com icone flutuante e titulo em ciano oficial sem vazar bordas */
+.home-feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: clamp(1.75rem, 2.5vw, 2.35rem) clamp(0.95rem, 1.3vw, 1.4rem);
+  min-width: 0;
+  height: 100%;
+}
+
+.home-feature-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: clamp(68px, 5.2vw, 86px);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.home-feature-icon {
+  width: clamp(68px, 5.2vw, 86px);
+  height: clamp(68px, 5.2vw, 86px);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 242, 255, 0.25));
+}
+
+.home-feature-title {
+  font-family: var(--font-accent);
+  font-size: clamp(0.875rem, 0.94vw, 1rem);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.02em;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.home-feature-description {
+  font-size: clamp(0.95rem, 1.04vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  max-width: 28ch;
+}
+
+/* Faixa da alianca Systems + Arts / NewDreams Studio abaixo de Servicos */
+.home-alliance-strip {
+  margin-top: clamp(2.75rem, 4.2vw, 3.75rem);
+  padding: clamp(1.75rem, 2.8vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+.home-alliance-copy {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.home-alliance-text {
+  font-size: clamp(1.04rem, 1.14vw, 1.16rem);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.home-alliance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Componente de linha do tempo circular para Como Trabalhamos (5 etapas) */
+.home-process-track {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 2rem);
+}
+
+.home-process-track::before {
+  content: "";
+  position: absolute;
+  top: calc(clamp(108px, 8.6vw, 134px) / 2);
+  left: 10%;
+  right: 10%;
+  height: 0;
+  border-top: 3px dotted rgba(0, 242, 255, 0.72);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.home-process-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.home-process-orb {
+  width: clamp(108px, 8.6vw, 134px);
+  height: clamp(108px, 8.6vw, 134px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+  background-color: rgba(14, 15, 38, 0.86);
+}
+
+.home-process-icon {
+  width: clamp(54px, 4.3vw, 68px);
+  height: clamp(54px, 4.3vw, 68px);
+  object-fit: contain;
+}
+
+.home-process-number {
+  font-family: var(--font-accent);
+  font-size: clamp(1.45rem, 1.9vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+}
+
+.home-process-title {
+  font-family: var(--font-title);
+  font-size: clamp(0.95rem, 1.08vw, 1.125rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.home-process-description {
+  font-size: clamp(0.95rem, 1.02vw, 1.04rem);
+  line-height: 1.62;
+  color: var(--color-text-muted);
+  max-width: 24ch;
+}
+
+/* Cards centralizados de metricas e resultados comprovados */
+.home-result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: clamp(1.75rem, 2.5vw, 2.35rem) clamp(1.1rem, 1.6vw, 1.65rem);
+  min-width: 0;
+  height: 100%;
+}
+
+.home-result-metric {
+  font-family: var(--font-accent);
+  font-size: clamp(1.55rem, 2.15vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+}
+
+.home-result-metric--highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+}
+
+/* Cards clicaveis de Projetos Ideais para Comecarmos Juntos */
+.home-project-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.home-project-card .home-feature-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.125rem, 1.32vw, 1.35rem);
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+}
+
+.home-project-cta {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-family: var(--font-title);
+  font-size: clamp(1rem, 1.08vw, 1.08rem);
+  font-weight: 700;
+  color: var(--color-cyan);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-project-card:hover .home-project-cta {
+    color: #ff8df2;
+    transform: translateX(3px);
+  }
+}
+
+.home-section-actions {
+  margin-top: clamp(2.5rem, 3.8vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.15rem;
+}
+
+body[data-page="home"] .cta-banner {
+  padding: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+/* Responsividade dedicada para Hero e grids da Home */
+@media (max-width: 1280px) {
+  .home-five-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-hero-stage {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 2.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .home-hero-stage .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-process-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+
+  .home-process-track::before {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-five-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .home-process-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero-stage {
+    padding-top: calc(var(--header-height) + 1.5rem);
+    padding-bottom: 2.25rem;
+  }
+
+  .home-five-grid,
+  .home-results-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-alliance-actions {
+    width: 100%;
+  }
+
+  .home-alliance-actions .btn-primary,
+  .home-alliance-actions .btn-secondary,
+  .home-section-actions .btn-primary,
+  .home-section-actions .btn-secondary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-process-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

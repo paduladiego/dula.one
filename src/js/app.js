@@ -1,0 +1,129 @@
+/**
+ * Composition Root da aplicacao cliente `Dula.One` (`https://dula.one/projetos`).
+ *
+ * Responsabilidade: resolver o idioma pela rota (`/projetos/`, `/projetos/en/`,
+ * `/projetos/es/`), instanciar e conectar `EventBus`, `DomSanitizer`, `I18nService`,
+ * gestao LGPD (`ConsentManager`) e telemetria pos-LCP (`TelemetryService` GA4/Clarity),
+ * repositorios estruturais, navegacao, portfolio, modal `<dialog>`, animacoes
+ * e funil B2B de Servicos Rapidos por injecao explicita de dependencias.
+ */
+
+import { EventBus } from './core/EventBus.js';
+import { DomSanitizer } from './core/DomSanitizer.js';
+import { I18nService } from './i18n/I18nService.js';
+import { BrandRepository } from './data/BrandRepository.js';
+import { QuickWinsRepository } from './data/QuickWinsRepository.js';
+import { PortfolioRepository } from './data/PortfolioRepository.js';
+import { PortfolioQueryService } from './portfolio/PortfolioQueryService.js';
+import { CaseDialogController } from './portfolio/CaseDialogController.js';
+import { PortfolioCatalogView } from './portfolio/PortfolioCatalogView.js';
+import { HeaderController } from './navigation/HeaderController.js';
+import { CounterAnimator } from './effects/CounterAnimator.js';
+import { QuickWinFunnelController } from './funnel/QuickWinFunnelController.js';
+import { ConsentManager } from './telemetry/ConsentManager.js';
+import { TelemetryService } from './telemetry/TelemetryService.js';
+
+/**
+ * Inicializa todos os modulos da aplicacao de forma desacoplada e segura.
+ *
+ * @returns {Promise<void>}
+ */
+async function bootstrapApplication() {
+  const eventBus = new EventBus();
+  const domSanitizer = new DomSanitizer();
+
+  const resolvedLocale = I18nService.resolveLocaleFromPath(window.location.pathname);
+  const activeLocale = document.documentElement.getAttribute('lang') || resolvedLocale;
+
+  const { dictionary, fallbackDictionary } = await I18nService.loadWithFallback(activeLocale);
+
+  const i18nService = new I18nService({
+    locale: activeLocale,
+    dictionary,
+    fallbackDictionary,
+  });
+  i18nService.applyDocumentMetadata(document);
+  i18nService.applyToDocument(document, domSanitizer);
+
+  const brandRepository = new BrandRepository({ domSanitizer });
+  const brandConfig = brandRepository.getConfig();
+  const quickWinsRepository = new QuickWinsRepository();
+  const portfolioRepository = new PortfolioRepository();
+  const queryService = new PortfolioQueryService();
+
+  const consentManager = new ConsentManager({
+    eventBus,
+    root: document,
+    windowObj: window,
+  });
+
+  const telemetryService = new TelemetryService({
+    ga4MeasurementId: brandConfig.telemetry.ga4MeasurementId,
+    clarityProjectId: brandConfig.telemetry.clarityProjectId,
+    consentManager,
+    i18nService,
+    eventBus,
+    documentObj: document,
+    windowObj: window,
+  });
+
+  // Inicializa Consent Mode v2 (`denied` por padrao) e assinaturas no EventBus antes do funil/catalogo
+  telemetryService.init();
+  consentManager.init();
+
+  const headerController = new HeaderController({
+    toggleButton: document.querySelector('[data-nav-toggle]'),
+    navMenu: document.getElementById('primary-navigation'),
+    i18nService,
+    eventBus,
+    root: document,
+    locationObj: window.location,
+  });
+  headerController.init();
+
+  const counterAnimator = new CounterAnimator({ root: document });
+  counterAnimator.init();
+
+  const catalogGrid = document.querySelector('[data-portfolio-grid]');
+  const dialogElement = document.getElementById('case-detail-dialog');
+  let portfolioView = null;
+
+  if (catalogGrid && dialogElement) {
+    const dialogController = new CaseDialogController({
+      dialogElement,
+      domSanitizer,
+      i18nService,
+      brandRepository,
+      eventBus,
+    });
+    dialogController.init();
+
+    portfolioView = new PortfolioCatalogView({
+      portfolioRepository,
+      queryService,
+      i18nService,
+      domSanitizer,
+      dialogController,
+      eventBus,
+      root: document,
+    });
+    portfolioView.init();
+  }
+
+  if (document.getElementById('diagnostico-rapido')) {
+    const funnelController = new QuickWinFunnelController({
+      quickWinsRepository,
+      brandRepository,
+      i18nService,
+      eventBus,
+      portfolioView,
+      root: document,
+      locationObj: window.location,
+    });
+    funnelController.init();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  bootstrapApplication();
+});

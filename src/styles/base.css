@@ -1,0 +1,185 @@
+/**
+ * Reset moderno, regras mobile-native, acessibilidade de foco, barra de rolagem
+ * neon e suporte integral a `prefers-reduced-motion`.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-void);
+  background-image:
+    radial-gradient(circle at 82% 12%, rgba(103, 61, 230, 0.26), transparent 34rem),
+    radial-gradient(circle at 14% 28%, rgba(0, 242, 255, 0.12), transparent 28rem),
+    url("../assets/backgrounds/bg-loop.webp");
+  background-size: cover;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  overflow-x: clip;
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+/* Scrollbar customizada fiel ao site WordPress em producao */
+::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(120deg, #00f2ff 0%, #673de6 52%, #ff00e5 100%);
+  border-radius: 0.8rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-magenta);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--color-text);
+}
+
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Regras mobile-native: resposta imediata ao toque e sem auto-zoom em inputs no iOS */
+button,
+a,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+.btn-primary,
+.btn-secondary,
+.filter-chip {
+  font-family: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+/* Foco acessivel imediato e de alto contraste */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+/* Link de salto rapido para navegacao via teclado */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-cyan);
+  color: var(--color-dark);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1rem;
+  transform: translateY(-200%);
+  transition: transform 160ms var(--ease-out-strong);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--color-magenta);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* View Transitions mantem os elementos fora do grupo interativos durante filtragem */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

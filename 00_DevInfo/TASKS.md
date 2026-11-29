@@ -1,0 +1,185 @@
+# Controle de Progresso e Tarefas — `dula.one` e `dula.one/projetos`
+
+> **Regra Operacional `PT-BR First` + Fallback Automático:** Toda nova página, seção ou ajuste é construído e validado primeiro **100% em `PT-BR`**, deixando o fechamento das traduções `EN` e `ES` para depois que o site inteiro (incluindo a nova Home e o toque final unificado de animações, performance e acessibilidade) estiver pronto. Na ausência de idioma ou chave em `en.json`/`es.json`, o sistema exibe automaticamente o original em `pt-BR.json`.
+
+## Resumo de Progresso
+
+| Milestone | Foco Principal | Status | Progresso |
+| :--- | :--- | :--- | :--- |
+| **Milestone 1** | Limpeza do Workspace, Governança e Ambiente Base | Done | `4 / 4` |
+| **Milestone 2** | Mapeamento de Assets Reais e Alinhamento de Conteúdo | Done | `3 / 3` |
+| **Milestone 3** | Sistema Visual (`.glass`, Tokens WordPress e Layout Base) | Done | `3 / 3` |
+| **Milestone 4** | Catálogo Inicial de Serviços, Portfólio e Modal de Cases | Done | `4 / 4` |
+| **Milestone 5** | Base Visual, Widescreen, Fontes, Zero Inline CSS e Estrutura de Serviços Rápidos | Done | `6 / 6` |
+| **Milestone 6** | NDA Zero-Leak, Novos Projetos e Arquitetura OOP em `src/js/` já `i18n-ready` | Done | `6 / 6` |
+| **Milestone 7** | Estrutura Multi-Idioma (`/projetos/`, `/en/`, `/es/`), Pré-Renderização, SEO/GEO e Fallback `PT-BR` | Done | `4 / 4` |
+| **Milestone 8** | LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity) | Done | `3 / 3` |
+| **Milestone 9** | Replicação da Home (`https://dula.one/`) 100% em `PT-BR` na Arquitetura Compartilhada | Done | `4 / 4` |
+| **Milestone 10** | Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA | Pending | `0 / 4` |
+| **Milestone 11** | Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR` | Pending | `0 / 2` |
+| **Milestone 12** | Guia Interno de Prospecção B2B e Campanha Comercial | Pending | `0 / 1` entrega técnica |
+| **Milestone 13** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | Pending | `0 / 3` |
+
+---
+
+## Milestone 1 — Limpeza do Workspace, Governança e Ambiente Base
+
+- [x] **Finalizar a remoção de resíduos legados na raiz do projeto**
+  - *Critério de pronto:* Diretório raiz livre de pastas de dependências antigas não utilizadas e contendo apenas a fundação limpa do novo projeto.
+- [x] **Validar a documentação arquitetural e de navegação do projeto**
+  - *Critério de pronto:* Documentos de infraestrutura, especificação visual da página, mapa de arquivos, plano estratégico e guia inicial criados e revisados.
+- [x] **Validar o script nativo de empacotamento e limpeza da distribuição**
+  - *Critério de pronto:* Limpeza automatizada da pasta de distribuição executada e confirmada sem erros.
+- [x] **Inventariar os arquivos visuais de referência salvos na pasta de documentação**
+  - *Critério de pronto:* Lista real de imagens, fundos e logotipos do site em produção mapeada e registrada no mapa de arquivos.
+
+---
+
+## Milestone 2 — Mapeamento de Assets Reais e Alinhamento de Conteúdo
+
+- [x] **Definir números oficiais, canal principal de WhatsApp e formato de localização**
+  - *Critério de pronto:* Confirmação sobre quais métricas unificadas, telefone comercial e formato de cidade/estado serão exibidos na página pública.
+- [x] **Aprovar a curadoria em dois níveis dos projetos realizados**
+  - *Critério de pronto:* Lista de cases âncora em destaque e categorias do catálogo completo validada de acordo com o dossiê institucional.
+- [x] **Organizar os ativos visuais de produção na estrutura de código-fonte**
+  - *Critério de pronto:* Logotipos, fundos espaciais e ícones oficiais copiados para a pasta de ativos da aplicação com proporções e pesos adequados.
+
+---
+
+## Milestone 3 — Sistema Visual (`.glass`, Tokens WordPress e Layout Base)
+
+- [x] **Implementar os tokens de design e tipografia fiéis ao site principal**
+  - *Critério de pronto:* Paleta neon ciano/roxo/magenta, fontes oficiais, barra de rolagem customizada e filete divisor laser funcionando com contraste legível.
+- [x] **Construir cabeçalho fixo, dobra principal (Hero) e barra de indicadores**
+  - *Critério de pronto:* Primeira tela ajustada para desktop, tablet e celular com superfícies translúcidas desfocadas revelando o fundo cósmico do Hero.
+- [x] **Estruturar as seções do Método Dula.One, Liderança, chamada final e rodapé**
+  - *Critério de pronto:* Fluxo completo da página navegável por teclado e toque, respeitando espaçamentos e estética translúcida do site em produção.
+
+---
+
+## Milestone 4 — Catálogo Inicial de Serviços, Portfólio e Modal de Cases
+
+- [x] **Implementar a vitrine dos 6 pilares de serviços com atalho comercial contextual**
+  - *Critério de pronto:* Todos os seis pilares do dossiê apresentados com entregáveis claros, benefícios diretos e botão de solicitação direcionando para atendimento.
+- [x] **Construir a seção de Cases Âncora com indicadores de impacto real**
+  - *Critério de pronto:* Destaques industriais e de sistemas exibindo desafio, solução e resultados mensuráveis sem uso de textos fictícios.
+- [x] **Desenvolver o catálogo completo de projetos com filtragem instantânea por categoria**
+  - *Critério de pronto:* Filtros por área de atuação funcionando sem recarregamento de página, com transições suaves e contagem atualizada.
+- [x] **Implementar o modal nativo de ficha técnica detalhada para cada projeto**
+  - *Critério de pronto:* Abertura e fechamento fluídos pelo clique, botão fechar, clique externo e tecla Escape, mantendo o foco acessível.
+
+---
+
+## Milestone 5 — Base Visual, Widescreen, Fontes, Zero Inline CSS e Estrutura de Serviços Rápidos
+
+- [x] **Issue 5.1 — Expandir a largura útil lateral da página para monitores amplos**
+  - *Critério de pronto:* Container principal e grades aproveitando confortavelmente telas Full HD e superiores (até 1680px / 88%–90% da tela) sem espremer o painel lateral do Hero nem as quatro colunas da barra de indicadores.
+- [x] **Issue 5.2 — Recalibrar toda a escala de fontes e contrastes para leitura confortável ao olho humano**
+  - *Critério de pronto:* Descrições do Hero, textos da barra de indicadores, resumos de cards, entregáveis e rodapé com mínimo real de 16px a 18px e selos técnicos nunca inferiores a 14px, com leitura nítida sem forçar a vista sobre o fundo translúcido.
+- [x] **Issue 5.3 — Eliminar estilos inline do HTML e consolidar componentes e modificadores CSS reutilizáveis**
+  - *Critério de pronto:* Documento principal inteiramente livre de atributos de estilo embutidos nas tags, com alinhamentos de títulos, pilhas de layout e listas de entregáveis extraídos para classes semânticas reutilizáveis e prontas para política estrita de segurança.
+- [x] **Issue 5.4 — Padronizar a grafia bicolor oficial da marca parceira NewDreams em toda a interface**
+  - *Critério de pronto:* Toda ocorrência visual de NewDreams exibindo obrigatoriamente "New" em ciano oficial (#00d4ff) e "Dreams" em magenta oficial (#ff245c) por meio de componente reutilizável no HTML, nos cartões dinâmicos, no modal e nos três idiomas.
+- [x] **Issue 5.5 — Construir o esqueleto HTML/CSS de Serviços Rápidos (`#servicos-rapidos`) e o espaço da barra LGPD**
+  - *Critério de pronto:* Atalho "Preciso de um site para meu negócio" visível na primeira dobra levando à seção Serviços Rápidos (Página Express com exemplo e entregáveis, painel administrativo para catálogo ou pedidos, automação de rotina e saneamento de cadastros, sem preços fixos na tela), bloco do diagnóstico em até três cliques e estrutura visual da barra discreta de consentimento em estilo vidro integrados antes do JavaScript e das traduções.
+- [x] **Issue 5.6 — Criar trava automatizada contra regressão de estilos inline, micro-fontes e marca parceira**
+  - *Critério de pronto:* Teste automatizado ativo falhando imediatamente caso qualquer estilo inline, fonte abaixo do piso mínimo ou ocorrência despadronizada de NewDreams seja introduzida em futuras manutenções.
+
+---
+
+## Milestone 6 — NDA Zero-Leak, Novos Projetos e Arquitetura OOP em `src/js/` já `i18n-ready`
+
+- [x] **Issue 6.1 — Sanitizar integralmente empresas sob NDA, ocultar empregadores prévios, adicionar novos projetos autorizados e ativar trava anti-vazamento**
+  - *Critério de pronto:* Zero menção a Alpha Color, Nals, Syphra ou JJJ Air Software (NDA ativo) e ocultação nominal de Dexco e Puket (IMB Têxtil) preservando os cases industriais e indicadores do Hero como experiência da liderança, com atualização do link oficial da NewDreams Studio™ (`newdreams.studio`) e inclusão de `somosoranges.com.br`, `iinoc.com`, Aya Collection (Pedido Fácil) e Rosimere Pereira (em desenvolvimento), validados por teste automatizado bloqueando vazamentos em todo o código-fonte.
+- [x] **Issue 6.2 — Criar núcleo base (`core`), repositórios estruturais (`data`), dicionário-mestre `pt-BR.json` e chaves `data-i18n` em 100% do HTML**
+  - *Critério de pronto:* Barramento de eventos, higienizador seguro de DOM (com formatação segura de NewDreams) e repositórios de marca, serviços, portfólio e serviços rápidos guardando apenas IDs, URLs e métricas numéricas compartilhadas, enquanto 100% dos textos e atributos acessíveis da página (incluindo Serviços Rápidos, diagnóstico e barra LGPD) já consomem chaves semânticas em inglês ligadas ao arquivo `pt-BR.json`.
+- [x] **Issue 6.3 — Refatorar portfólio (`portfolio`) e navegação (`navigation`) em classes OOP com separação CQS**
+  - *Critério de pronto:* Serviço puro de consultas isolado das classes de visualização do catálogo, controlador do modal nativo de ficha técnica e controlador do cabeçalho/menu móvel, já operando sobre o serviço base de idiomas sem textos fixos no código JavaScript.
+- [x] **Issue 6.4 — Implementar o controlador do funil B2B e diagnóstico em até três cliques (`funnel`)**
+  - *Critério de pronto:* Cada oferta rápida possui um valor estável de `foco` (como `?foco=express-page`) que destaca a oferta e os cases autorizados pertinentes, com fallback padrão para valores desconhecidos; no celular e desktop, o visitante escolhe a necessidade, indica a urgência e abre o WhatsApp em até três cliques com mensagem editável, emitindo eventos no barramento interno.
+- [x] **Issue 6.5 — Unificar inicialização em `app.js` e remover a pasta legada de scripts**
+  - *Critério de pronto:* Ponto único de composição conectando todas as camadas por injeção explícita de dependências, com remoção definitiva da pasta antiga `src/scripts/`.
+- [x] **Issue 6.6 — Sincronizar documentação técnica e mapa de arquivos com a nova estrutura `src/js/`**
+  - *Critério de pronto:* Documentos arquiteturais e mapa de arquivos refletindo fielmente os novos diretórios por assunto, o contrato de traduções em JSON e a camada de funil.
+
+---
+
+## Milestone 7 — Estrutura Multi-Idioma (`/projetos/`, `/en/`, `/es/`), Pré-Renderização, SEO/GEO e Fallback `PT-BR`
+
+- [x] **Issue 7.1 — Criar dicionários base `en.json` e `es.json` com trava de paridade e fallback automático para `pt-BR`**
+  - *Critério de pronto:* `pt-BR.json`, `en.json` e `es.json` estruturados em paridade para a vitrine de `/projetos/`, com motor cliente e pré-renderizador configurados para herdar automaticamente o original `pt-BR.json` sempre que um idioma ou chave nova ainda não estiver traduzida.
+- [x] **Issue 7.2 — Concluir o serviço de idiomas e o seletor visual `PT | EN | ES` no cabeçalho**
+  - *Critério de pronto:* O seletor abre a rota equivalente no idioma escolhido conservando o parâmetro `foco` quando presente, atualizando idioma do documento, título da aba, metadados e mensagens de atendimento sem recarregamentos quebrados.
+- [x] **Issue 7.3 — Habilitar pré-renderização multi-idioma compartilhada no servidor local e no empacotador**
+  - *Critério de pronto:* O servidor de desenvolvimento e o empacotador usam o mesmo motor sobre os dicionários JSON para entregar `/projetos/`, `/projetos/en/` e `/projetos/es/`; com JavaScript desativado, o HTML inicial já exibe título, oferta e link de WhatsApp no idioma da rota (ou fallback `pt-BR`). A geração de `00_Dist/` continua bloqueada até autorização na Milestone 13.
+- [x] **Issue 7.4 — Configurar SEO internacional (`hreflang`, `canonical`, Open Graph) e dados estruturados SEO/GEO**
+  - *Critério de pronto:* Marcações canônicas, alternativas entre Português, Inglês e Espanhol e metadados estruturados JSON-LD localizados descrevendo organização, serviços, serviços rápidos, liderança e catálogo para buscadores tradicionais e motores de inteligência artificial.
+
+---
+
+## Milestone 8 — LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity)
+
+- [x] **Issue 8.1 — Implementar gestor de consentimento LGPD não-bloqueante e revogável (`ConsentManager`)**
+  - *Critério de pronto:* Barra discreta em estilo vidro localizada permitindo aceitar ou recusar métricas analíticas, inicializando armazenamento analítico como negado por padrão (Consent Mode v2), sem bloquear a leitura e com opção permanente no rodapé para alterar ou revogar a escolha.
+- [x] **Issue 8.2 — Integrar Google Analytics 4 (`G-LZFS6811MH`) e Microsoft Clarity (`xnmi1497iy`) sem impacto no carregamento inicial**
+  - *Critério de pronto:* Ambos os serviços respeitam estritamente o consentimento LGPD e só são carregados após a pintura crítica inicial da página, sem gravar cookies analíticos antes do aceite.
+- [x] **Issue 8.3 — Assinar eventos de idioma, portfólio e funil B2B no barramento para medição completa**
+  - *Critério de pronto:* GA4 e Clarity registram automaticamente o idioma ativo (`/projetos/`, `/en/`, `/es/`), campanhas `?foco=...`, filtros aplicados, abertura de cases e cliques do diagnóstico para WhatsApp sem precisar alterar outros módulos.
+
+---
+
+## Milestone 9 — Replicação da Home (`https://dula.one/`) 100% em `PT-BR` na Arquitetura Compartilhada
+
+- [x] **Issue 9.1 — Mapear integralmente seções, narrativa e ativos oficiais da Home atual (`https://dula.one/`)**
+  - *Critério de pronto:* Inventário fiel da Home em produção (Hero, barra de indicadores institucionais, Para Quem a Dula.One Existe, Serviços, Resultados, ponte direta para Serviços Rápidos e Portfólio em `/projetos/`, e Rodapé) reaproveitando os ativos oficiais já salvos no repositório, livre de WordPress/Elementor e em conformidade total com NDA Zero-Leak, ocultação nominal de empregadores prévios e grafia bicolor NewDreams.
+- [x] **Issue 9.2 — Construir o documento HTML/CSS da nova Home (`src/home.html` + `src/styles/home.css`) em `PT-BR`**
+  - *Critério de pronto:* Nova Home estruturada em HTML5 semântico compartilhando tokens, superfícies `.glass`, escala tipográfica ergonômica widescreen e cabeçalho/rodapé unificados com `/projetos/`, sem qualquer atributo de estilo inline e sem duplicar regras CSS.
+- [x] **Issue 9.3 — Registrar 100% das chaves da Home em `pt-BR.json` e habilitar pré-renderização com fallback `PT-BR` nas rotas `/`, `/en/` e `/es/`**
+  - *Critério de pronto:* Todo o conteúdo textual e atributos acessíveis da Home adicionados exclusivamente ao dicionário-mestre `pt-BR.json` primeiro, enquanto o pré-renderizador compartilhado entrega `/` em Português e atende `/en/` e `/es/` herdando automaticamente `pt-BR` por fallback até a Milestone 11.
+- [x] **Issue 9.4 — Conectar a Home ao `app.js`, LGPD, GA4/Clarity, SEO/GEO e navegação fluida para `/projetos/`**
+  - *Critério de pronto:* Menu móvel, contadores, banner LGPD, GA4 (`G-LZFS6811MH`), Clarity (`xnmi1497iy`), `hreflang`, `canonical`, Open Graph e JSON-LD ativos na Home com transição clara para `/projetos/` e `/projetos/?foco=express-page`.
+
+---
+
+## Milestone 10 — Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA
+
+- [ ] **Issue 10.1 — Implementar animações e micro-interações GPU estilo `reactbits.dev` em toda a aplicação**
+  - *Critério de pronto:* Efeitos compartilhados leves em GPU (`SpotlightCard`, `ShinyText`, `GlareHover`) sobre os cartões da Home e de `/projetos/`, efeito luminoso progressivo da esquerda para a direita percorrendo o pontilhado da trilha de *Como Trabalhamos* (iluminando sequencialmente as etapas `01` a `05`), somados às animações imersivas da Home em Canvas/GPU (fundo cósmico estilo Aurora/Particles/Beams, entrada cinética BlurText/SplitText sem atrasar o LCP e micro-atração sutil nos CTAs em desktop), restritos a ponteiro fino onde aplicável e respeitando integralmente `prefers-reduced-motion`.
+- [ ] **Issue 10.2 — Otimizar fontes, ativos críticos e Core Web Vitals (LCP, CLS e INP) em Home e `/projetos/`**
+  - *Critério de pronto:* Estratégia única de carregamento de fontes, dimensões explícitas, prioridades críticas e interatividade validada sobre as duas páginas já completas com animações GPU e telemetria, garantindo zero salto de layout e resposta imediata em filtros e no diagnóstico.
+- [ ] **Issue 10.3 — Validar orçamento de peso e fluidez em dispositivos móveis**
+  - *Critério de pronto:* Conjunto total de scripts próprios mantido enxuto em todo o ecossistema sem dependências externas pesadas, com rolagem e toque suaves em smartphones.
+- [ ] **Issue 10.4 — Auditar acessibilidade completa por teclado, leitores de tela e contraste (WCAG 2.2 AA) nas duas páginas**
+  - *Critério de pronto:* Ordem lógica de foco, anúncios `aria-live`, hierarquia de títulos, contraste sobre vidro e fundo animado e alvos de toque mínimos aprovados simultaneamente na Home e em `/projetos/`.
+
+---
+
+## Milestone 11 — Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR`
+
+- [ ] **Issue 11.1 — Traduzir 100% da Home e sincronizar revisões finais em `en.json` e `es.json`**
+  - *Critério de pronto:* Com todas as telas, textos e ajustes finais congelados em `pt-BR.json`, os dicionários `en.json` e `es.json` recebem a tradução completa de 100% do site (Home + `/projetos/`) sem chaves pendentes nem fallback residual, mantendo NDA Zero-Leak, `Dula.One`, `NewDreams` bicolor e zero preços fixos.
+- [ ] **Issue 11.2 — Validar paridade 100%, pré-renderização estática e SEO/GEO completo nas 6 rotas**
+  - *Critério de pronto:* Teste automatizado aprovando paridade total entre `pt-BR.json`, `en.json` e `es.json` e confirmando títulos, metadados `hreflang`, `canonical`, Open Graph e JSON-LD localizados em `/`, `/en/`, `/es/`, `/projetos/`, `/projetos/en/` e `/projetos/es/` mesmo com JavaScript desativado.
+
+---
+
+## Milestone 12 — Guia Interno de Prospecção B2B e Campanha Comercial
+
+- [ ] **Issue 12.1 — Preparar o guia interno de prospecção B2B**
+  - *Critério de pronto:* O guia em `00_DevInfo/` associa cada oferta rápida a um perfil de empresa, um sinal observável de necessidade, uma abordagem curta e um link de campanha `?foco=...` (exemplo para Página Express: comércio local que divulga pelo Instagram e precisa reunir serviços e pedidos de orçamento em um único endereço).
+
+### Meta comercial — pós-publicação (acompanhamento próprio)
+
+- [ ] **Issue 12.2 — Enviar 60 abordagens B2B, realizar 10 reuniões de diagnóstico e fechar 2 a 3 contratos de serviço rápido com entrada de 50% recebida à vista**
+  - *Critério de pronto:* O controle interno registra, por empresa, oferta, etapa e próximo contato, distinguindo abordagem enviada, reunião realizada, contrato assinado e entrada recebida. A campanha usa os links publicados e corre em paralelo, sem bloquear a Milestone 13.
+
+---
+
+## Milestone 13 — Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/`
+
+- [ ] **Issue 13.1 — Consolidar e validar a suíte completa de testes automatizados (Home + `/projetos/` nos 3 idiomas)**
+  - *Critério de pronto:* Todos os testes automatizados aprovados cobrindo consultas OOP, bloqueio NDA e ocultação nominal de empregadores, paridade 100% em três idiomas, fallback, modo funil, LGPD, ausência de estilos inline, piso tipográfico e integridade de links.
+- [ ] **Issue 13.2 — Homologar todas as 6 rotas e fluxos interativos em navegador nas 5 resoluções**
+  - *Critério de pronto:* Verificação completa em desktop, tablet e celular na Home (`/`, `/en/`, `/es/`), em `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`), nos links de campanha `?foco=...`, no diagnóstico de WhatsApp e no banner LGPD, sem erros de console, falhas de rede ou estouro horizontal.
+- [ ] **Issue 13.3 — Gerar o pacote final `00_Dist/` somente após comando explícito do usuário**
+  - *Critério de pronto:* Execução autorizada gerando as versões estáticas otimizadas da Home e de `/projetos/` em Português, Inglês e Espanhol com regras de segurança prontas para publicação na hospedagem.

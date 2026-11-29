@@ -1,0 +1,855 @@
+{
+  "meta": {
+    "title": "Services & Project Portfolio | Dula.One (dula.one)",
+    "description": "Explore Dula.One's 6 service pillars and 29 real projects across Industrial Engineering, SAP S/4HANA, Python/RPA & AI Automation, Web Systems, UX/UI, and 3D.",
+    "ogTitle": "Services & Project Portfolio | Dula.One",
+    "ogDescription": "Industrial Engineering, Software, RPA/AI Automation, and Design integrated: R$ 2B+ in CAPEX governance, up to 88% faster inventory counts, and custom systems."
+  },
+  "header": {
+    "skipLink": "Skip to main content",
+    "brandAria": "Dula.One — Back to home page",
+    "brandAlt": "Dula.One",
+    "navAria": "Projects page navigation",
+    "langSwitcherAria": "Select page language",
+    "nav": {
+      "home": "Home",
+      "quickWins": "Quick Wins",
+      "services": "Services",
+      "featuredCases": "Impact Cases",
+      "catalog": "Portfolio",
+      "method": "Method",
+      "leadership": "Leadership"
+    },
+    "cta": "Request Diagnostic",
+    "waMessage": "Hi Dula.One! I visited dula.one/projetos/en/ and would like to request an operational or digital diagnostic.",
+    "menuToggleAria": "Open navigation menu"
+  },
+  "hero": {
+    "eyebrow": "Service Offerings & Proven Portfolio",
+    "titlePrefix": "Engineering, Software, and Design integrated to turn ",
+    "titleHighlight": "operations and ideas into reality.",
+    "lead": "Process consulting (BPMN & Master Data), intelligent automation (Python/RPA & AI), custom web systems, UX/UI, and industrial governance — real deliveries connecting shop floor, controllership, and digital products.",
+    "ctaPrimary": "Talk to a Specialist",
+    "waMessage": "Hi Dula.One! I came from dula.one/projetos/en/ and want to discuss a project.",
+    "ctaSecondary": "View Impact Cases & Deliveries",
+    "quickWinBadge": "Express",
+    "quickWinText": "I need a website for my business →",
+    "showcaseAria": "Shortcuts by expertise area",
+    "showcaseTitle": "Systems + Arts Edge",
+    "showcaseDesc": "Analytical precision from industrial engineering combined with software architecture and visual clarity in one unified workflow.",
+    "deliverySingular": "{count} delivery",
+    "deliveryPlural": "{count} deliveries",
+    "domains": {
+      "industrial": "Industry, SAP & PMO",
+      "systems-rpa": "Systems, SaaS & RPA",
+      "web-ux": "Websites & UX/UI",
+      "3d-ai-lab": "3D, Editorial & AI"
+    },
+    "statsAria": "Auditable Dula.One track record indicators",
+    "stats": {
+      "experience-years": {
+        "prefix": "+",
+        "suffix": " yrs",
+        "label": "Integrated Experience",
+        "detail": "Industrial engineering, project management, software, and design"
+      },
+      "capex-governance": {
+        "prefix": "R$ ",
+        "suffix": "B+",
+        "label": "CAPEX Governance",
+        "detail": "Industrial investment portfolio managed across leadership projects"
+      },
+      "inventory-efficiency": {
+        "prefix": "Up to ",
+        "suffix": "%",
+        "label": "Less Inventory Time",
+        "detail": "Integrated SAP S/4HANA + Cloud projects across multiple plants"
+      },
+      "rpa-productivity": {
+        "prefix": "+",
+        "suffix": "h/mo",
+        "label": "Saved via RPA",
+        "detail": "Python automation projects cutting 6-hour cycles down to 20 minutes"
+      }
+    }
+  },
+  "quickWins": {
+    "eyebrow": "Lean Deliveries & Fast Execution",
+    "title": "Dula.One Quick-Win Services",
+    "subtitle": "Fixed-scope, objective solutions to move your operation out of improvisation in days — from an Express Page for local businesses to critical workflow automation or master data cleanup.",
+    "proposalNoteStandard": "Pricing and timeline defined in the proposal.",
+    "offers": {
+      "express-page": {
+        "code": "Entry Offer · Express Page",
+        "title": "Express Page for Small Businesses",
+        "summary": "Ideal for local businesses and service providers currently promoting only on Instagram who need a fast dedicated address to present services, service area, and capture WhatsApp quote requests.",
+        "exampleLabel": "Practical Structure Example",
+        "exampleBody": "Clear above-the-fold offer + service list and coverage region + visual proof of deliveries + direct WhatsApp quote button. Your business supplies copy and photos and receives 1 focused revision round on a reusable structure.",
+        "proposalNote": "Pricing and timeline defined in the proposal based on provided content and project urgency.",
+        "deliverables": [
+          "Clear presentation of services, differentiators, and service area",
+          "Direct WhatsApp quote request button and conversion flow",
+          "Fast mobile-first responsive layout ready for Google search",
+          "Client-supplied content + 1 objective revision round"
+        ],
+        "selectBtn": "Select Express Page",
+        "directWaBtn": "Request Quote on WhatsApp",
+        "directWaMessage": "Hello! I saw the Express Page offer at dula.one/projetos/en/ and would like a proposal for my business."
+      },
+      "admin-panel": {
+        "code": "Quick Win · Full Ownership",
+        "title": "System + Admin Panel",
+        "summary": "Lean management dashboard enabling your team to update product catalogs, orders, or bookings independently without paying recurring fees for rigid third-party tools.",
+        "deliverables": [
+          "Dynamic catalog or streamlined order workflow live in production",
+          "Secure admin panel to edit items, statuses, and operational records"
+        ],
+        "selectBtn": "Build Diagnostic →"
+      },
+      "rpa-automation": {
+        "code": "Quick Win · Productivity",
+        "title": "Critical Workflow Automation",
+        "summary": "Rapid replacement of manual spreadsheets, repetitive reconciliations, or cross-system data entry with an auditable Python bot that completes the routine in minutes.",
+        "deliverables": [
+          "Elimination of human error in recurring back-office tasks",
+          "Automated execution with structured output and verifiable logs"
+        ],
+        "selectBtn": "Build Diagnostic →"
+      },
+      "data-cleanup": {
+        "code": "Quick Win · Reliable Data",
+        "title": "Master Data & Catalog Cleanup",
+        "summary": "Cleaning, deduplication, and taxonomy standardization for product, material, or customer records prior to ERP migration, digital catalog rollout, or sales acceleration.",
+        "deliverables": [
+          "Removal of duplicates, broken codes, and inconsistent descriptions",
+          "Clean taxonomy ready for import into ERP, storefront, or dashboard"
+        ],
+        "selectBtn": "Build Diagnostic →"
+      }
+    },
+    "diagnostic": {
+      "eyebrow": "Direct Quote in 3 Clicks",
+      "title": "Configure Your Quick Diagnostic & Open in WhatsApp",
+      "step1Legend": "1. Choose your primary need",
+      "step2Legend": "2. Indicate urgency",
+      "needs": {
+        "express-page": "Express Page for my business",
+        "admin-panel": "Catalog / order management panel",
+        "rpa-automation": "Automation of a manual routine",
+        "data-cleanup": "Master data / catalog cleanup"
+      },
+      "urgencies": {
+        "immediate": "This week / urgent",
+        "this-month": "Within the next 15 to 30 days",
+        "planning": "Evaluating scope and proposal"
+      },
+      "messageLabel": "Editable message before sending",
+      "initialMessage": "Hello! I came from dula.one/projetos/en/ (Quick Wins). I need: Express Page for my business. Urgency: This week / urgent. I would like to align scope and proposal.",
+      "messageTemplate": "Hello! I came from dula.one/projetos/en/ (Quick Wins). I need: {need}. Urgency: {urgency}. I would like to align scope and proposal.",
+      "messageHint": "Feel free to edit the message above before opening WhatsApp.",
+      "submitBtn": "3. Open Diagnostic on WhatsApp →"
+    }
+  },
+  "services": {
+    "eyebrow": "What We Deliver",
+    "title": "Service Catalog",
+    "subtitle": "Six structured practice areas designed to eliminate shadow spreadsheets, automate critical routines, and build scalable digital systems with clear ROI.",
+    "benefitLabel": "Direct benefit:",
+    "ctaRequest": "Request this Service",
+    "ctaViewCases": "View Cases",
+    "ctaView3dAi": "View 3D & AI Work",
+    "ctaIntegrated": "Discuss Integrated Project",
+    "pillars": {
+      "process-consulting": {
+        "code": "Pillar 01",
+        "title": "Process Consulting & Operational Excellence",
+        "summary": "End-to-end operational diagnostic to eliminate shadow controls (\"Mode B\"), hidden bottlenecks, and cross-team rework.",
+        "deliverables": [
+          "Complete BPMN process mapping (AS-IS and TO-BE)",
+          "SOPs, flowcharts, visual management, and Quick Wins roadmap",
+          "Master Data governance and sanitation (PDM / Taxonomy)"
+        ],
+        "benefit": "Operational predictability and reduced reliance on undocumented tribal knowledge.",
+        "waMessage": "Hello! I saw Pillar 01 (Process Consulting, BPMN & Master Data) on dula.one/projetos/en/ and want to request a diagnostic."
+      },
+      "automation-rpa-ai": {
+        "code": "Pillar 02",
+        "title": "Automation (RPA), Data & Applied AI",
+        "summary": "Bots, API integrations, and practical AI turning hours of manual typing into auditable minute-long routines.",
+        "deliverables": [
+          "Python bots, RPA workflows, VBA automation, and structured Web Scraping",
+          "API system integrations, executive KPIs, and Power BI dashboards",
+          "Corporate copilots, AI agents, and Computer Vision PoCs"
+        ],
+        "benefit": "Sharp reduction in manual hours, zero transcription errors, and trustworthy metrics.",
+        "waMessage": "Hello! I am interested in Pillar 02 (RPA Automation, Data & Applied AI) from dula.one/projetos/en/."
+      },
+      "web-systems-digital": {
+        "code": "Pillar 03",
+        "title": "Custom Web Systems & Digital Presence",
+        "summary": "Tailored corporate web applications, SaaS products, and high-speed websites engineered around your actual business rules.",
+        "deliverables": [
+          "Modular web & SaaS apps (Python/Flask, JS, SQL/PostgreSQL, REST APIs)",
+          "Internal portals, responsive websites, and Single-CTA Landing Pages",
+          "Technical optimization for search engines and AI answers (SEO / GEO) & WordPress"
+        ],
+        "benefit": "Scalable, privacy-ready technology engineered for speed and commercial conversion.",
+        "waMessage": "Hello! I want to discuss Pillar 03 (Web Systems & Digital Presence) on dula.one/projetos/en/."
+      },
+      "ux-ui-design-systems": {
+        "code": "Pillar 04",
+        "title": "UX/UI Design & Design Systems",
+        "summary": "Intuitive interfaces translating complex workflows into clear screens for plant operators, back-office teams, and end customers.",
+        "deliverables": [
+          "Usability research, user journey mapping, and interactive Figma prototyping",
+          "UX modernization for corporate software and legacy ERPs",
+          "Scalable Design Systems and accessible WAI-ARIA interfaces"
+        ],
+        "benefit": "Faster team adoption, lower training costs, and higher user retention.",
+        "waMessage": "Hello! I would like to discuss Pillar 04 (UX/UI Design & Design Systems) from dula.one/projetos/en/."
+      },
+      "pmo-capex-engineering": {
+        "code": "Pillar 05",
+        "title": "Project Management (PMO), CAPEX & Engineering",
+        "summary": "Rigorous technical and budget governance aligning executives, controllership, industrial engineering, and IT.",
+        "deliverables": [
+          "End-to-end industrial/digital PMO, feasibility studies, and CAPEX control",
+          "Civil works, utilities, plant layouts, and equipment commissioning",
+          "Asset/inventory governance and IT–Business alignment on SAP S/4HANA"
+        ],
+        "benefit": "On-time execution, disciplined budget protection, and audit-ready traceability.",
+        "waMessage": "Hello! I saw Pillar 05 (PMO, CAPEX & Industrial Engineering / SAP) on dula.one/projetos/en/ and would like to talk."
+      },
+      "systems-plus-arts": {
+        "code": "Pillar 06 · International Strategic Alliance",
+        "title": "\"Systems + Arts\" Ecosystem — in partnership with NewDreams Studio™",
+        "summary": "We combine Dula.One's technical engineering architecture with NewDreams Studio™'s multidisciplinary art direction (São Paulo · Praia Grande · Tokyo) to deliver everything from industrial back-end to branding, 3D, and audiovisual production.",
+        "deliverables": [
+          "Complete Branding, Brand Guidelines, Logos, and Original Illustration",
+          "3D Modeling & Animation in Blender (industrial hardware and Digital Twins)",
+          "Audiovisual Production, Generative AI Pipelines, and Gamification",
+          "Single partner edge: engineering, software, and aesthetics under one roof"
+        ],
+        "benefit": "One unified team bridging industrial back-end reliability and global visual impact.",
+        "waMessage": "Hello! I want to learn more about the Systems + Arts Ecosystem (Dula.One + NewDreams Studio) on dula.one/projetos/en/."
+      }
+    },
+    "entryCard": {
+      "code": "Entry Point",
+      "title": "Operational Diagnostic & Quick Wins Roadmap",
+      "summary": "Not sure where to begin? We map your current bottlenecks and deliver a prioritized action plan separating 30-day quick wins from structural upgrades.",
+      "deliverables": [
+        "Guided deep dive across critical operational or product workflows",
+        "Effort × Impact prioritization matrix (30-day vs. 180-day wins)",
+        "Clear technical specification before committing to software or ERP spend"
+      ],
+      "benefit": "Confident investment decisions backed by engineering evidence instead of guesswork.",
+      "cta": "Schedule Diagnostic",
+      "waMessage": "Hello! I want to schedule an Operational Diagnostic & Quick Wins Roadmap with Dula.One."
+    }
+  },
+  "featuredCases": {
+    "eyebrow": "Auditable Field Results",
+    "title": "Featured Impact Cases",
+    "subtitle": "Six representative projects showcasing the convergence of industrial engineering, cloud software, RPA automation, and corporate governance.",
+    "openDetailsBtn": "Open Technical Case Sheet"
+  },
+  "catalog": {
+    "eyebrow": "Complete Track Record",
+    "title": "Full Portfolio by Category",
+    "subtitle": "Filter delivered projects by specialty area or search by technology, industry, or operational challenge solved.",
+    "filterGroupAria": "Filter projects by category",
+    "searchLabel": "Search project by technology, client, or keyword",
+    "searchPlaceholder": "Search SAP, Python, Flask, UX/UI, 3D, Industry, Fintech...",
+    "loadingStatus": "Loading full project catalog...",
+    "statusCountTemplate": "Showing {visible} of {total} delivered projects",
+    "noscriptNotice": "Enable JavaScript in your browser to use the interactive filters of the full catalog. Featured impact cases and all service pillars remain available above.",
+    "emptyMessage": "No projects match this filter and search combination.",
+    "clearFiltersBtn": "Reset Filters",
+    "cardDetailsBtn": "Technical Sheet",
+    "cardVisitDefault": "Visit ↗",
+    "recommendedBadge": "Matched to selected focus",
+    "categories": {
+      "all": "All Projects",
+      "industrial": "Industry, Processes & PMO",
+      "systems-rpa": "Systems, SaaS & RPA",
+      "web-ux": "Websites & UX/UI",
+      "3d-ai-lab": "3D, Editorial & AI"
+    }
+  },
+  "projects": {
+    "industrial-transformation-ndasafe": {
+      "title": "E2E Operational Transformation & Industry 4.0",
+      "clientOrContext": "Aluminum Metallurgy Industry · NDA Project",
+      "year": "2026",
+      "impactMetric": "~4,200 SKUs · 180d Roadmap",
+      "impactHighlight": "8-wave diagnostic + Computer Vision PoC for +2.5M kg/year plant",
+      "summary": "End-to-end operational immersion in an electrostatic painting, anodizing, and aluminum sublimation plant to eliminate \"Mode B\" workarounds and orchestrate safe legacy ERP replacement.",
+      "challenge": "Shop-floor visibility blackout (blind WIP), shadow tracking across spreadsheets and WhatsApp, duplicated item masters, picking/shipping bottlenecks, and safe legacy ERP transition.",
+      "solutionSteps": [
+        "Structured 8-wave operational immersion covering receiving, vertical/horizontal painting, sublimation, quality, shipping, maintenance, and back office.",
+        "Complete BPMN (AS-IS) mapping, ABC-curve production planning review, and Master Data cleanup matrix.",
+        "Technical support for a Computer Vision Proof of Concept (PoC) automating aluminum profile counting.",
+        "Two-track executive roadmap: factory Quick Wins (powder-over-powder automation, photo location addressing, color poka-yoke, visual timer, universal fork) and a 180-day rollout."
+      ],
+      "results": "Auditable operational baseline, immediate tax/logistics risk mitigation, and a scalable digitalization blueprint replicable across industrial units.",
+      "tags": ["BPMN", "Industry 4.0", "Master Data", "Computer Vision", "Lean / PCP"]
+    },
+    "sap-cloud-inventory-multiunit": {
+      "title": "Integrated SAP + Cloud Inventory Platform",
+      "clientOrContext": "Multi-Site Industry · Leadership Track Record",
+      "year": "Enterprise",
+      "impactMetric": "Up to 88% less time",
+      "impactHighlight": "Sharp drop in average physical inventory cycle time across plants",
+      "summary": "Process architecture and deployment leadership for a cloud platform integrated directly with SAP S/4HANA to standardize multi-plant physical inventory governance.",
+      "challenge": "Lengthy physical stock counts, heavy manual reconciliation effort, and the need to align operations, controllership, logistics, IT, and external auditors.",
+      "solutionSteps": [
+        "End-to-end redesign of the physical inventory protocol unifying business rules across factories and distribution centers.",
+        "Deployment of a proprietary cloud platform integrated directly with SAP S/4HANA modules (MM, WM, and EWM).",
+        "Training of shop-floor teams and rollout of auditable reconciliation dashboards."
+      ],
+      "results": "Up to 88% reduction in average physical count duration, major inventory accuracy gains, and full external audit traceability.",
+      "tags": ["SAP S/4HANA", "MM / WM / EWM", "Cloud System", "Asset Governance", "Audit"]
+    },
+    "capex-industrial-governance": {
+      "title": "CAPEX Governance & Industrial Controllership",
+      "clientOrContext": "Industrial Controllership · Leadership Track Record",
+      "year": "Enterprise",
+      "impactMetric": "R$ 2B+ in CAPEX",
+      "impactHighlight": "Budget control, economic feasibility studies, and fixed-asset governance",
+      "summary": "Executive governance of an industrial capital expenditure portfolio exceeding R$ 2 billion, bridging engineering, controllership, tax, and fixed-asset accounting.",
+      "challenge": "Ensure budget predictability, tax/accounting compliance, and disciplined stage-gate control across complex expansion and sustaining projects in multiple plants.",
+      "solutionSteps": [
+        "Continuous budget tracking plus technical and financial feasibility analyses for industrial expansion and modernization projects.",
+        "Mapping and standardization of accounting, tax, and capitalization workflows.",
+        "Fixed-asset governance alongside structured management of obsolete stock and write-off routines."
+      ],
+      "results": "Executive visibility across R$ 2B+ in investments, mitigation of budget overruns, and tight engineering-to-controllership compliance.",
+      "tags": ["CAPEX", "Industrial PMO", "Feasibility Analysis", "SAP", "Asset Governance"]
+    },
+    "aeropost-saas-lgpd": {
+      "title": "AeroPost (PostFlow) v2.0 — Corporate Mailroom SaaS",
+      "clientOrContext": "SaaS Product · Dula.One",
+      "year": "v2.0.0",
+      "impactMetric": "5 RBAC Roles · LGPD",
+      "impactHighlight": "Tablet digital signature, smart locker allocation, and full audit trail",
+      "summary": "Modular SaaS web platform built to replace paper logbooks in corporate parcel receiving, mailroom tracking, and custody handoffs.",
+      "challenge": "Lost parcels, paper sign-off sheets lacking privacy safeguards (LGPD), reception queues, and zero verifiable proof of pickup.",
+      "solutionSteps": [
+        "Modular Python 3.12+ and Flask (Blueprints) architecture featuring 5 access profiles (Concierge, Facilities, Hybrid, Employee, and Admin).",
+        "Automated unique protocol numbering, smart locker occupancy management, and instant lookup.",
+        "On-screen digital signature capture on tablets via SignaturePad.js upon delivery.",
+        "Immutable audit trail, secure authentication, and CSV management exports."
+      ],
+      "results": "100% elimination of paper logbooks, full data-privacy compliance, and instant end-to-end custody traceability.",
+      "tags": ["Python 3.12", "Flask", "PostgreSQL / SQLite", "SignaturePad.js", "LGPD / RBAC"]
+    },
+    "pycorreio-rpa-invoices": {
+      "title": "PyCorreio — Invoice & Billing RPA Automation",
+      "clientOrContext": "Administrative Automation · Leadership Track Record",
+      "year": "Production",
+      "impactMetric": "6h down to 20 min (-94%)",
+      "impactHighlight": "Part of the automation suite saving +100 hours/month",
+      "summary": "Python RPA bot automating the retrieval, structured parsing, and validation of postal carrier invoices and billing documents without manual data entry.",
+      "challenge": "Highly repetitive back-office routine (~6 hours per cycle), exposed to human typing errors, fiscal posting delays, and month-end bottlenecks.",
+      "solutionSteps": [
+        "Python RPA bot featuring resilient web scraping and automated document extraction.",
+        "Structured parser validating critical invoice fields, amounts, due dates, and barcodes.",
+        "Standardized output ready for financial verification and ERP fiscal posting."
+      ],
+      "results": "94% cycle-time reduction (6 hours down to 20 minutes), contributing to over 100 saved hours per month.",
+      "tags": ["Python", "RPA", "Web Scraping", "Fiscal Automation", "Operational Efficiency"]
+    },
+    "pdm-wms-textile-industry": {
+      "title": "Master Data Cleanup (PDM) & WMS Rollout",
+      "clientOrContext": "Textile & Retail Industry · Leadership Track Record",
+      "year": "Industry & Retail",
+      "impactMetric": "PDM + WMS Integrated",
+      "impactHighlight": "Standardized material taxonomy linking engineering, production, sourcing, and shipping",
+      "summary": "Complete restructuring of raw-material and finished-goods master data combined with warehouse flow redesign for WMS deployment in textile manufacturing.",
+      "challenge": "Inconsistent item descriptions, duplicated SKUs, and weak catalog governance hurting purchasing, factory scheduling, slotting, and billing.",
+      "solutionSteps": [
+        "Design of strict PDM taxonomy rules and governance standards for materials and finished goods.",
+        "Bulk cleansing of active records aligning product engineering, manufacturing, and supply chain.",
+        "Physical warehouse slotting/picking redesign supporting live WMS rollout."
+      ],
+      "results": "Clean data integrity between factory and distribution center, faster fulfillment, and fewer billing discrepancies.",
+      "tags": ["PDM / Taxonomy", "Master Data", "WMS", "Supply Chain", "Logistics Processes"]
+    },
+    "industrial-engineering-ete-automation": {
+      "title": "Engineering Works, Effluent Plant (ETE) & Line Automation",
+      "clientOrContext": "Industrial Engineering · Leadership Track Record",
+      "year": "Industrial",
+      "impactMetric": "Works, ETE & Chemical Safety",
+      "impactHighlight": "Effluent treatment rollout, chemical stripping safety redesign, and civil/machine upgrades",
+      "summary": "Technical project coordination across industrial infrastructure, environmental compliance, chemical process safety, and machinery installations.",
+      "challenge": "Deliver plant upgrades, strict environmental systems, and chemical process improvements without compromising safety or production uptime.",
+      "solutionSteps": [
+        "Effluent Treatment Plant (ETE): layout design, civil infrastructure, containment bunds, and anti-corrosion protection.",
+        "Galvanized Parts Chemical Stripping: process redesign prioritizing operator safety, hazard mitigation, and rework throughput.",
+        "Site Infrastructure & Automation: parking/support civil works and multi-machine line automation commissioning."
+      ],
+      "results": "Certified environmental compliance, reduced chemical exposure risks, and modernized production facilities.",
+      "tags": ["Industrial Engineering", "ETE / Environmental", "Civil & Layout", "Operational Safety", "Automation"]
+    },
+    "aerocar-trackone": {
+      "title": "AeroCar / TrackOne — Fleet & Booking Management",
+      "clientOrContext": "Corporate Web System",
+      "year": "Internal App",
+      "impactMetric": "Fleet Traceability",
+      "impactHighlight": "Centralized vehicle bookings, availability calendar, and driver trip history",
+      "summary": "Corporate web platform built to organize vehicle requests, availability schedules, check-out/check-in inspections, and fleet KPIs.",
+      "challenge": "Schedule conflicts on manual logs, poor visibility into actual vehicle utilization, and lack of consolidated audit history.",
+      "solutionSteps": [
+        "Full-stack Python and JavaScript app focused on frictionless booking for requesters and fleet coordinators.",
+        "Structured approval flow, mileage/incident logging, and driver traceability."
+      ],
+      "results": "Zero double-bookings, clear fleet utilization visibility, and reliable data for administrative decisions.",
+      "tags": ["Python", "JavaScript", "Corporate UX", "Asset Management"]
+    },
+    "aerostock-almoxarifado": {
+      "title": "AeroStock — Corporate Storeroom Control",
+      "clientOrContext": "Internal Operations Web System",
+      "year": "Internal App",
+      "impactMetric": "Inventory & Movements",
+      "impactHighlight": "Trackable inflows, issues, and minimum reorder point alerts",
+      "summary": "Lean Python web application dedicated to standardized item cataloging, daily stock movements, and corporate supply control.",
+      "challenge": "Unexpected supply stockouts and absence of reliable departmental consumption tracking.",
+      "solutionSteps": [
+        "Relational database schema tracking catalog items, live balances, transaction history, and reorder thresholds.",
+        "Clean counter/admin interface enabling rapid issue logging without operational friction."
+      ],
+      "results": "Predictable replenishment, reduced waste, and complete movement traceability.",
+      "tags": ["Python", "SQL", "Inventory Control", "Internal Systems"]
+    },
+    "destari-rpg-platform": {
+      "title": "Destari — Digital Character Sheet & Rules Engine",
+      "clientOrContext": "Dula.One · Digital Product",
+      "year": "Digital Product",
+      "impactMetric": "Rules Engine + Cloud Backup",
+      "impactHighlight": "Guided character creation, automated attribute math, and cloud persistence",
+      "summary": "Custom web application dedicated to creating, validating, organizing, and backing up character sheets for the DESTARI® tabletop RPG universe.",
+      "challenge": "Translate intricate tabletop rule calculations into a fast, responsive digital experience usable live at the game table.",
+      "solutionSteps": [
+        "Implementation of structured DESTARI® rules coupled with database persistence and safe backup/export.",
+        "Thematic UI engineered for fast scanning during live gaming sessions."
+      ],
+      "results": "Dramatically faster character creation and safe long-term campaign preservation.",
+      "tags": ["Web App", "Rules Modeling", "Thematic UX", "Database"]
+    },
+    "dula-one-open-lab": {
+      "title": "Dula.One Open Lab — 36+ Repositories & AI Copilots",
+      "clientOrContext": "GitHub (@paduladiego) · Continuous R&D",
+      "year": "Open Source & Lab",
+      "impactMetric": "36+ Public Repositories",
+      "impactHighlight": "Web utilities, AI experiments, Copilot Studio agents, and Azure OpenAI",
+      "summary": "Ongoing technical R&D lab featuring over 36 repositories of web utilities, object-oriented architectures, conversational AI agents, and proofs of concept.",
+      "challenge": "Rapidly validate emerging AI APIs, clean-code patterns, and micro-utilities before deploying them into critical client operations.",
+      "solutionSteps": [
+        "Front-end utilities and experiments including whatslink (commercial WhatsApp link builder) and NE.ON(E) single-file Pong Arcade.",
+        "Conversational agents built on Microsoft Copilot Studio plus applied labs using Azure OpenAI and Azure Language Studio.",
+        "Applied software architecture, Python automation, and OOP design studies."
+      ],
+      "results": "Up-to-date technical repertoire and ready-to-adapt accelerators for rapid enterprise prototyping.",
+      "tags": ["GitHub", "Copilot Studio", "Azure OpenAI", "Python", "JavaScript"],
+      "externalLabel": "Explore GitHub"
+    },
+    "aya-collection-pedido-facil": {
+      "title": "Aya Collection — Easy Order System & Admin Panel",
+      "clientOrContext": "Aya Collection · Web System & Operations",
+      "year": "Production",
+      "impactMetric": "Easy Order + Admin Panel",
+      "impactHighlight": "Digital catalog and streamlined ordering workflow with self-service item management",
+      "summary": "Web system built for Aya Collection integrating a streamlined Easy Order digital catalog with a dedicated admin panel for autonomous product and order management.",
+      "challenge": "Replace fragmented manual messaging orders with a structured product selection journey and organized order intake across mobile and desktop.",
+      "solutionSteps": [
+        "Implementation of the Easy Order customer flow focused on quick item selection and direct checkout submission.",
+        "Development of a custom admin panel for autonomous catalog, status, and record updates."
+      ],
+      "results": "Faster commercial response, fewer order verification errors, and full operational independence for the team.",
+      "tags": ["Easy Order", "Admin Panel", "Web System", "Commercial UX"]
+    },
+    "newdreams-studio-web": {
+      "title": "NewDreams Studio™ — Website & Immersive Experience",
+      "clientOrContext": "NewDreams Studio™ (newdreams.studio)",
+      "year": "Web & UX/UI",
+      "impactMetric": "Custom Motion + High Speed",
+      "impactHighlight": "Signature Vaporwave aesthetic engineered in pure responsive HTML/CSS/JS",
+      "summary": "Complete design and front-end engineering for the international web portal of multidisciplinary creative studio NewDreams Studio™.",
+      "challenge": "Unite bold art direction, custom animations, and Vaporwave aesthetics without sacrificing load speed or mobile responsiveness.",
+      "solutionSteps": [
+        "Bespoke HTML5, modern CSS3, and vanilla JavaScript development free of bloated templates.",
+        "Choreographed micro-interactions, audiovisual/3D showcase, and smooth desktop-to-mobile adaptation."
+      ],
+      "results": "Memorable digital flagship positioning the studio across São Paulo, Praia Grande, and Tokyo.",
+      "tags": ["HTML5 / CSS3", "JavaScript", "Motion Design", "Signature UX/UI"],
+      "externalLabel": "Visit newdreams.studio"
+    },
+    "somos-oranges-web": {
+      "title": "Somos Oranges — Digital Presence & Website",
+      "clientOrContext": "Somos Oranges (somosoranges.com.br)",
+      "year": "Web & UX/UI",
+      "impactMetric": "Responsive Digital Presence",
+      "impactHighlight": "Lightweight institutional website with clear content architecture and mobile focus",
+      "summary": "Complete website engineered by Dula.One for Somos Oranges, establishing dedicated brand presence, clear navigation, and fast mobile loading.",
+      "challenge": "Consolidate brand communication on an owned domain with crisp readability, fast response, and a frictionless contact path.",
+      "solutionSteps": [
+        "Information architecture designed around clear value positioning and thumb-friendly mobile navigation.",
+        "Clean responsive front-end build aligned with technical SEO and web performance best practices."
+      ],
+      "results": "Solid owned digital home prepared for organic discovery and commercial outreach campaigns.",
+      "tags": ["Responsive Website", "UX/UI", "Web Performance", "Technical SEO"],
+      "externalLabel": "Visit somosoranges.com.br"
+    },
+    "iinoc-ia-portal": {
+      "title": "iinoc’ia — Immersive Web Portal & Original Universe",
+      "clientOrContext": "iinoc’ia (iinoc.com)",
+      "year": "Authorial Portal",
+      "impactMetric": "Storytelling & Web Experience",
+      "impactHighlight": "Conceptual portal for Duszt iinoc Universe, The 7 Curves, and literary releases",
+      "summary": "Concept and web engineering for the official iinoc’ia portal, translating original art direction, conceptual navigation, and literary narrative into a responsive web experience.",
+      "challenge": "Present a rich conceptual universe and editorial releases while keeping navigation fluid, readable, and lightweight in browser.",
+      "solutionSteps": [
+        "Visual direction and interactive organization of the universe's core narrative arcs and book releases.",
+        "Lightweight front-end craftsmanship preserving atmosphere and cross-device compatibility."
+      ],
+      "results": "Live authorial portal serving as the central discovery hub for the iinoc’ia universe.",
+      "tags": ["Immersive Web", "Art Direction", "Storytelling", "Front-End"],
+      "externalLabel": "Visit iinoc.com"
+    },
+    "rosimere-pereira-web": {
+      "title": "Rosimere Pereira — Tailored Institutional Website",
+      "clientOrContext": "Rosimere Pereira · In Development",
+      "year": "In Development",
+      "impactMetric": "Active Project · Dula.One",
+      "impactHighlight": "Personalized digital presence focused on service clarity and direct client contact",
+      "summary": "Active web project at Dula.One building Rosimere Pereira's tailored professional digital presence with responsive layout, high speed, and direct conversion.",
+      "challenge": "Organize services, professional positioning, and contact channels into a trustworthy, straightforward journey on mobile and desktop.",
+      "solutionSteps": [
+        "Content hierarchy definition, visual architecture, and clear direct-contact calls to action.",
+        "Clean custom front-end engineering optimized for speed, accessibility, and easy upkeep."
+      ],
+      "results": "Project in active build preparing an authentic, goal-driven digital showcase.",
+      "tags": ["In Development", "Custom Website", "UX/UI", "Mobile-First"]
+    },
+    "focuus-auditoria-fiscal": {
+      "title": "Focuus — Corporate Banking Tax Audit Platform",
+      "clientOrContext": "Focuus (Itaú Group Ecosystem) · w/ NewDreams",
+      "year": "Fintech / B2B",
+      "impactMetric": "Enterprise Fintech Positioning",
+      "impactHighlight": "Web presence and UI support for a platform connected to the Itaú Group ecosystem",
+      "summary": "Web presence structuring and visual UI support for a specialized corporate banking tax-audit platform, delivered in partnership with NewDreams Studio™.",
+      "challenge": "Communicate institutional credibility, regulatory rigor, and technological clarity to senior finance and tax decision-makers.",
+      "solutionSteps": [
+        "Clean visual architecture, executive typographic hierarchy, and direct framing of platform capabilities.",
+        "Aesthetic alignment with trust standards expected across enterprise banking environments."
+      ],
+      "results": "Cohesive, authoritative digital communication aligned with enterprise financial governance.",
+      "tags": ["Financial UX/UI", "Corporate Web", "Content Architecture", "B2B"],
+      "externalLabel": "Visit focuus.com.br"
+    },
+    "blossom-consulting-web": {
+      "title": "Blossom Consulting — Corporate Advisory Portal",
+      "clientOrContext": "Blossom Consulting",
+      "year": "B2B Advisory",
+      "impactMetric": "B2B Architecture & Speed",
+      "impactHighlight": "Lean corporate website built for executive authority and lead generation",
+      "summary": "Information architecture and high-performance corporate website engineering for a business advisory consultancy.",
+      "challenge": "Translate intangible strategic advisory services into an objective digital journey leading directly to executive outreach.",
+      "solutionSteps": [
+        "Structured service pillars, clear above-the-fold value proposition, and fast responsive navigation.",
+        "Technical load-speed tuning, semantic SEO markup, and direct conversion paths."
+      ],
+      "results": "Fast, polished corporate storefront ready for qualified enterprise client acquisition.",
+      "tags": ["Corporate Website", "Technical SEO", "UX Writing", "Performance"],
+      "externalLabel": "Visit blossom.consulting"
+    },
+    "studio-alta-vista": {
+      "title": "Studio Alta Vista — Digital Showcase & Web Design",
+      "clientOrContext": "Studio Alta Vista",
+      "year": "2024",
+      "impactMetric": "Responsive Front-End",
+      "impactHighlight": "Refined visual presentation focused on portfolio clarity and client conversion",
+      "summary": "Responsive front-end engineering and institutional digital showcase development for Studio Alta Vista.",
+      "challenge": "Highlight visual portfolio assets while guaranteeing comfortable reading and fast loading on mobile connections.",
+      "solutionSteps": [
+        "Faithful responsive implementation featuring lightweight galleries and clear project-first hierarchy."
+      ],
+      "results": "Consistent, elegant online presence across every screen size.",
+      "tags": ["Front-End", "Web Design", "Responsiveness", "Portfolio"],
+      "externalLabel": "Visit studioaltavista.com.br"
+    },
+    "mvp-it-corporate": {
+      "title": "MVP IT — Digital Presence for IT Solutions",
+      "clientOrContext": "MVP IT",
+      "year": "B2B Tech",
+      "impactMetric": "Clear IT Service Catalog",
+      "impactHighlight": "Structured commercial positioning for an IT infrastructure & support company",
+      "summary": "Structured corporate website built to present IT infrastructure, support, and managed technology offerings clearly.",
+      "challenge": "Organize diverse technical IT capabilities so business executives and procurement teams grasp value rapidly.",
+      "solutionSteps": [
+        "Outcome-oriented section design, technical credibility markers, and quick service-request channels."
+      ],
+      "results": "Stronger institutional positioning supporting outbound outreach and commercial proposals.",
+      "tags": ["B2B Website", "IT Sector", "UX/UI", "Conversion"],
+      "externalLabel": "Visit mvpit.com.br"
+    },
+    "desire-studios-portal": {
+      "title": "DESIRE Studios® — Narrative Universe & IP Portal",
+      "clientOrContext": "DESIRE Studios® (desire.earth)",
+      "year": "Transmedia",
+      "impactMetric": "Transmedia Catalog Since 1996",
+      "impactHighlight": "Storytelling, literature, games, and intellectual property showcase",
+      "summary": "Institutional web hub dedicated to DESIRE Studios®'s creative ecosystem, uniting books, fictional universes, games, and editorial releases.",
+      "challenge": "Organize decades of original intellectual properties and editorial lines into cohesive, engaging navigation.",
+      "solutionSteps": [
+        "Catalog architecture segmented by narrative universe, publication pages, and immersive visual identity."
+      ],
+      "results": "Official central hub showcasing the studio's creative properties and editorial releases.",
+      "tags": ["Web Storytelling", "Digital Catalog", "Visual Identity", "Transmedia"],
+      "externalLabel": "Visit desire.earth"
+    },
+    "forum-cultura-peruibe": {
+      "title": "Fórum de Cultura de Peruíbe — Community Portal",
+      "clientOrContext": "Cultural Sector · Peruíbe – SP",
+      "year": "Web Portal",
+      "impactMetric": "Public Access & Reach",
+      "impactHighlight": "Accessible interface publishing local initiatives, grants, and cultural agendas",
+      "summary": "Front-end development of an informative community portal supporting cultural agents and public initiatives.",
+      "challenge": "Guarantee fast loading on constrained mobile networks and simple reading for citizens, artists, and local producers.",
+      "solutionSteps": [
+        "Lightweight semantic web interface prioritizing transparency and immediate agenda access."
+      ],
+      "results": "Organized communication channel strengthening visibility for local cultural initiatives.",
+      "tags": ["Front-End", "Accessibility", "Institutional Portal", "Community Impact"]
+    },
+    "vetbiopet-web": {
+      "title": "VetBioPet — Preventive Pet Care Website",
+      "clientOrContext": "VetBioPet · Animal Health",
+      "year": "Health & Pet Care",
+      "impactMetric": "Accessible Educational UX",
+      "impactHighlight": "Clear informational journey built for pet owners and appointment booking",
+      "summary": "Responsive website designed to educate pet owners on preventive veterinary care and streamline appointment outreach.",
+      "challenge": "Present clinical veterinary information in a welcoming, trustworthy way that converts effortlessly on smartphones.",
+      "solutionSteps": [
+        "Specialty-based visual structure, legible typography, and direct mobile contact triggers."
+      ],
+      "results": "Approachable digital experience bridging pet owners and preventive veterinary guidance.",
+      "tags": ["Responsive Web", "Healthcare UX", "Content Clarity", "Mobile-First"]
+    },
+    "gilson-bargieri-wp": {
+      "title": "Gilson Bargieri — WordPress Professional Website",
+      "clientOrContext": "Gilson Bargieri",
+      "year": "WordPress",
+      "impactMetric": "Autonomous Content Control",
+      "impactHighlight": "Custom responsive front-end built atop the WordPress publishing ecosystem",
+      "summary": "Front-end customization and WordPress website architecture combining personal brand identity with effortless content publishing.",
+      "challenge": "Deliver a custom-looking web presence while empowering the client to publish updates without touching code.",
+      "solutionSteps": [
+        "Responsive visual customization, baseline speed tuning, and clean WordPress editorial structure."
+      ],
+      "results": "Established digital authority paired with full publishing autonomy.",
+      "tags": ["WordPress", "Front-End", "Professional Site", "CMS"]
+    },
+    "campanhas-digitais-alta-demanda": {
+      "title": "High-Traffic Campaign Web Infrastructure",
+      "clientOrContext": "Digital Campaigns (Victor Ribeiro & Wanessa Mattos)",
+      "year": "Critical Ops",
+      "impactMetric": "High Availability & Speed",
+      "impactHighlight": "Rapid page rollout, resilient hosting, and real-time operational updates",
+      "summary": "Creation, deployment, and technical operations of campaign websites under tight deadlines and intense mobile traffic spikes.",
+      "challenge": "Ship pages live in record time while maintaining server uptime, fast 4G mobile load speed, and communication compliance.",
+      "solutionSteps": [
+        "Lean web infrastructure provisioning, aggressive mobile media optimization, and live uptime monitoring."
+      ],
+      "results": "Zero downtime during peak mobilization windows with content updates deployed in minutes.",
+      "tags": ["Web Infrastructure", "Mobile Speed", "Rapid Delivery", "Critical Ops"]
+    },
+    "imagem-one-gastronomia": {
+      "title": "Imagem.One — Culinary Visual Conversion Pipeline",
+      "clientOrContext": "Imagem.One · Digital Service / Product",
+      "year": "Food Service",
+      "impactMetric": "Digital Menu Conversion",
+      "impactHighlight": "Color grading, crisp texture, and standardized framing for delivery menus",
+      "summary": "Specialized culinary photography direction and enhancement solution built to increase click-through and orders across digital menus.",
+      "challenge": "Restaurants with great dishes losing orders on delivery platforms due to dark, inconsistent, or poorly framed food photography.",
+      "solutionSteps": [
+        "Fast lighting correction, natural food texture enhancement, uniform cropping, and web/app compression pipeline."
+      ],
+      "results": "Immediate lift in perceived menu quality and stronger visual conversion across ordering channels.",
+      "tags": ["Visual Direction", "Digital Imaging", "Food Service UX", "Dula.One Product"]
+    },
+    "blender-3d-industrial-behance": {
+      "title": "Technical 3D Modeling, Materials & Animation",
+      "clientOrContext": "Blender & Sketchfab · Technical/Creative Portfolio",
+      "year": "3D & Digital Twin",
+      "impactMetric": "Washing Tank 3D · Photorealism",
+      "impactHighlight": "Interactive 360° industrial equipment on Sketchfab, glass refraction, and character work",
+      "summary": "Industrial and artistic 3D modeling projects in Blender spanning precision factory equipment, realistic glass shaders, and character rigging.",
+      "challenge": "Visualize complex industrial equipment (such as industrial washing tanks) and optical materials prior to fabrication or for sales demos.",
+      "solutionSteps": [
+        "Precision 3D modeling of the Washing Tank 3D assembly published for interactive 360° inspection on Sketchfab.",
+        "Photorealistic glass refraction lighting studies and 3D character modeling/rigging published on Behance."
+      ],
+      "results": "Direct visual bridge connecting mechanical engineering concepts with commercial product showcases.",
+      "tags": ["Blender 3D", "Sketchfab", "Industrial Visualization", "Photorealistic Render"],
+      "externalLabel": "View on Behance"
+    },
+    "ia-audiovisual-pipelines": {
+      "title": "Generative AI Audiovisual Pipeline Architecture",
+      "clientOrContext": "Dula.One R&D · Multimodal Engineering",
+      "year": "R&D 2026",
+      "impactMetric": "Subject & Spatial Binding",
+      "impactHighlight": "Take-based technical orchestration combining generative video and neural audio synthesis",
+      "summary": "R&D of deterministic generative-AI audiovisual workflows maintaining spatial continuity and character consistency across multi-shot scenes.",
+      "challenge": "Overcome the randomness of standalone generative tools to achieve narrative continuity, camera control, and commercial output quality.",
+      "solutionSteps": [
+        "Shot-by-shot structured prompt engineering enforcing visual identity anchors (Subject & Spatial Binding).",
+        "Multi-engine workflow combining video models (Google Veo 3.1, Kling Omni, Seedance, Dreamina) and neural audio (ElevenLabs, Fish Audio, Stable Audio)."
+      ],
+      "results": "Major cost and turnaround savings for concept pre-visualization, trailers, and multimedia assets.",
+      "tags": ["Generative AI", "Google Veo 3.1", "ElevenLabs", "Prompt Engineering", "Multimodal"]
+    },
+    "gestao-editorial-desire": {
+      "title": "Editorial Project Management — Argos Award Nominee",
+      "clientOrContext": "DESIRE Studios® · Amazon / Publishing",
+      "year": "Publishing",
+      "impactMetric": "Argos Award Nominated Title",
+      "impactHighlight": "Editorial coordination for Shiroma: Phoenix Terra & GalAxis Annual Magazine",
+      "summary": "Full-cycle editorial project management covering curation, structural editing, art direction, and print/digital publishing on Amazon.",
+      "challenge": "Coordinate authors, illustrators, editorial schedules, and print standards across multi-contributor literary releases.",
+      "solutionSteps": [
+        "Creative coordination and editorial management of Shiroma: Phoenix Terra (nominated for Brazil's traditional Argos speculative fiction award).",
+        "Production and release of Revista Universo GalAxis Annual in print and digital editions."
+      ],
+      "results": "Commercially published editions earning national critical recognition and reader engagement.",
+      "tags": ["Editorial PMO", "Creative Direction", "Amazon Publishing", "Argos Award"],
+      "externalLabel": "Explore Releases"
+    }
+  },
+  "method": {
+    "eyebrow": "Less Improvisation · More Execution",
+    "title": "How We Work",
+    "subtitle": "Every engagement follows a continuous five-stage cycle ensuring accurate operational diagnosis, reliable delivery, and measurable ROI.",
+    "stackAria": "Dula.One technology and engineering stack",
+    "steps": {
+      "understand": {
+        "title": "Understand",
+        "description": "Deep immersion in the business and shop floor/back-office to uncover real bottlenecks."
+      },
+      "plan": {
+        "title": "Plan",
+        "description": "Solution architecture, effort-impact matrix (Quick Wins vs. Structural), and clear milestones."
+      },
+      "develop": {
+        "title": "Develop",
+        "description": "Engineering-grade execution: custom software, RPA bots, BPMN workflows, or UX/UI systems."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "description": "Safe production rollout, clear SOPs/documentation, team training, and assisted go-live."
+      },
+      "evolve": {
+        "title": "Evolve",
+        "description": "KPI tracking and continuous PDCA/PDSA cycles to compound operational returns."
+      }
+    },
+    "stackGroups": {
+      "engineering-pmo": "Engineering & PMO",
+      "erp-bi": "ERP & Business Intelligence",
+      "dev-rpa": "Software & Automation",
+      "ai-data": "AI & Data Science",
+      "design-3d": "UX/UI, Design & 3D"
+    }
+  },
+  "leadership": {
+    "eyebrow": "Leadership & Technical Governance",
+    "name": "Padula, Diego A.",
+    "tagline": "The mind of an engineer and the heart of an artist applied to mission-critical operations.",
+    "bio": "Hybrid executive and technical background bridging shop-floor operations, capital controllership, SAP S/4HANA systems, software engineering, and creative direction across leading multi-site industrial operations (building materials, consumer goods, and textile/retail), confidential transformation programs under NDA, and strategic partnerships with DESIRE Studios® and NewDreams Studio™.",
+    "credentialsAria": "Education and key credentials",
+    "credentials": [
+      "MBA in Software Engineering — Faculdade Metropolitana (2024)",
+      "B.S. in Mechanical Production Engineering — Uninove (2009)",
+      "SAP S/4HANA Key-User (MM, WM & EWM) & R$ 2B+ CAPEX Portfolio Governance",
+      "Ongoing specialization in Lean/PDCA, Python/RPA, Azure AI, Copilot Studio & Accessible UX/UI",
+      "Co-founder at DESIRE Studios® (since 1996) & Strategic Partner / PMO at NewDreams Studio™"
+    ],
+    "social": {
+      "linkedin": "Official LinkedIn ↗",
+      "github": "GitHub (+36 repos) ↗",
+      "behance": "Behance Portfolio ↗"
+    }
+  },
+  "contact": {
+    "eyebrow": "Next Step",
+    "title": "Ready to turn your operational or digital challenge into real delivery?",
+    "subtitle": "Let's discuss your exact scenario directly — whether an industrial process diagnostic, Python/RPA & AI automation, tailored software, or a high-speed web presence.",
+    "ctaWhatsApp": "Chat with a Specialist on WhatsApp",
+    "ctaEmail": "Send Email (ajudae@dula.one)",
+    "defaultWaMessage": "Hi Dula.One! I am on dula.one/projetos/en/ and would like to schedule a diagnostic conversation."
+  },
+  "footer": {
+    "brandAria": "Dula.One",
+    "brandAlt": "Dula.One",
+    "tagline": "Where design, engineering, and software converge to build intelligent digital, operational, and strategic solutions.",
+    "navHeading": "Navigation",
+    "pillarsHeading": "Service Pillars",
+    "channelsHeading": "Official Channels",
+    "nav": {
+      "home": "Home Page (dula.one)",
+      "quickWins": "Quick Wins",
+      "services": "Service Catalog",
+      "featuredCases": "Impact Cases",
+      "catalog": "Filterable Portfolio",
+      "method": "Dula.One Method",
+      "leadership": "Leadership & Credentials"
+    },
+    "pillars": {
+      "process": "Processes, BPMN & PDM",
+      "rpa": "RPA Automation, Data & AI",
+      "web": "Web Systems & SaaS",
+      "ux": "UX/UI & Design Systems",
+      "pmo": "PMO, CAPEX & SAP S/4HANA",
+      "systemsArts": "Systems + Arts (3D & Branding)"
+    },
+    "location": "Praia Grande – SP · São Paulo – SP (Brazil)",
+    "phonePrimaryLabel": "+55 11 9 4265-9089 (WhatsApp)",
+    "phoneSecondaryLabel": "+55 13 9 9970-4564",
+    "waMessage": "Hi Dula.One! I am on your website and need assistance.",
+    "legal": "Dula.One 2026 · Tax ID (CNPJ) 67.981.718/0001-87 © All rights reserved.",
+    "privacyBtn": "Privacy & Cookies (LGPD)",
+    "coverage": "National & Worldwide Delivery · Engineering, Software & Design"
+  },
+  "consent": {
+    "regionAria": "Privacy and cookie preferences",
+    "text": "We use essential analytics metrics to measure loading performance and language usage in compliance with LGPD. You may accept or keep essential-only operation at any time.",
+    "denyBtn": "Essential only",
+    "acceptBtn": "Accept metrics"
+  },
+  "dialog": {
+    "closeAria": "Close technical case sheet",
+    "challengeHeading": "Challenge & Operational Context",
+    "solutionHeading": "Solution Architecture & Deliverables",
+    "resultsHeading": "Results & Measurable Impact",
+    "tagsHeading": "Technologies & Disciplines Applied",
+    "ctaSimilar": "Request Similar Solution",
+    "ctaExternalDefault": "Open Live Project ↗",
+    "waTemplate": "Hello! I reviewed the case \"{title}\" on dula.one/projetos/en/ and would like to discuss a similar solution."
+  },
+  "seo": {
+    "founderJobTitle": "Industrial Production Engineer & Software Engineering Specialist",
+    "serviceCatalogName": "Digital & Industrial Services — Dula.One",
+    "quickWinsCatalogName": "Dula.One Quick-Win Services",
+    "featuredListName": "Featured Impact Cases — Dula.One",
+    "knowsAbout": [
+      "BPMN Process Consulting",
+      "SAP S/4HANA MM WM EWM",
+      "Python RPA Automation",
+      "Custom Web Systems Development",
+      "UX/UI Design Systems",
+      "CAPEX Governance & Industrial PMO",
+      "3D Modeling & Applied Artificial Intelligence"
+    ]
+  }
+}

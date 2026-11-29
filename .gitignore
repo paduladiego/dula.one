@@ -1,0 +1,21 @@
+# Dependencias e pacotes locais
+node_modules/
+
+# Artefatos finais de distribuicao (gerados via scripts/build.mjs)
+00_Dist/
+
+# Caches de ferramentas, skills de verificacao e temporarios
+.taste-skill/
+shots/
+coverage/
+*.tmp
+*.log
+
+# Segredos e variaveis de ambiente (nunca versionar)
+.env
+.env.*
+
+# Arquivos de sistema operacional e editores
+.DS_Store
+Thumbs.db
+Desktop.ini

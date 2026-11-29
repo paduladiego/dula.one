@@ -1,0 +1,95 @@
+/**
+ * Design Tokens oficiais da Dula.One (`https://dula.one/projetos`).
+ * Extraidos diretamente de `design-system-export.zip` (`global-variables.json`
+ * e `site-settings.json`) e das folhas globais Elementor em producao.
+ */
+
+:root {
+  /* Desativa transicao de pagina inteira na raiz (modern-web-guidance: group-element-transitions) */
+  view-transition-name: none;
+
+  /* Paleta primaria de marca */
+  --color-cyan: #00f2ff;
+  --color-purple: #673de6;
+  --color-lavender: #8277f2;
+  --color-magenta: #ff00e5;
+  --color-dark: #121028;
+  --color-void: #050617;
+
+  /* Cores oficiais da marca parceira NewDreams */
+  --brand-newdreams-cyan: #00d4ff;
+  --brand-newdreams-magenta: #ff245c;
+
+  /* Textos e hierarquia de leitura (contraste WCAG AA reforçado sobre vidro .glass) */
+  --color-text: #f9f9fbf7;
+  --color-text-muted: #f7f7f7e0;
+  --color-text-soft: #f7f7f7bd;
+
+  /* Variantes translucidas e brilhos neon */
+  --color-cyan-14t: #00f2ff24;
+  --color-cyan-20t: #00f2ff33;
+  --color-cyan-32t: #00f2ff52;
+  --color-cyan-44t: #00f2ff70;
+  --color-cyan-50t: #00f2ff80;
+  --color-purple-36t: #673de65c;
+  --color-magenta-16t: #ff00e529;
+  --color-magenta-28t: #ff00e547;
+  --color-magenta-50t: #ff00e580;
+  --color-dark-56t: #1210288f;
+  --color-dark-82t: #121028d1;
+  --color-white-16t: #f7f7f729;
+  --color-white-24t: #f7f7f73d;
+
+  /* Gradientes assinatura Dula.One */
+  --gradient-primary: linear-gradient(90deg, #00f2ff 0%, #673de6 52%, #ff00e5 100%);
+  --gradient-button: linear-gradient(90deg, #00f2ff 0%, #673de6 58%, #ff00e5 100%);
+  --gradient-hero-highlight: linear-gradient(90deg, #00f2ff 0%, #8277f2 54%, #ff00e5 100%);
+  --gradient-divider: linear-gradient(90deg, #00f2ff80 0%, #ff00e580 100%);
+  --gradient-glass: linear-gradient(
+    160deg,
+    rgba(0, 242, 255, 0.22) 0%,
+    rgba(76, 76, 106, 0.3) 18%,
+    rgba(58, 56, 90, 0.3) 82%,
+    rgba(255, 0, 229, 0.22) 100%
+  );
+
+  /* Sombras e glows */
+  --shadow-cyan: 0 0 24px 0 #00f2ff52;
+  --shadow-magenta: 0 0 32px 0 #ff00e547;
+  --shadow-purple: 0 0 32px 0 #673de65c;
+  --shadow-text-cyan: 0 0 24px rgba(0, 242, 255, 0.34);
+  --shadow-glass:
+    -4px -4px 24px -4px #00f2ff80,
+    4px 4px 24px -8px #ff00e580,
+    0 0 10px 0 rgba(247, 247, 247, 0.55) inset,
+    0 12px 20px 0 rgba(10, 9, 28, 0.62);
+
+  /* Familias tipograficas oficiais */
+  --font-title: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Hanken Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-accent: "Orbitron", "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala tipografica responsiva calibrada para leitura humana */
+  --text-xs: clamp(0.875rem, 0.9vw, 0.9375rem);
+  --text-sm: clamp(0.9375rem, 0.98vw, 1rem);
+  --text-base: clamp(1rem, 1.05vw, 1.125rem);
+  --text-md: clamp(1.125rem, 1.28vw, 1.35rem);
+  --text-lg: clamp(1.25rem, 1.55vw, 1.625rem);
+  --text-xl: clamp(1.5rem, 2vw, 2.15rem);
+  --text-2xl: clamp(1.75rem, 2.8vw, 2.95rem);
+  --text-hero: clamp(2.15rem, 4.3vw, 4.35rem);
+
+  /* Metricas estruturais e raios */
+  --container-max: 1680px;
+  --header-height: 92px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Curvas de animacao intencionais (emil-design-eng) */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}

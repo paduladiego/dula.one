@@ -1,0 +1,59 @@
+# Especificação Visual e Front-End — `dula.one/projetos` (`INFRASTRUCTURE-LANDING.md`)
+
+## 1. Paridade Visual com `https://dula.one` (WordPress em Produção)
+Este documento governa exclusivamente o escopo de interface, identidade visual, tipografia, movimento e Core Web Vitals da página `https://dula.one/projetos`, garantindo continuidade visual perfeita com o site WordPress publicado.
+
+---
+
+## 2. Design Tokens Oficiais Extraídos de Produção
+
+### 2.1 Paleta de Cores e Transparências
+- **Cores Base da Marca:**
+  - `--color-cyan`: `#00F2FF` (destaque primário, eyebrows, contadores, bordas ativas e estado ativo de navegação)
+  - `--color-purple`: `#673DE6` (ponto intermediário de gradientes e ambientação espacial)
+  - `--color-magenta`: `#FF00E5` (estado hover de links/cards, glow secundário e fechamento de gradientes)
+  - `--color-dark`: `#121028` (azul-marinho cósmico profundo)
+  - `--bg-void`: `#050617` (fundo de segurança antes/abaixo das texturas `.webp`)
+- **Identidade Oficial de Marca Parceira (`NewDreams`):**
+  - Sempre que a marca `NewDreams` for exibida visualmente na interface (títulos, descrições, cards, modal `<dialog>` e traduções `PT`/`EN`/`ES`), o trecho **`New`** deve usar obrigatoriamente `--brand-newdreams-cyan: #00d4ff` e o trecho **`Dreams`** deve usar `--brand-newdreams-magenta: #ff245c` (via classes `.brand-newdreams__new` e `.brand-newdreams__dreams`, sem CSS inline nem `innerHTML` inseguro).
+- **Texto e Contraste (WCAG AA sobre fundo escuro):**
+  - `--color-text`: `#F7F7F7F2` (~95% branco para títulos e leitura principal)
+  - `--color-text-muted`: `#F7F7F7CC` (~80% branco para descrições e subtítulos)
+- **Variantes Translúcidas e Glows:**
+  - `--color-cyan-20t`: `#00F2FF33` | `--color-cyan-32t`: `#00F2FF52` | `--color-cyan-44t`: `#00F2FF70` | `--color-cyan-50t`: `#00F2FF80`
+  - `--color-magenta-20t`: `#FF00E533` | `--color-magenta-28t`: `#FF00E547` | `--color-magenta-50t`: `#FF00E580`
+  - `--color-dark-56t`: `#1210288F`
+  - `--gradient-primary`: `linear-gradient(90deg, #00F2FF 0%, #673DE6 52%, #FF00E5 100%)`
+  - `--gradient-button`: `linear-gradient(90deg, #00F2FF 0%, #673DE6 58%, #FF00E5 100%)`
+
+### 2.2 Sistema Tipográfico (Google Fonts `display=swap`)
+- **Títulos Hero, Subtítulos Estruturais, Navegação e Botões (`--font-title`):** `"Space Grotesk", sans-serif` (pesos `600`, `700`)
+- **Títulos de Seção (`H2`), Eyebrows, Métricas e Títulos de Card (`--font-accent`):** `"Orbitron", sans-serif` (peso `700`, `uppercase`, `letter-spacing` controlado)
+- **Corpo de Texto e Leitura Longa (`--font-body`):** `"Inter", "Hanken Grotesk", sans-serif` (pesos `400`, `500`, `600`)
+- **Badges de Stack Tecnológica (`--font-mono`):** `"JetBrains Mono", monospace` (peso `500`)
+
+### 2.3 Superfície Assinatura `.glass` e Divisores Luminosos
+- **Card `.glass`:**
+  - `border-radius: 16px`
+  - `border: 2px solid var(--color-cyan-32t)` (refinado a partir do visual Elementor para nitidez em telas Retina e mobile)
+  - `background-image: linear-gradient(160deg, #00f2ff26 0%, #1a1838bf 18%, #121028d9 82%, #ff00e526 100%)`
+  - `backdrop-filter: blur(10px) saturate(140%)` (com fallback sólido em `@supports not (backdrop-filter: blur(1px))`)
+  - `box-shadow: -4px -4px 24px -6px #00f2ff66, 4px 4px 24px -8px #ff00e566, 0 12px 24px #050617cc`
+- **Divisor de Seção (`.section-divider`):** Barra elíptica luminosa sob os títulos `H2` com gradiente ciano→magenta e glow difuso, espelhando `.division` do site principal.
+- **Scrollbar Customizada:** Barra vertical de `0.5rem` sobre trilha `#121028` com thumb em `--gradient-primary`.
+
+---
+
+## 3. Diretrizes de Engenharia de UI, Motion e Mobile-Native
+Baseadas nas skills `modern-web-guidance`, `emil-design-eng` e `mobile-native`:
+1. **Hover Restrito a Dispositivos de Ponteiro Fino:** Toda elevação ou escala de hover (`transform: translateY(-2px)` / `scale3d(1.015, 1.015, 1)`) fica encapsulada em `@media (hover: hover) and (pointer: fine)` para evitar *sticky hover* em smartphones.
+2. **Feedback Tátil Imediato (`:active`):** Todos os botões, chips de filtro e cards clicáveis aplicam `transform: scale(0.97)` com transição rápida (`140ms cubic-bezier(0.23, 1, 0.32, 1)`) e `touch-action: manipulation`.
+3. **Viewport Mobile Estável:** Hero dimensionado com `min-height: 100svh` (evitando salto de layout quando a barra de endereço do navegador móvel recolhe), `viewport-fit=cover`, `-webkit-tap-highlight-color: transparent` e alvos de toque mínimos de `44px × 44px`.
+4. **Acessibilidade e Movimento Reduzido:**
+   - Skip-link visível no primeiro `Tab` (`Pular para o conteúdo`).
+   - Anéis `:focus-visible` nítidos em `#00F2FF` (`2px solid`, `outline-offset: 3px`).
+   - Em `@media (prefers-reduced-motion: reduce)`, desativação integral de deslocamentos, contadores animados e parallax fixo (`background-attachment: scroll` também em telas móveis para evitar engasgos de GPU no iOS/Android).
+5. **Modal `<dialog>` de Ficha Técnica de Projeto:**
+   - Utiliza `<dialog closedby="any">` nativo aberto via `.showModal()`, foco automático controlado com devolução ao botão acionador, fechamento declarativo por tecla `Escape` e clique no `::backdrop` (*light dismiss* com fallback `getBoundingClientRect()` para navegadores sem `closedBy`), animação discreta de entrada/saída via `@starting-style` + `transition-behavior: allow-discrete` + fallback `[data-closing]`, e contenção de rolagem de fundo sem layout shift via `dialog:modal { overscroll-behavior: contain; }` e `dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }`.
+6. **Core Web Vitals:**
+   - Asset de fundo do Hero (`<img>` dedicada) com `fetchpriority="high"`, dimensões explícitas (`width`/`height`) em todas as mídias (`CLS = 0`), `loading="lazy"` nas imagens abaixo da dobra e `content-visibility: auto` nas seções secundárias.
