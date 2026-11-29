@@ -15,6 +15,9 @@ const REVEAL_SELECTOR = [
   '.pillars-grid',
   '.quickwins-grid',
   '.featured-cases-grid',
+  '.method-grid',
+  '.stack-grid',
+  '.leadership-card',
   '.cta-banner',
 ].join(', ');
 

@@ -47,6 +47,10 @@ test('Folha effects.css deve estar vinculada na Home e em /projetos/ sem transit
     effectsCss.includes('.glass-interactive::before') && effectsCss.includes('.glass-interactive::after'),
     'src/styles/effects.css deve declarar SpotlightCard e GlareHover sobre .glass-interactive'
   );
+  assert.ok(
+    effectsCss.includes('.gradient-text-hero'),
+    'src/styles/effects.css deve estender ShinyText tambem ao Hero de /projetos/'
+  );
 });
 
 test('Controladores OOP de efeitos nao devem usar innerHTML e devem respeitar prefers-reduced-motion: reduce', async () => {
@@ -56,6 +60,17 @@ test('Controladores OOP de efeitos nao devem usar innerHTML e devem respeitar pr
   ]) {
     const source = await readFile(path.join(PROJECT_ROOT, relPath), 'utf8');
     assert.doesNotMatch(source, /\.innerHTML\s*=/, `Uso proibido de innerHTML em ${relPath}`);
+  }
+
+  const motionSource = await readFile(
+    path.join(PROJECT_ROOT, 'src', 'js', 'effects', 'MotionEffectsController.js'),
+    'utf8'
+  );
+  for (const selector of ['.method-grid', '.stack-grid', '.leadership-card']) {
+    assert.ok(
+      motionSource.includes(selector),
+      `MotionEffectsController deve cobrir secao abaixo da dobra ${selector} em /projetos/`
+    );
   }
 
   let listenerRegistered = false;

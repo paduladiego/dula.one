@@ -10,6 +10,24 @@ import { APP_EVENTS } from '../core/EventBus.js';
 import { I18nService } from '../i18n/I18nService.js';
 
 /**
+ * Resolve o identificador semantico da secao de origem de um clique para telemetria.
+ *
+ * @param {Element | null} element Elemento acionado pelo usuario.
+ * @returns {string} ID da secao, landmark (`header`/`footer`/`aside`) ou `page`.
+ */
+function resolveSectionContext(element) {
+  const sectionEl = element?.closest?.('section[id]');
+  if (sectionEl?.getAttribute) {
+    return sectionEl.getAttribute('id') || 'section';
+  }
+  const landmarkEl = element?.closest?.('header, footer, aside');
+  if (landmarkEl?.tagName) {
+    return landmarkEl.tagName.toLowerCase();
+  }
+  return 'page';
+}
+
+/**
  * Controlador de navegacao responsiva e alternancia de idiomas do cabecalho.
  */
 export class HeaderController {
@@ -50,6 +68,7 @@ export class HeaderController {
   init() {
     this.initMobileNavigation();
     this.syncLanguageLinks();
+    this.initInteractionTracking();
 
     this.eventBus?.on(APP_EVENTS.QUICKWIN_OFFER_SELECTED, (payload) => {
       if (payload && typeof payload === 'object' && 'offerSlug' in payload) {
@@ -155,5 +174,48 @@ export class HeaderController {
     }
     this.toggleButton.setAttribute('aria-expanded', 'false');
     this.navMenu.hidden = true;
+  }
+
+  /**
+   * Emite eventos desacoplados no `EventBus` ao alternar idioma (`PT | EN | ES`),
+   * cruzar da Home para `/projetos/` (`data-projects-link`) ou clicar em CTAs de WhatsApp.
+   *
+   * @returns {void}
+   */
+  initInteractionTracking() {
+    if (!this.eventBus || typeof this.root?.addEventListener !== 'function') {
+      return;
+    }
+
+    this.root.addEventListener('click', (event) => {
+      const target = event?.target;
+      if (!target || typeof target.closest !== 'function') {
+        return;
+      }
+
+      const langLink = target.closest('[data-lang-switch]');
+      if (langLink) {
+        this.eventBus.emit(APP_EVENTS.LOCALE_CHANGED, {
+          locale: langLink.getAttribute('data-lang-switch') || '',
+          fromLocale: this.i18nService?.getLocale() || 'pt-BR',
+        });
+      }
+
+      const projectsBridge = target.closest('[data-projects-link]');
+      if (projectsBridge) {
+        this.eventBus.emit(APP_EVENTS.PROJECTS_BRIDGE_CLICKED, {
+          targetPath: projectsBridge.getAttribute('href') || '',
+          sourceSection: resolveSectionContext(projectsBridge),
+        });
+      }
+
+      const whatsappCta = target.closest('[data-i18n-wa]');
+      if (whatsappCta && !whatsappCta.closest('[data-diagnostic-whatsapp]')) {
+        this.eventBus.emit(APP_EVENTS.CTA_WHATSAPP_CLICKED, {
+          ctaKey: whatsappCta.getAttribute('data-i18n-wa') || '',
+          sourceSection: resolveSectionContext(whatsappCta),
+        });
+      }
+    });
   }
 }

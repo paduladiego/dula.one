@@ -73,11 +73,13 @@
 /* ShinyText discreto e animacoes GPU quando o usuario nao reduz movimento */
 @media (prefers-reduced-motion: no-preference) {
   .eyebrow,
-  .hero-title--home .hero-title-highlight {
+  .hero-title--home .hero-title-highlight,
+  .gradient-text-hero {
     background-size: 200% auto;
   }
 
-  .hero-title--home .hero-title-highlight {
+  .hero-title--home .hero-title-highlight,
+  .gradient-text-hero {
     animation: dula-shiny-sweep 7s ease-in-out infinite;
   }
 
@@ -266,6 +268,7 @@ body[data-page="home"] .hero-section > .container {
 /* Desligamento integral para usuarios com preferencia de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   .hero-title--home .hero-title-highlight,
+  .gradient-text-hero,
   body[data-page="home"] .hero-copy > *,
   .home-process-track::after,
   .home-process-step .home-process-orb {

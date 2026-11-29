@@ -130,8 +130,39 @@ export class TelemetryService {
     this.eventBus.on(APP_EVENTS.LOCALE_CHANGED, (payload) => {
       this.trackEvent('locale_change', {
         target_locale: String(payload?.locale || this.i18nService.getLocale()),
+        from_locale: String(payload?.fromLocale || this.i18nService.getLocale()),
       });
     });
+
+    this.eventBus.on(APP_EVENTS.CTA_WHATSAPP_CLICKED, (payload) => {
+      this.trackEvent('whatsapp_cta_click', {
+        cta_key: String(payload?.ctaKey || ''),
+        source_section: String(payload?.sourceSection || ''),
+      });
+    });
+
+    this.eventBus.on(APP_EVENTS.PROJECTS_BRIDGE_CLICKED, (payload) => {
+      this.trackEvent('home_to_projects_click', {
+        target_path: String(payload?.targetPath || ''),
+        source_section: String(payload?.sourceSection || ''),
+      });
+    });
+  }
+
+  /**
+   * Identifica se o contexto ativo pertence a Home (`home`) ou a `/projetos/` (`projects`).
+   *
+   * @returns {'home' | 'projects'} Classificacao normalizada da pagina ativa.
+   */
+  resolvePageKind() {
+    if (this.documentObj?.body?.dataset?.page === 'home') {
+      return 'home';
+    }
+    const pathname = String(this.windowObj?.location?.pathname || '/projetos/');
+    if (/^\/(?:(?:en|es)\/)?(?:index\.html)?$/i.test(pathname)) {
+      return 'home';
+    }
+    return 'projects';
   }
 
   /**
@@ -213,6 +244,7 @@ export class TelemetryService {
     this.windowObj.gtag('config', this.ga4MeasurementId, {
       anonymize_ip: true,
       page_locale: this.i18nService.getLocale(),
+      page_kind: this.resolvePageKind(),
     });
 
     const scriptEl = this.documentObj.createElement('script');
@@ -244,6 +276,7 @@ export class TelemetryService {
     });
     this.windowObj.clarity('consent', true);
     this.windowObj.clarity('set', 'locale', this.i18nService.getLocale());
+    this.windowObj.clarity('set', 'page_kind', this.resolvePageKind());
 
     const scriptEl = this.documentObj.createElement('script');
     scriptEl.async = true;
@@ -264,10 +297,12 @@ export class TelemetryService {
       return;
     }
 
+    const pageKind = this.resolvePageKind();
     const enrichedParams = {
       ...params,
       locale: this.i18nService.getLocale(),
-      page_path: this.windowObj.location?.pathname || '/projetos/',
+      page_kind: pageKind,
+      page_path: this.windowObj.location?.pathname || (pageKind === 'home' ? '/' : '/projetos/'),
     };
 
     if (typeof this.windowObj.gtag === 'function') {

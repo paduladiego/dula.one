@@ -12,10 +12,10 @@
 | **Milestone 4** | Catálogo Inicial de Serviços, Portfólio e Modal de Cases | Done | `4 / 4` |
 | **Milestone 5** | Base Visual, Widescreen, Fontes, Zero Inline CSS e Estrutura de Serviços Rápidos | Done | `6 / 6` |
 | **Milestone 6** | NDA Zero-Leak, Novos Projetos e Arquitetura OOP em `src/js/` já `i18n-ready` | Done | `6 / 6` |
-| **Milestone 7** | Estrutura Multi-Idioma (`/projetos/`, `/en/`, `/es/`), Pré-Renderização, SEO/GEO e Fallback `PT-BR` | Done | `4 / 4` |
-| **Milestone 8** | LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity) | Done | `3 / 3` |
+| **Milestone 7** | Estrutura Multi-Idioma (`/` e `/projetos/` em `PT`/`EN`/`ES`), Pré-Renderização, SEO/GEO e Fallback `PT-BR` | Done | `5 / 5` |
+| **Milestone 8** | LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity) em Todo o Site | Done | `4 / 4` |
 | **Milestone 9** | Replicação da Home (`https://dula.one/`) 100% em `PT-BR` na Arquitetura Compartilhada | Done | `4 / 4` |
-| **Milestone 10** | Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA | Done | `4 / 4` |
+| **Milestone 10** | Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA | Done | `5 / 5` |
 | **Milestone 11** | Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR` | Pending | `0 / 2` |
 | **Milestone 12** | Guia Interno de Prospecção B2B e Campanha Comercial | Pending | `0 / 1` entrega técnica |
 | **Milestone 13** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | Pending | `0 / 3` |
@@ -104,7 +104,7 @@
 
 ---
 
-## Milestone 7 — Estrutura Multi-Idioma (`/projetos/`, `/en/`, `/es/`), Pré-Renderização, SEO/GEO e Fallback `PT-BR`
+## Milestone 7 — Estrutura Multi-Idioma (`/` e `/projetos/` em `PT`/`EN`/`ES`), Pré-Renderização, SEO/GEO e Fallback `PT-BR`
 
 - [x] **Issue 7.1 — Criar dicionários base `en.json` e `es.json` com trava de paridade e fallback automático para `pt-BR`**
   - *Critério de pronto:* `pt-BR.json`, `en.json` e `es.json` estruturados em paridade para a vitrine de `/projetos/`, com motor cliente e pré-renderizador configurados para herdar automaticamente o original `pt-BR.json` sempre que um idioma ou chave nova ainda não estiver traduzida.
@@ -114,10 +114,12 @@
   - *Critério de pronto:* O servidor de desenvolvimento e o empacotador usam o mesmo motor sobre os dicionários JSON para entregar `/projetos/`, `/projetos/en/` e `/projetos/es/`; com JavaScript desativado, o HTML inicial já exibe título, oferta e link de WhatsApp no idioma da rota (ou fallback `pt-BR`). A geração de `00_Dist/` continua bloqueada até autorização na Milestone 13.
 - [x] **Issue 7.4 — Configurar SEO internacional (`hreflang`, `canonical`, Open Graph) e dados estruturados SEO/GEO**
   - *Critério de pronto:* Marcações canônicas, alternativas entre Português, Inglês e Espanhol e metadados estruturados JSON-LD localizados descrevendo organização, serviços, serviços rápidos, liderança e catálogo para buscadores tradicionais e motores de inteligência artificial.
+- [x] **Issue 7.5 — Estender sincronização cliente de links WhatsApp (`data-i18n-wa`), governança (`README.md`/`PLAN.md`) e validação de `00_Dist/` para 100% do ecossistema (`/` e `/projetos/`)**
+  - *Critério de pronto:* Serviço de idiomas no cliente sincronizando também links `data-i18n-wa` na Home e em `/projetos/`, teste de integridade condicional de `00_Dist/` validando tanto a raiz da Home (`/`, `/en/`, `/es/`, `.htaccess` e bloqueio de `home.html` bruto) quanto `/projetos/` nas três rotas, e documentação de entrada (`README.md`, `PLAN.md` e `package.json`) refletindo o ecossistema completo.
 
 ---
 
-## Milestone 8 — LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity)
+## Milestone 8 — LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity) em Todo o Site
 
 - [x] **Issue 8.1 — Implementar gestor de consentimento LGPD não-bloqueante e revogável (`ConsentManager`)**
   - *Critério de pronto:* Barra discreta em estilo vidro localizada permitindo aceitar ou recusar métricas analíticas, inicializando armazenamento analítico como negado por padrão (Consent Mode v2), sem bloquear a leitura e com opção permanente no rodapé para alterar ou revogar a escolha.
@@ -125,6 +127,8 @@
   - *Critério de pronto:* Ambos os serviços respeitam estritamente o consentimento LGPD e só são carregados após a pintura crítica inicial da página, sem gravar cookies analíticos antes do aceite.
 - [x] **Issue 8.3 — Assinar eventos de idioma, portfólio e funil B2B no barramento para medição completa**
   - *Critério de pronto:* GA4 e Clarity registram automaticamente o idioma ativo (`/projetos/`, `/en/`, `/es/`), campanhas `?foco=...`, filtros aplicados, abertura de cases e cliques do diagnóstico para WhatsApp sem precisar alterar outros módulos.
+- [x] **Issue 8.4 — Estender telemetria orientada a eventos (GA4 + Clarity) para a Home (`/`), alternância de idioma (`PT | EN | ES`) e pontes de navegação para `/projetos/`**
+  - *Critério de pronto:* Seletor `PT | EN | ES` emitindo efetivamente o evento de troca de idioma no barramento em ambas as páginas, cliques nos CTAs de WhatsApp da Home e links `data-projects-link` (incluindo atalho rápido e cards de *Projetos Ideais*) registrados com distinção de `page_kind` (`home` vs `projects`) em GA4 e Clarity exclusivamente sob consentimento LGPD, com cobertura automatizada em `tests/telemetryConsent.test.mjs`.
 
 ---
 
@@ -151,6 +155,8 @@
   - *Critério de pronto:* Conjunto total de scripts próprios mantido enxuto em todo o ecossistema sem dependências externas pesadas, com rolagem e toque suaves em smartphones.
 - [x] **Issue 10.4 — Auditar acessibilidade completa por teclado, leitores de tela e contraste (WCAG 2.2 AA) nas duas páginas**
   - *Critério de pronto:* Ordem lógica de foco, anúncios `aria-live`, hierarquia de títulos, contraste sobre vidro e fundo animado e alvos de toque mínimos aprovados simultaneamente na Home e em `/projetos/`.
+- [x] **Issue 10.5 — Fechar paridade integral de micro-interações GPU (`ShinyText` e `ScrollReveal`) entre Home e `/projetos/`**
+  - *Critério de pronto:* Brilho `ShinyText` estendido ao destaque do Hero de `/projetos/` (`.gradient-text-hero`) e seções abaixo da dobra de `/projetos/` (`.method-grid`, `.stack-grid` e `.leadership-card`) integradas ao `ScrollReveal` sem impactar o LCP nem `prefers-reduced-motion`, mantendo 100% de consistência visual entre as duas páginas.
 
 ---
 
@@ -166,7 +172,7 @@
 ## Milestone 12 — Guia Interno de Prospecção B2B e Campanha Comercial
 
 - [ ] **Issue 12.1 — Preparar o guia interno de prospecção B2B**
-  - *Critério de pronto:* O guia em `00_DevInfo/` associa cada oferta rápida a um perfil de empresa, um sinal observável de necessidade, uma abordagem curta e um link de campanha `?foco=...` (exemplo para Página Express: comércio local que divulga pelo Instagram e precisa reunir serviços e pedidos de orçamento em um único endereço).
+  - *Critério de pronto:* O guia em `00_DevInfo/` associa cada oferta rápida a um perfil de empresa, um sinal observável de necessidade, uma abordagem curta, a porta institucional via Home (`/`) e o link direto de campanha `/projetos/?foco=...` (exemplo para Página Express: comércio local que divulga pelo Instagram e precisa reunir serviços e pedidos de orçamento em um único endereço).
 
 ### Meta comercial — pós-publicação (acompanhamento próprio)
 

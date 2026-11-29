@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Pagina oficial de Servicos e Portfolio da Dula.One (https://dula.one/projetos)",
+  "description": "Ecossistema web estatico oficial da Dula.One (https://dula.one e https://dula.one/projetos)",
   "engines": {
     "node": ">=22.0.0"
   },

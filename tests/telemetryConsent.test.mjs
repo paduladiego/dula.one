@@ -14,6 +14,7 @@ import {
   CONSENT_STORAGE_KEY,
   ConsentManager,
 } from '../src/js/telemetry/ConsentManager.js';
+import { HeaderController } from '../src/js/navigation/HeaderController.js';
 import { TelemetryService } from '../src/js/telemetry/TelemetryService.js';
 
 /**
@@ -21,9 +22,13 @@ import { TelemetryService } from '../src/js/telemetry/TelemetryService.js';
  * o ciclo completo de consentimento LGPD sem rede nem navegador.
  *
  * @param {string} [initialDecisionJson=''] Payload inicial opcional salvo em localStorage.
+ * @param {{ pathname?: string, pageKind?: string }} [routeOptions={}] Contexto opcional da rota simulada.
  * @returns {Object} Ambiente simulado pronto para `ConsentManager` e `TelemetryService`.
  */
-function createTelemetrySandbox(initialDecisionJson = '') {
+function createTelemetrySandbox(
+  initialDecisionJson = '',
+  { pathname = '/projetos/en/', pageKind = 'projects' } = {}
+) {
   const store = new Map();
   if (initialDecisionJson) {
     store.set(CONSENT_STORAGE_KEY, initialDecisionJson);
@@ -73,6 +78,7 @@ function createTelemetrySandbox(initialDecisionJson = '') {
 
   const documentObj = {
     readyState: 'complete',
+    body: { dataset: { page: pageKind } },
     head: headEl,
     documentElement: headEl,
     getElementById: (id) => (id === 'lgpd-consent-bar' ? bannerEl : null),
@@ -96,11 +102,27 @@ function createTelemetrySandbox(initialDecisionJson = '') {
   };
 
   const windowObj = {
-    location: { pathname: '/projetos/en/' },
+    location: { pathname },
     localStorage: storage,
   };
 
-  return { storage, bannerEl, acceptBtn, denyBtn, footerOpenBtn, headEl, documentObj, windowObj };
+  const dispatchDocumentClick = (target) => {
+    for (const fn of docListeners.get('click') || []) {
+      fn({ target });
+    }
+  };
+
+  return {
+    storage,
+    bannerEl,
+    acceptBtn,
+    denyBtn,
+    footerOpenBtn,
+    headEl,
+    documentObj,
+    windowObj,
+    dispatchDocumentClick,
+  };
 }
 
 test('BrandRepository deve declarar os IDs oficiais aprovados de GA4 e Microsoft Clarity', () => {
@@ -214,4 +236,120 @@ test('LGPD Consent Mode v2 deve iniciar negado e bloquear GA4/Clarity ate aceite
     category: 'systems-rpa',
   });
   assert.equal(sandbox.windowObj.dataLayer.length, countAfterRevoke);
+});
+
+test('Issue 8.4: Telemetria deve cobrir Home (/), alternancia PT|EN|ES, pontes data-projects-link e CTAs WhatsApp', () => {
+  const sandbox = createTelemetrySandbox('', { pathname: '/', pageKind: 'home' });
+  const eventBus = new EventBus();
+  const i18nService = new I18nService({ locale: 'pt-BR', dictionary: {} });
+  const brandConfig = new BrandRepository().getConfig();
+
+  const consentManager = new ConsentManager({
+    storage: sandbox.storage,
+    eventBus,
+    root: sandbox.documentObj,
+    windowObj: sandbox.windowObj,
+  });
+
+  const telemetryService = new TelemetryService({
+    ga4MeasurementId: brandConfig.telemetry.ga4MeasurementId,
+    clarityProjectId: brandConfig.telemetry.clarityProjectId,
+    consentManager,
+    i18nService,
+    eventBus,
+    documentObj: sandbox.documentObj,
+    windowObj: sandbox.windowObj,
+    scheduleIdle: (cb) => cb(),
+  });
+
+  const headerController = new HeaderController({
+    toggleButton: null,
+    navMenu: null,
+    i18nService,
+    eventBus,
+    root: sandbox.documentObj,
+    locationObj: sandbox.windowObj.location,
+  });
+
+  telemetryService.init();
+  consentManager.init();
+  headerController.init();
+
+  const createClickableNode = (attrs, sectionId = 'inicio') => {
+    const node = {
+      tagName: 'A',
+      getAttribute: (name) => attrs[name] ?? null,
+      closest: (selector) => {
+        if (selector === 'section[id]' && sectionId) {
+          return { getAttribute: () => sectionId };
+        }
+        return selector in attrs || Object.keys(attrs).some((key) => selector === `[${key}]`)
+          ? node
+          : null;
+      },
+    };
+    return node;
+  };
+
+  const langNode = createClickableNode({ 'data-lang-switch': 'en' }, '');
+  const projectsBridgeNode = createClickableNode(
+    { 'data-projects-link': '', href: './projetos/?categoria=systems-rpa#catalogo' },
+    'projetos-ideais'
+  );
+  const homeWaNode = createClickableNode({ 'data-i18n-wa': 'home.hero.defaultWaMessage' }, 'inicio');
+  const diagnosticWaNode = createClickableNode(
+    { 'data-i18n-wa': 'quickWins.diagnostic.initialMessage', 'data-diagnostic-whatsapp': '' },
+    'servicos-rapidos'
+  );
+
+  // Cliques antes do aceite LGPD nao devem registrar eventos no GA4
+  const beforeConsentLen = sandbox.windowObj.dataLayer.length;
+  sandbox.dispatchDocumentClick(langNode);
+  sandbox.dispatchDocumentClick(projectsBridgeNode);
+  sandbox.dispatchDocumentClick(homeWaNode);
+  assert.equal(sandbox.windowObj.dataLayer.length, beforeConsentLen);
+
+  // Apos aceite: configura GA4/Clarity com page_kind=home e registra eventos esperados
+  sandbox.acceptBtn.click();
+  sandbox.dispatchDocumentClick(langNode);
+  sandbox.dispatchDocumentClick(projectsBridgeNode);
+  sandbox.dispatchDocumentClick(homeWaNode);
+  sandbox.dispatchDocumentClick(diagnosticWaNode);
+
+  const gaConfig = sandbox.windowObj.dataLayer
+    .map((entry) => Array.from(entry))
+    .find((args) => args[0] === 'config');
+  assert.equal(gaConfig?.[2]?.page_kind, 'home');
+
+  const claritySetCalls = (sandbox.windowObj.clarity?.q || [])
+    .map((entry) => Array.from(entry))
+    .filter((args) => args[0] === 'set');
+  assert.ok(claritySetCalls.some((args) => args[1] === 'page_kind' && args[2] === 'home'));
+
+  const emittedEvents = sandbox.windowObj.dataLayer
+    .map((entry) => Array.from(entry))
+    .filter((args) => args[0] === 'event');
+
+  assert.ok(
+    emittedEvents.some(
+      (args) =>
+        args[1] === 'locale_change' &&
+        args[2].target_locale === 'en' &&
+        args[2].page_kind === 'home' &&
+        args[2].page_path === '/'
+    )
+  );
+  assert.ok(
+    emittedEvents.some(
+      (args) =>
+        args[1] === 'home_to_projects_click' &&
+        args[2].source_section === 'projetos-ideais' &&
+        args[2].page_kind === 'home'
+    )
+  );
+
+  const waCtaEvents = emittedEvents.filter((args) => args[1] === 'whatsapp_cta_click');
+  assert.equal(waCtaEvents.length, 1, 'Botao exclusivo [data-diagnostic-whatsapp] nao deve duplicar whatsapp_cta_click');
+  assert.equal(waCtaEvents[0][2].cta_key, 'home.hero.defaultWaMessage');
+  assert.equal(waCtaEvents[0][2].source_section, 'inicio');
 });

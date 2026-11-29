@@ -265,13 +265,15 @@ export class I18nService {
   }
 
   /**
-   * Aplica todas as chaves `data-i18n*` declaradas em um escopo DOM.
+   * Aplica todas as chaves `data-i18n*` declaradas em um escopo DOM, incluindo
+   * sincronizacao opcional de links comerciais WhatsApp (`data-i18n-wa`).
    *
    * @param {ParentNode} [root=document] Raiz de busca DOM.
    * @param {{ setFormattedText: (el: HTMLElement, text: string) => void } | null} [domSanitizer=null] Formatador seguro.
+   * @param {{ buildWhatsAppUrl: (message: string) => string } | null} [brandRepository=null] Construtor seguro de URLs WhatsApp.
    * @returns {void}
    */
-  applyToDocument(root = document, domSanitizer = null) {
+  applyToDocument(root = document, domSanitizer = null, brandRepository = null) {
     if (!root) {
       return;
     }
@@ -308,6 +310,15 @@ export class I18nService {
       const key = element.getAttribute('data-i18n-alt');
       if (key && this.hasKey(key)) {
         element.setAttribute('alt', this.t(key));
+      }
+    }
+
+    if (brandRepository && typeof brandRepository.buildWhatsAppUrl === 'function') {
+      for (const element of root.querySelectorAll('[data-i18n-wa]')) {
+        const key = element.getAttribute('data-i18n-wa');
+        if (key && this.hasKey(key)) {
+          element.setAttribute('href', brandRepository.buildWhatsAppUrl(this.t(key)));
+        }
       }
     }
   }

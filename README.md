@@ -1,6 +1,6 @@
-# Dula.One — Serviços & Portfólio (`https://dula.one/projetos`)
+# Dula.One — Ecossistema Web Oficial (`https://dula.one` e `/projetos`)
 
-Repositório oficial da página integrada de **Serviços Ofertados e Portfólio de Projetos Realizados** da **Dula.One**, projetada com paridade visual total ao site em produção (`https://dula.one`) e empacotamento estático de alta performance para coexistência direta com o WordPress em `public_html/projetos/`.
+Repositório oficial do ecossistema estático de alta performance da **Dula.One**, integrando a **Home institucional (`https://dula.one/` em `/`, `/en/`, `/es/`)** e a vitrine de **Serviços Ofertados, Serviços Rápidos e Portfólio (`https://dula.one/projetos/` em `/projetos/`, `/projetos/en/`, `/projetos/es/`)** com zero dependências externas, arquitetura OOP modular em ES Modules e empacotamento enxuto para hospedagem.
 
 > 📋 **Acompanhamento de Progresso (Comece por aqui):** Consulte [**`00_DevInfo/TASKS.md`**](./00_DevInfo/TASKS.md) para visualizar o Milestone ativo, as atividades em andamento e os critérios objetivos de conclusão.
 
@@ -12,8 +12,8 @@ Repositório oficial da página integrada de **Serviços Ofertados e Portfólio 
 | :--- | :--- |
 | [`00_DevInfo/TASKS.md`](./00_DevInfo/TASKS.md) | **Progresso e entregas:** Milestones, checklist de atividades e critérios de pronto. |
 | [`00_DevInfo/PLAN.md`](./00_DevInfo/PLAN.md) | **Blueprint da iniciativa:** Estrutura das seções, curadoria dos projetos e árvore alvo. |
-| [`00_DevInfo/INFRASTRUCTURE.md`](./00_DevInfo/INFRASTRUCTURE.md) | **Arquitetura estável:** Stack Native-First, fronteiras de módulos, segurança, Hostinger/WP e ADRs. |
-| [`00_DevInfo/INFRASTRUCTURE-LANDING.md`](./00_DevInfo/INFRASTRUCTURE-LANDING.md) | **Engenharia visual:** Design tokens extraídos do WordPress, superfície `.glass`, motion e Core Web Vitals. |
+| [`00_DevInfo/INFRASTRUCTURE.md`](./00_DevInfo/INFRASTRUCTURE.md) | **Arquitetura estável:** Stack Native-First, fronteiras de módulos, segurança, hospedagem e ADRs. |
+| [`00_DevInfo/INFRASTRUCTURE-LANDING.md`](./00_DevInfo/INFRASTRUCTURE-LANDING.md) | **Engenharia visual:** Design tokens oficiais da marca, superfície `.glass`, motion e Core Web Vitals. |
 | [`00_DevInfo/FileMap.md`](./00_DevInfo/FileMap.md) | **Navegação rápida:** Mapa fiel dos arquivos e diretórios presentes no projeto. |
 | [`00_DevInfo/dossi_institucional_servi_os_e_portf_lio_dula_one.md`](./00_DevInfo/dossi_institucional_servi_os_e_portf_lio_dula_one.md) | **Fonte de negócio:** Posicionamento oficial, 6 pilares de serviços, métricas e portfólio completo. |
 
@@ -21,8 +21,11 @@ Repositório oficial da página integrada de **Serviços Ofertados e Portfólio 
 
 ## Requisitos e Scripts Principais
 
-- **Runtime local para empacotamento:** Node.js `>= 22.0.0` (zero dependências externas de terceiros).
-- **Saída de publicação:** `00_Dist/projetos/` (pronta para upload direto em `public_html/projetos/` na Hostinger).
+- **Runtime local para desenvolvimento e empacotamento:** Node.js `>= 22.0.0` (zero dependências externas de terceiros).
+- **Saída de publicação (gerada apenas sob autorização na Milestone 13):** `00_Dist/` contendo Home (`/`, `/en/`, `/es/`) e `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`) prontos para upload em `public_html/`.
 - **Scripts definidos em `package.json`:**
-  - `npm run clean` — Limpa integralmente `00_Dist/projetos/`.
-  - `npm run build` — Limpa, copia seletivamente `src/`, minifica HTML/CSS/JS/JSON/SVG e gera o `.htaccess` de segurança.
+  - `npm run dev` — Servidor HTTP local pré-renderizando Home e `/projetos/` ao vivo nos 3 idiomas sem gerar `00_Dist/`.
+  - `npm test` — Executa toda a suíte automatizada (`node:test`) validando consultas, NDA Zero-Leak, CWV, WCAG 2.2 AA, efeitos GPU, LGPD e paridade i18n.
+  - `npm run sync-assets` — Copia os ativos visuais curados para `src/assets/`.
+  - `npm run clean` — Limpa integralmente `00_Dist/`.
+  - `npm run build` — Limpa, copia seletivamente `src/`, pré-renderiza as 6 rotas estáticas, minifica HTML/CSS/JS/JSON/SVG e gera o `.htaccess` de segurança.

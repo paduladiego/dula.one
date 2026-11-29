@@ -39,16 +39,17 @@ async function bootstrapApplication() {
 
   const { dictionary, fallbackDictionary } = await I18nService.loadWithFallback(activeLocale);
 
+  const brandRepository = new BrandRepository({ domSanitizer });
+  const brandConfig = brandRepository.getConfig();
+
   const i18nService = new I18nService({
     locale: activeLocale,
     dictionary,
     fallbackDictionary,
   });
   i18nService.applyDocumentMetadata(document);
-  i18nService.applyToDocument(document, domSanitizer);
+  i18nService.applyToDocument(document, domSanitizer, brandRepository);
 
-  const brandRepository = new BrandRepository({ domSanitizer });
-  const brandConfig = brandRepository.getConfig();
   const quickWinsRepository = new QuickWinsRepository();
   const portfolioRepository = new PortfolioRepository();
   const queryService = new PortfolioQueryService();

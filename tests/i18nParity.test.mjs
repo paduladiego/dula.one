@@ -281,4 +281,27 @@ test('Home pre-renderizada deve atender /, /en/ e /es/ com SEO/GEO e fallback au
     I18nService.buildLocaleHref('pt-BR', { pathname: '/es/', search: '', hash: '' }),
     '../'
   );
+
+  let appliedHref = '';
+  const mockWaAnchor = {
+    getAttribute: (name) => (name === 'data-i18n-wa' ? 'home.hero.defaultWaMessage' : null),
+    setAttribute: (name, value) => {
+      if (name === 'href') {
+        appliedHref = value;
+      }
+    },
+  };
+  const mockWaRoot = {
+    querySelectorAll: (selector) => (selector === '[data-i18n-wa]' ? [mockWaAnchor] : []),
+  };
+  const fallbackClientService = new I18nService({
+    locale: 'en',
+    dictionary: {},
+    fallbackDictionary: dictionaries['pt-BR'],
+  });
+  fallbackClientService.applyToDocument(mockWaRoot, null, brandRepository);
+  assert.equal(
+    appliedHref,
+    brandRepository.buildWhatsAppUrl(dictionaries['pt-BR'].home.hero.defaultWaMessage)
+  );
 });

@@ -9,27 +9,31 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
-const MAX_JS_BUDGET_BYTES = 120 * 1024;
-const MAX_CSS_BUDGET_BYTES = 80 * 1024;
+const MAX_JS_RAW_BYTES = 160 * 1024;
+const MAX_JS_GZIP_BYTES = 40 * 1024;
+const MAX_CSS_RAW_BYTES = 80 * 1024;
+const MAX_CSS_GZIP_BYTES = 25 * 1024;
 
 /**
- * Soma os bytes de todos os arquivos com determinada extensao dentro de um diretorio.
+ * Soma os bytes brutos e comprimidos (Gzip) de todos os arquivos com determinada extensao.
  *
  * @param {string} baseDir Diretorio raiz da varredura.
  * @param {string} targetExt Extensao alvo com ponto inicial (ex.: `.js`).
- * @returns {Promise<{ totalBytes: number, fileCount: number }>} Medicao agregada.
+ * @returns {Promise<{ totalBytes: number, gzipBytes: number, fileCount: number }>} Medicao agregada.
  */
 async function measureBytesByExtension(baseDir, targetExt) {
   const entries = await readdir(baseDir, { withFileTypes: true });
   let totalBytes = 0;
+  let gzipBytes = 0;
   let fileCount = 0;
 
   for (const entry of entries) {
@@ -37,15 +41,17 @@ async function measureBytesByExtension(baseDir, targetExt) {
     if (entry.isDirectory()) {
       const sub = await measureBytesByExtension(fullPath, targetExt);
       totalBytes += sub.totalBytes;
+      gzipBytes += sub.gzipBytes;
       fileCount += sub.fileCount;
     } else if (path.extname(entry.name).toLowerCase() === targetExt) {
-      const info = await stat(fullPath);
-      totalBytes += info.size;
+      const content = await readFile(fullPath);
+      totalBytes += content.length;
+      gzipBytes += gzipSync(content).length;
       fileCount += 1;
     }
   }
 
-  return { totalBytes, fileCount };
+  return { totalBytes, gzipBytes, fileCount };
 }
 
 test('Issue 10.3: Orcamento enxuto de scripts JS, CSS modular, zero dependencias externas e fluidez movel', async () => {
@@ -65,14 +71,22 @@ test('Issue 10.3: Orcamento enxuto de scripts JS, CSS modular, zero dependencias
 
   assert.ok(jsStats.fileCount >= 10, 'Esperados modulos ES em src/js/');
   assert.ok(
-    jsStats.totalBytes <= MAX_JS_BUDGET_BYTES,
-    `Pacote JS bruto (${jsStats.totalBytes} B) excede orcamento maximo (${MAX_JS_BUDGET_BYTES} B)`
+    jsStats.totalBytes <= MAX_JS_RAW_BYTES,
+    `Pacote JS fonte (${jsStats.totalBytes} B) excede orcamento bruto (${MAX_JS_RAW_BYTES} B)`
+  );
+  assert.ok(
+    jsStats.gzipBytes <= MAX_JS_GZIP_BYTES,
+    `Pacote JS comprimido (${jsStats.gzipBytes} B) excede teto de transferencia (${MAX_JS_GZIP_BYTES} B)`
   );
 
   assert.ok(cssStats.fileCount >= 5, 'Esperadas folhas CSS modulares em src/styles/');
   assert.ok(
-    cssStats.totalBytes <= MAX_CSS_BUDGET_BYTES,
-    `Folhas CSS brutas (${cssStats.totalBytes} B) excedem orcamento maximo (${MAX_CSS_BUDGET_BYTES} B)`
+    cssStats.totalBytes <= MAX_CSS_RAW_BYTES,
+    `Folhas CSS brutas (${cssStats.totalBytes} B) excedem orcamento (${MAX_CSS_RAW_BYTES} B)`
+  );
+  assert.ok(
+    cssStats.gzipBytes <= MAX_CSS_GZIP_BYTES,
+    `Folhas CSS comprimidas (${cssStats.gzipBytes} B) excedem teto de transferencia (${MAX_CSS_GZIP_BYTES} B)`
   );
 
   assert.ok(baseCss.includes('touch-action: manipulation;'), 'base.css deve prevenir delay de duplo toque');

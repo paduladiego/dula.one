@@ -20,6 +20,8 @@ export const APP_EVENTS = Object.freeze({
   QUICKWIN_FOCUS_APPLIED: 'quickwin:focus-applied',
   LOCALE_CHANGED: 'i18n:locale-changed',
   CONSENT_CHANGED: 'privacy:consent-changed',
+  CTA_WHATSAPP_CLICKED: 'cta:whatsapp-clicked',
+  PROJECTS_BRIDGE_CLICKED: 'navigation:projects-bridge-clicked',
 });
 
 /**

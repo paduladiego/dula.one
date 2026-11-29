@@ -18,7 +18,7 @@ import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
-const DIST_PROJETOS_DIR = path.join(PROJECT_ROOT, '00_Dist', 'projetos');
+const DIST_ROOT_DIR = path.join(PROJECT_ROOT, '00_Dist');
 
 const servicesRepository = new ServicesRepository();
 const portfolioRepository = new PortfolioRepository();
@@ -109,15 +109,32 @@ test('Composition Root src/js/app.js, dicionario pt-BR.json, index.html e home.h
   assert.ok(componentsCss.includes('backdrop-filter:'), 'Classe .glass deve aplicar backdrop-filter de desfoque');
 });
 
-test('Se 00_Dist/projetos existir, deve estar minificado, seguro e livre de arquivos de dev', async (t) => {
-  if (!(await directoryExists(DIST_PROJETOS_DIR))) {
-    t.skip('00_Dist/projetos ausente (gerado apenas sob comando explicito do usuario).');
+test('Se 00_Dist existir, deve conter Home + /projetos/ nos 3 idiomas, minificados e livres de templates/dev', async (t) => {
+  if (!(await directoryExists(DIST_ROOT_DIR))) {
+    t.skip('00_Dist ausente (gerado apenas sob comando explicito do usuario).');
     return;
   }
 
-  const distFiles = await listRelativeFiles(DIST_PROJETOS_DIR);
-  assert.ok(distFiles.includes('index.html'));
-  assert.ok(distFiles.includes('.htaccess'));
+  const distFiles = await listRelativeFiles(DIST_ROOT_DIR);
+  for (const requiredFile of [
+    'index.html',
+    'en/index.html',
+    'es/index.html',
+    '.htaccess',
+    'projetos/index.html',
+    'projetos/en/index.html',
+    'projetos/es/index.html',
+    'projetos/.htaccess',
+  ]) {
+    assert.ok(distFiles.includes(requiredFile), `Artefato obrigatorio ausente em 00_Dist: ${requiredFile}`);
+  }
+
+  assert.equal(distFiles.includes('home.html'), false, 'Template bruto home.html nao deve vazar para 00_Dist/');
+  assert.equal(
+    distFiles.includes('projetos/home.html'),
+    false,
+    'Template bruto home.html nao deve vazar para 00_Dist/projetos/'
+  );
 
   for (const file of distFiles) {
     assert.doesNotMatch(file, /\.(md|test\.mjs|spec\.mjs|cdr|zip)$/i, `Arquivo proibido em 00_Dist: ${file}`);
