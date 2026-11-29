@@ -15,7 +15,7 @@
 | **Milestone 7** | Estrutura Multi-Idioma (`/projetos/`, `/en/`, `/es/`), Pré-Renderização, SEO/GEO e Fallback `PT-BR` | Done | `4 / 4` |
 | **Milestone 8** | LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity) | Done | `3 / 3` |
 | **Milestone 9** | Replicação da Home (`https://dula.one/`) 100% em `PT-BR` na Arquitetura Compartilhada | Done | `4 / 4` |
-| **Milestone 10** | Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA | Pending | `0 / 4` |
+| **Milestone 10** | Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA | Done | `4 / 4` |
 | **Milestone 11** | Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR` | Pending | `0 / 2` |
 | **Milestone 12** | Guia Interno de Prospecção B2B e Campanha Comercial | Pending | `0 / 1` entrega técnica |
 | **Milestone 13** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | Pending | `0 / 3` |
@@ -143,13 +143,13 @@
 
 ## Milestone 10 — Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA
 
-- [ ] **Issue 10.1 — Implementar animações e micro-interações GPU estilo `reactbits.dev` em toda a aplicação**
+- [x] **Issue 10.1 — Implementar animações e micro-interações GPU estilo `reactbits.dev` em toda a aplicação**
   - *Critério de pronto:* Efeitos compartilhados leves em GPU (`SpotlightCard`, `ShinyText`, `GlareHover`) sobre os cartões da Home e de `/projetos/`, efeito luminoso progressivo da esquerda para a direita percorrendo o pontilhado da trilha de *Como Trabalhamos* (iluminando sequencialmente as etapas `01` a `05`), somados às animações imersivas da Home em Canvas/GPU (fundo cósmico estilo Aurora/Particles/Beams, entrada cinética BlurText/SplitText sem atrasar o LCP e micro-atração sutil nos CTAs em desktop), restritos a ponteiro fino onde aplicável e respeitando integralmente `prefers-reduced-motion`.
-- [ ] **Issue 10.2 — Otimizar fontes, ativos críticos e Core Web Vitals (LCP, CLS e INP) em Home e `/projetos/`**
+- [x] **Issue 10.2 — Otimizar fontes, ativos críticos e Core Web Vitals (LCP, CLS e INP) em Home e `/projetos/`**
   - *Critério de pronto:* Estratégia única de carregamento de fontes, dimensões explícitas, prioridades críticas e interatividade validada sobre as duas páginas já completas com animações GPU e telemetria, garantindo zero salto de layout e resposta imediata em filtros e no diagnóstico.
-- [ ] **Issue 10.3 — Validar orçamento de peso e fluidez em dispositivos móveis**
+- [x] **Issue 10.3 — Validar orçamento de peso e fluidez em dispositivos móveis**
   - *Critério de pronto:* Conjunto total de scripts próprios mantido enxuto em todo o ecossistema sem dependências externas pesadas, com rolagem e toque suaves em smartphones.
-- [ ] **Issue 10.4 — Auditar acessibilidade completa por teclado, leitores de tela e contraste (WCAG 2.2 AA) nas duas páginas**
+- [x] **Issue 10.4 — Auditar acessibilidade completa por teclado, leitores de tela e contraste (WCAG 2.2 AA) nas duas páginas**
   - *Critério de pronto:* Ordem lógica de foco, anúncios `aria-live`, hierarquia de títulos, contraste sobre vidro e fundo animado e alvos de toque mínimos aprovados simultaneamente na Home e em `/projetos/`.
 
 ---

@@ -1,0 +1,287 @@
+/**
+ * Micro-interacoes GPU estilo `reactbits.dev` compartilhadas entre Home e `/projetos/`.
+ *
+ * Responsabilidade: aplicar `SpotlightCard`, `GlareHover`, `ShinyText`, feixe luminoso
+ * esquerda-direita na trilha pontilhada de *Como Trabalhamos*, revelacao progressiva ao rolar,
+ * atracao magnetica sutil nos CTAs e camada do canvas cosmico pos-LCP — utilizando apenas
+ * propriedades de compositor (`transform`, `opacity`, `filter`) e respeitando `prefers-reduced-motion`.
+ */
+
+/* Camada base de seguranca para pseudo-elementos de luz sem quebrar Grid/Subgrid */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-interactive {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-interactive > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SpotlightCard: halo radial seguindo o ponteiro em ciano e magenta */
+  .glass-interactive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(0, 242, 255, 0.2),
+      rgba(103, 61, 230, 0.14) 38%,
+      rgba(255, 0, 229, 0.08) 62%,
+      transparent 78%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  .glass-interactive[data-spot-active="true"]::before {
+    opacity: 1;
+  }
+
+  /* GlareHover: reflexo especular diagonal movido exclusivamente por transform */
+  .glass-interactive::after {
+    content: "";
+    position: absolute;
+    inset: -20% -60%;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(249, 249, 251, 0.09) 48%,
+      rgba(0, 242, 255, 0.14) 51%,
+      transparent 64%
+    );
+    transform: translate3d(-65%, 0, 0);
+    transition:
+      transform 680ms var(--ease-out-strong),
+      opacity 220ms ease;
+  }
+
+  .glass-interactive:hover::after {
+    opacity: 1;
+    transform: translate3d(65%, 0, 0);
+  }
+}
+
+/* ShinyText discreto e animacoes GPU quando o usuario nao reduz movimento */
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow,
+  .hero-title--home .hero-title-highlight {
+    background-size: 200% auto;
+  }
+
+  .hero-title--home .hero-title-highlight {
+    animation: dula-shiny-sweep 7s ease-in-out infinite;
+  }
+
+  /* Entrada cinetica suave na Hero da Home sem ocultar opacity (zero atraso no LCP) */
+  body[data-page="home"] .hero-copy > * {
+    animation: dula-hero-settle 560ms var(--ease-out-strong) both;
+  }
+
+  body[data-page="home"] .hero-copy > *:nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  body[data-page="home"] .hero-copy > *:nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  body[data-page="home"] .hero-copy > *:nth-child(4) {
+    animation-delay: 135ms;
+  }
+
+  body[data-page="home"] .hero-copy > *:nth-child(5) {
+    animation-delay: 180ms;
+  }
+}
+
+/* Trilha pontilhada esquerda -> direita com iluminacao sequencial 01..05 (Como Trabalhamos) */
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .home-process-track::before {
+    border-top-color: rgba(0, 242, 255, 0.34);
+  }
+
+  .home-process-track::after {
+    content: "";
+    position: absolute;
+    top: calc(clamp(108px, 8.6vw, 134px) / 2 - 2px);
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+    mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+    background-image: linear-gradient(
+      90deg,
+      rgba(0, 242, 255, 0) 0%,
+      rgba(0, 242, 255, 0.92) 34%,
+      rgba(249, 249, 251, 0.98) 52%,
+      rgba(255, 0, 229, 0.88) 70%,
+      rgba(255, 0, 229, 0) 100%
+    );
+    background-size: 36% 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 8px rgba(0, 242, 255, 0.95));
+    animation: dula-process-beam 5.5s linear infinite;
+  }
+
+  .home-process-step .home-process-orb {
+    animation: dula-process-orb-pulse 5.5s ease-in-out infinite;
+  }
+
+  .home-process-step:nth-child(1) .home-process-orb {
+    animation-delay: 0s;
+  }
+
+  .home-process-step:nth-child(2) .home-process-orb {
+    animation-delay: 0.95s;
+  }
+
+  .home-process-step:nth-child(3) .home-process-orb {
+    animation-delay: 1.9s;
+  }
+
+  .home-process-step:nth-child(4) .home-process-orb {
+    animation-delay: 2.85s;
+  }
+
+  .home-process-step:nth-child(5) .home-process-orb {
+    animation-delay: 3.8s;
+  }
+}
+
+/* Camada do Canvas cosmico sutil pos-LCP restrita a Hero da Home */
+body[data-page="home"] .hero-section {
+  position: relative;
+}
+
+body[data-page="home"] .hero-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.cosmic-backdrop-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.cosmic-backdrop-canvas.is-ready {
+  opacity: 1;
+}
+
+/* Atracao magnetica sutil nos botoes primarios desktop */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-cta-row .btn-primary,
+  .cta-banner .btn-primary {
+    transition:
+      transform 180ms var(--ease-out-strong),
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+  }
+
+  [data-magnetic-active="true"] {
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  }
+}
+
+/* Revelacao progressiva apenas abaixo da dobra quando JS sinaliza `.motion-ready` */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion-ready [data-reveal-target] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 520ms var(--ease-out-strong),
+      transform 520ms var(--ease-out-strong);
+  }
+
+  html.motion-ready [data-reveal-target].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dula-shiny-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes dula-hero-settle {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dula-process-beam {
+  0% {
+    background-position: -55% 0;
+    opacity: 0.25;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    background-position: 155% 0;
+    opacity: 0.25;
+  }
+}
+
+@keyframes dula-process-orb-pulse {
+  0%,
+  12%,
+  100% {
+    transform: scale3d(1, 1, 1);
+    filter: drop-shadow(0 0 0 rgba(0, 242, 255, 0));
+  }
+  20%,
+  30% {
+    transform: scale3d(1.06, 1.06, 1);
+    filter: drop-shadow(0 0 18px rgba(0, 242, 255, 0.55));
+  }
+}
+
+/* Desligamento integral para usuarios com preferencia de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title--home .hero-title-highlight,
+  body[data-page="home"] .hero-copy > *,
+  .home-process-track::after,
+  .home-process-step .home-process-orb {
+    animation: none !important;
+  }
+
+  .home-process-track::after,
+  .glass-interactive::before,
+  .glass-interactive::after,
+  .cosmic-backdrop-canvas {
+    display: none !important;
+  }
+
+  html.motion-ready [data-reveal-target] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

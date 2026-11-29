@@ -52,7 +52,9 @@ DulaOne/
 │   │   ├── funnel/
 │   │   │   └── QuickWinFunnelController.js               # Orquestrador de ?foco=..., destaques e diagnostico em 3 cliques
 │   │   ├── effects/
-│   │   │   └── CounterAnimator.js                        # Animacao progressiva de indicadores respeitando reduced-motion
+│   │   │   ├── CounterAnimator.js                        # Animacao progressiva de indicadores respeitando reduced-motion
+│   │   │   ├── MotionEffectsController.js                # Micro-interacoes GPU (SpotlightCard, CTAs magneticos e scroll-reveal)
+│   │   │   └── CosmicBackdropCanvas.js                   # Fundo cosmico pos-LCP em Canvas 2D na Hero da Home com auto-pausa
 │   │   ├── telemetry/                                    # Privacidade LGPD e medicao pos-LCP
 │   │   │   ├── ConsentManager.js                         # Gestao LGPD revogavel, Google Consent Mode v2 e Clarity Consent API
 │   │   │   └── TelemetryService.js                       # GA4 (G-LZFS6811MH) e Clarity (xnmi1497iy) nao-bloqueantes via EventBus
@@ -62,7 +64,8 @@ DulaOne/
 │   │   ├── base.css                                      # Reset moderno, mobile-native, foco acessivel, scrollbar neon e reduced-motion
 │   │   ├── layout.css                                    # Containers, header fixo, Hero 100svh, grids responsivos e rodape
 │   │   ├── components.css                                # Superficie .glass, botoes, cards, chips de filtro e <dialog> modal
-│   │   └── home.css                                      # Estilos dedicados dos grids de 5/4 colunas, alianca e cards da Home
+│   │   ├── home.css                                      # Estilos dedicados dos grids de 5/4 colunas, alianca e cards da Home
+│   │   └── effects.css                                   # Micro-interacoes GPU reactbits-style, feixe pontilhado e reduced-motion
 │   ├── home.html                                         # Template semantico da Home oficial (PT-BR First) pre-renderizada para /, /en/ e /es/
 │   └── index.html                                        # Template semantico de Projetos & Servicos Rapidos (/projetos/) + JSON-LD SEO/GEO
 ├── tests/                                                # Suite automatizada nativa (node:test)
@@ -71,7 +74,10 @@ DulaOne/
 │   ├── htmlStandards.test.mjs                            # Travas de zero CSS inline, piso de fonte, NewDreams bicolor, Home, Quick Wins e LGPD
 │   ├── ndaCompliance.test.mjs                            # Varredura NDA Zero-Leak, ocultacao de empregadores previos e projetos autorizados
 │   ├── i18nParity.test.mjs                               # Paridade 100% em /projetos/, PT-BR First na Home, pre-renderizacao e fallback PT-BR
-│   └── telemetryConsent.test.mjs                         # Conformidade LGPD, Consent Mode v2, revogacao e disparo GA4/Clarity pos-LCP
+│   ├── telemetryConsent.test.mjs                         # Conformidade LGPD, Consent Mode v2, revogacao e disparo GA4/Clarity pos-LCP
+│   ├── motionEffects.test.mjs                            # Micro-interacoes GPU, pontilhado animado, prefers-reduced-motion e zero transition: all
+│   ├── cwvPerformance.test.mjs                           # Guardrails de Core Web Vitals (LCP, CLS e INP) em Home e /projetos/
+│   └── a11yAndBudget.test.mjs                            # Orcamento JS/CSS, fluidez movel e auditoria WCAG 2.2 AA nas duas paginas
 ├── .gitignore                                            # Regras de exclusao Git (node_modules, 00_Dist, caches e segredos)
 ├── package.json                                          # Manifesto ESM (zero dependencias externas) com sync-assets, clean, build e test
 ├── README.md                                             # Ponto de entrada do repositorio com atalho direto para 00_DevInfo/TASKS.md

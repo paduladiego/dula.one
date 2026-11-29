@@ -54,6 +54,8 @@ export class PortfolioCatalogView {
     this.searchInput = null;
     this.statusNode = null;
     this.gridContainer = null;
+    this.pendingSearchFrame = null;
+    this.searchTelemetryTimer = null;
   }
 
   /**
@@ -107,10 +109,25 @@ export class PortfolioCatalogView {
 
     this.searchInput?.addEventListener('input', () => {
       this.searchQuery = this.searchInput.value;
-      this.runWithOptionalViewTransition(() => this.renderCatalogGrid());
-      this.eventBus?.emit(APP_EVENTS.PORTFOLIO_SEARCH_CHANGED, {
-        queryLength: this.searchQuery.trim().length,
+
+      if (this.pendingSearchFrame !== null && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(this.pendingSearchFrame);
+      }
+      const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (cb) => cb();
+      this.pendingSearchFrame = raf(() => {
+        this.pendingSearchFrame = null;
+        this.renderCatalogGrid();
       });
+
+      if (this.searchTelemetryTimer !== null) {
+        clearTimeout(this.searchTelemetryTimer);
+      }
+      this.searchTelemetryTimer = setTimeout(() => {
+        this.searchTelemetryTimer = null;
+        this.eventBus?.emit(APP_EVENTS.PORTFOLIO_SEARCH_CHANGED, {
+          queryLength: this.searchQuery.trim().length,
+        });
+      }, 350);
     });
 
     this.renderQuickDomainCounts();
@@ -348,7 +365,7 @@ export class PortfolioCatalogView {
         }) || `Exibindo ${ordered.length} de ${this.projects.length} projetos realizados`;
     }
 
-    this.gridContainer.replaceChildren();
+    const fragment = this.root.createDocumentFragment();
 
     if (ordered.length === 0) {
       const emptyBox = this.root.createElement('div');
@@ -374,13 +391,15 @@ export class PortfolioCatalogView {
       });
 
       emptyBox.append(emptyMsg, resetBtn);
-      this.gridContainer.appendChild(emptyBox);
+      fragment.appendChild(emptyBox);
+      this.gridContainer.replaceChildren(fragment);
       return;
     }
 
     for (const project of ordered) {
-      this.gridContainer.appendChild(this.createPortfolioCardElement(project));
+      fragment.appendChild(this.createPortfolioCardElement(project));
     }
+    this.gridContainer.replaceChildren(fragment);
   }
 
   /**

@@ -132,6 +132,13 @@
   }
 }
 
+@media (pointer: coarse) {
+  .lang-switcher-link {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 .primary-nav .nav-cta-mobile {
   display: none;
 }
@@ -488,7 +495,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 36px;
+  min-height: 44px;
   font-size: 1rem;
   color: var(--color-text-muted);
   transition: color 180ms ease;

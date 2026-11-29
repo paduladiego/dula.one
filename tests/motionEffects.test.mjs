@@ -1,0 +1,101 @@
+/**
+ * Testes automatizados de animacoes e micro-interacoes GPU (`Issue 10.1`).
+ *
+ * Responsabilidade: validar presenca de `src/styles/effects.css` em Home e `/projetos/`,
+ * ausencia de `transition: all`, trilha animada esquerda-direita em *Como Trabalhamos*,
+ * bloqueio integral sob `prefers-reduced-motion: reduce` e ausencia de `innerHTML`
+ * nos controladores OOP `MotionEffectsController` e `CosmicBackdropCanvas`.
+ */
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { MotionEffectsController } from '../src/js/effects/MotionEffectsController.js';
+import { CosmicBackdropCanvas } from '../src/js/effects/CosmicBackdropCanvas.js';
+
+const CURRENT_FILE = fileURLToPath(import.meta.url);
+const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
+const SRC_DIR = path.join(PROJECT_ROOT, 'src');
+
+test('Folha effects.css deve estar vinculada na Home e em /projetos/ sem transition: all e com guard reduced-motion', async () => {
+  const [effectsCss, homeHtml, indexHtml] = await Promise.all([
+    readFile(path.join(SRC_DIR, 'styles', 'effects.css'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'home.html'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'index.html'), 'utf8'),
+  ]);
+
+  assert.ok(homeHtml.includes('href="./styles/effects.css"'), 'src/home.html deve carregar ./styles/effects.css');
+  assert.ok(indexHtml.includes('href="./styles/effects.css"'), 'src/index.html deve carregar ./styles/effects.css');
+
+  assert.doesNotMatch(
+    effectsCss,
+    /transition\s*:\s*all\b/i,
+    'src/styles/effects.css nao deve usar transition: all'
+  );
+  assert.ok(
+    effectsCss.includes('prefers-reduced-motion: reduce'),
+    'src/styles/effects.css deve respeitar prefers-reduced-motion: reduce'
+  );
+  assert.ok(
+    effectsCss.includes('.home-process-track::after'),
+    'src/styles/effects.css deve animar o feixe esquerdo-direito da trilha Como Trabalhamos'
+  );
+  assert.ok(
+    effectsCss.includes('.glass-interactive::before') && effectsCss.includes('.glass-interactive::after'),
+    'src/styles/effects.css deve declarar SpotlightCard e GlareHover sobre .glass-interactive'
+  );
+});
+
+test('Controladores OOP de efeitos nao devem usar innerHTML e devem respeitar prefers-reduced-motion: reduce', async () => {
+  for (const relPath of [
+    path.join('src', 'js', 'effects', 'MotionEffectsController.js'),
+    path.join('src', 'js', 'effects', 'CosmicBackdropCanvas.js'),
+  ]) {
+    const source = await readFile(path.join(PROJECT_ROOT, relPath), 'utf8');
+    assert.doesNotMatch(source, /\.innerHTML\s*=/, `Uso proibido de innerHTML em ${relPath}`);
+  }
+
+  let listenerRegistered = false;
+  let canvasPrepended = false;
+
+  const mockRoot = {
+    documentElement: { classList: { add: () => {} } },
+    addEventListener: () => {
+      listenerRegistered = true;
+    },
+    querySelector: () => ({
+      prepend: () => {
+        canvasPrepended = true;
+      },
+    }),
+    querySelectorAll: () => [],
+    createElement: () => {
+      canvasPrepended = true;
+      return {};
+    },
+  };
+
+  const reducedMotionWindow = {
+    matchMedia: (query) => ({ matches: query.includes('reduce') }),
+    requestAnimationFrame: () => 1,
+    requestIdleCallback: () => 1,
+  };
+
+  const motionController = new MotionEffectsController({
+    root: mockRoot,
+    windowObj: reducedMotionWindow,
+  });
+  motionController.init();
+
+  const cosmicCanvas = new CosmicBackdropCanvas({
+    root: mockRoot,
+    windowObj: reducedMotionWindow,
+  });
+  cosmicCanvas.init();
+
+  assert.equal(listenerRegistered, false, 'MotionEffectsController nao deve registrar efeitos em reduced-motion');
+  assert.equal(canvasPrepended, false, 'CosmicBackdropCanvas nao deve montar canvas em reduced-motion');
+});

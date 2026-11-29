@@ -19,6 +19,8 @@ import { CaseDialogController } from './portfolio/CaseDialogController.js';
 import { PortfolioCatalogView } from './portfolio/PortfolioCatalogView.js';
 import { HeaderController } from './navigation/HeaderController.js';
 import { CounterAnimator } from './effects/CounterAnimator.js';
+import { MotionEffectsController } from './effects/MotionEffectsController.js';
+import { CosmicBackdropCanvas } from './effects/CosmicBackdropCanvas.js';
 import { QuickWinFunnelController } from './funnel/QuickWinFunnelController.js';
 import { ConsentManager } from './telemetry/ConsentManager.js';
 import { TelemetryService } from './telemetry/TelemetryService.js';
@@ -83,6 +85,21 @@ async function bootstrapApplication() {
 
   const counterAnimator = new CounterAnimator({ root: document });
   counterAnimator.init();
+
+  const motionEffectsController = new MotionEffectsController({
+    root: document,
+    windowObj: window,
+  });
+  motionEffectsController.init();
+
+  if (document.body?.dataset?.page === 'home') {
+    const cosmicBackdrop = new CosmicBackdropCanvas({
+      hostSelector: '#inicio',
+      root: document,
+      windowObj: window,
+    });
+    cosmicBackdrop.init();
+  }
 
   const catalogGrid = document.querySelector('[data-portfolio-grid]');
   const dialogElement = document.getElementById('case-detail-dialog');
