@@ -104,7 +104,8 @@ async function bootstrapApplication() {
   const pageType = document.body?.dataset?.page;
   if (pageType === 'home' || pageType === 'projects') {
     const cosmicBackdrop = new CosmicBackdropCanvas({
-      hostSelector: pageType === 'home' ? '#inicio' : '#topo',
+      hostSelector: 'body',
+      heroSelector: pageType === 'home' ? '#inicio' : '#topo',
       root: document,
       windowObj: window,
     });

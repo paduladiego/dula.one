@@ -1,44 +1,61 @@
 /**
- * Controlador OOP do fundo cosmico sutil em Canvas GPU na Hero da Home (`#inicio`).
- *
- * Responsabilidade: renderizar particulas estelares discretas e duas auroras suaves
- * em ciano/magenta pos-LCP sem bloquear a pintura inicial, pausando automaticamente o
- * loop quando a Hero sai da viewport ou quando a aba perde foco e respeitando `prefers-reduced-motion`.
+ * Controlador OOP do fundo espacial 2.5D em dois estagios (Home e `/projetos/`).
  */
 
-const PARTICLE_COLORS = Object.freeze([
-  'rgba(0, 242, 255, 0.55)',
-  'rgba(249, 249, 251, 0.52)',
-  'rgba(130, 119, 242, 0.48)',
-  'rgba(255, 0, 229, 0.36)',
+const STAR_COLORS = Object.freeze(['#f9f9fb', '#00f2ff', '#8277f2', '#ff00e5', '#b8f7ff']);
+
+const NEBULA_SPECS = Object.freeze([
+  { bx: 0.28, by: 0.34, ax: 0.06, ay: 0.05, fx: 1, fy: 0.8, mx: 22, my: 16, r: 0.34, rgb: '0, 242, 255', a: 0.075 },
+  { bx: 0.56, by: 0.66, ax: 0.05, ay: 0.05, fx: 0.65, fy: 0.75, mx: -14, my: -12, r: 0.36, rgb: '103, 61, 230', a: 0.07 },
+  { bx: 0.78, by: 0.4, ax: 0.05, ay: 0.06, fx: 0.9, fy: 0.7, mx: 26, my: 18, r: 0.28, rgb: '255, 0, 229', a: 0.06 },
 ]);
 
 /**
- * Fundo espacial leve e nao-bloqueante em Canvas 2D para a Hero da Home.
+ * Motor espacial 2.5D leve em GPU (Estagio 1 CSS + Estagio 2 Canvas pos-load).
  */
 export class CosmicBackdropCanvas {
   /**
-   * Inicializa o controlador com seletor hospedeiro e dependencias de ambiente.
+   * Inicializa o controlador espacial com seletores e dependencias injetadas.
    *
-   * @param {{ hostSelector?: string, root?: Document, windowObj?: Window }} [options={}] Opcoes de configuracao.
+   * @param {{ hostSelector?: string, heroSelector?: string, root?: Document, windowObj?: Window }} [options={}]
    */
-  constructor({ hostSelector = '#inicio', root = document, windowObj = window } = {}) {
+  constructor({ hostSelector = 'body', heroSelector = '#inicio, #topo', root = document, windowObj = window } = {}) {
     this.hostSelector = hostSelector;
+    this.heroSelector = heroSelector;
     this.root = root;
     this.windowObj = windowObj;
     this.hostElement = null;
+    this.heroElement = null;
     this.canvas = null;
     this.ctx = null;
-    this.particles = [];
+    this.stars = [];
+    this.logicalWidth = 1200;
+    this.logicalHeight = 720;
     this.rafId = null;
-    this.isInViewport = true;
+    this.lastFrameMs = 0;
     this.isTabVisible = true;
-    this.viewportObserver = null;
+    this.targetX = 0;
+    this.targetY = 0;
+    this.smoothX = 0;
+    this.smoothY = 0;
+    this.scrollY = 0;
+    this.pendingScrollDelta = 0;
+    this.scrollVelocity = 0;
+    this.scrollTravel = 0;
     this.cleanupCallbacks = [];
   }
 
   /**
-   * Agenda a inicializacao do Canvas para depois do carregamento critico inicial (pos-LCP).
+   * Verifica suporte a ponteiro fino para ativar paralaxe pelo cursor.
+   *
+   * @returns {boolean} `true` quando o dispositivo suporta hover fino.
+   */
+  hasFinePointer() {
+    return Boolean(this.windowObj?.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches);
+  }
+
+  /**
+   * Ativa Estagio 1 (paralaxe GPU) e agenda Estagio 2 para depois de `window.load`.
    *
    * @returns {void}
    */
@@ -47,23 +64,93 @@ export class CosmicBackdropCanvas {
       return;
     }
 
-    this.hostElement = this.root.querySelector(this.hostSelector);
+    this.hostElement =
+      this.hostSelector === 'body'
+        ? this.root.body || this.root.querySelector('body')
+        : this.root.querySelector(this.hostSelector);
     if (!this.hostElement) {
       return;
     }
 
-    const scheduleMount = () => this.mountCanvas();
-    if (typeof this.windowObj.requestIdleCallback === 'function') {
-      const idleId = this.windowObj.requestIdleCallback(scheduleMount, { timeout: 500 });
-      this.cleanupCallbacks.push(() => this.windowObj.cancelIdleCallback?.(idleId));
-    } else {
-      const timerId = this.windowObj.setTimeout(scheduleMount, 180);
-      this.cleanupCallbacks.push(() => this.windowObj.clearTimeout(timerId));
-    }
+    this.heroElement = this.root.querySelector(this.heroSelector);
+    this.scrollY = this.windowObj.scrollY || 0;
+
+    this.bindInteractionListeners();
+    this.syncAnimationLoop();
+    this.scheduleStageTwoMount();
   }
 
   /**
-   * Cria o elemento `<canvas>` de fundo, semeia particulas e ativa observadores de pausa.
+   * Registra ouvintes passivos de ponteiro, scroll e visibilidade da aba.
+   *
+   * @returns {void}
+   */
+  bindInteractionListeners() {
+    if (this.hasFinePointer()) {
+      const onMove = (event) => {
+        const w = this.windowObj.innerWidth || 1;
+        const h = this.windowObj.innerHeight || 1;
+        this.targetX = Math.max(-1, Math.min(1, (event.clientX / w) * 2 - 1));
+        this.targetY = Math.max(-1, Math.min(1, (event.clientY / h) * 2 - 1));
+      };
+      const onLeave = () => {
+        this.targetX = 0;
+        this.targetY = 0;
+      };
+      this.windowObj.addEventListener('pointermove', onMove, { passive: true });
+      this.root.addEventListener('pointerleave', onLeave, { passive: true });
+      this.cleanupCallbacks.push(() => {
+        this.windowObj.removeEventListener('pointermove', onMove);
+        this.root.removeEventListener('pointerleave', onLeave);
+      });
+    }
+
+    const onScroll = () => {
+      const nextY = this.windowObj.scrollY || 0;
+      this.pendingScrollDelta += nextY - this.scrollY;
+      this.scrollY = nextY;
+    };
+    const onVisibility = () => {
+      this.isTabVisible = this.root.visibilityState !== 'hidden';
+      this.syncAnimationLoop();
+    };
+    this.windowObj.addEventListener('scroll', onScroll, { passive: true });
+    this.root.addEventListener('visibilitychange', onVisibility);
+    this.cleanupCallbacks.push(() => {
+      this.windowObj.removeEventListener('scroll', onScroll);
+      this.root.removeEventListener('visibilitychange', onVisibility);
+    });
+  }
+
+  /**
+   * Agenda montagem do Canvas 2.5D apos `window.load` + ociosidade sem impactar LCP.
+   *
+   * @returns {void}
+   */
+  scheduleStageTwoMount() {
+    const queueIdle = () => {
+      const mount = () => this.mountCanvas();
+      if (typeof this.windowObj.requestIdleCallback === 'function') {
+        const id = this.windowObj.requestIdleCallback(mount, { timeout: 900 });
+        this.cleanupCallbacks.push(() => this.windowObj.cancelIdleCallback?.(id));
+      } else {
+        const id = this.windowObj.setTimeout(mount, 450);
+        this.cleanupCallbacks.push(() => this.windowObj.clearTimeout(id));
+      }
+    };
+
+    if (this.root.readyState === 'complete') {
+      queueIdle();
+      return;
+    }
+
+    const onLoad = () => queueIdle();
+    this.windowObj.addEventListener('load', onLoad, { once: true });
+    this.cleanupCallbacks.push(() => this.windowObj.removeEventListener('load', onLoad));
+  }
+
+  /**
+   * Monta o `<canvas>` fixo atras dos vidros `.glass` com fade-in continuo.
    *
    * @returns {void}
    */
@@ -73,7 +160,7 @@ export class CosmicBackdropCanvas {
     }
 
     const canvas = this.root.createElement('canvas');
-    canvas.className = 'cosmic-backdrop-canvas';
+    canvas.className = 'cosmic-backdrop-canvas cosmic-backdrop-canvas--ambient';
     canvas.setAttribute('aria-hidden', 'true');
     this.hostElement.prepend(canvas);
 
@@ -86,159 +173,200 @@ export class CosmicBackdropCanvas {
     this.canvas = canvas;
     this.ctx = ctx;
     this.resizeCanvas();
-    this.seedParticles();
+    this.seedStarfield();
 
     const onResize = () => {
       this.resizeCanvas();
-      this.seedParticles();
+      this.seedStarfield();
     };
-    const onVisibilityChange = () => {
-      this.isTabVisible = this.root.visibilityState !== 'hidden';
-      this.syncAnimationLoop();
-    };
-
     this.windowObj.addEventListener('resize', onResize, { passive: true });
-    this.root.addEventListener('visibilitychange', onVisibilityChange);
-    this.cleanupCallbacks.push(() => {
-      this.windowObj.removeEventListener('resize', onResize);
-      this.root.removeEventListener('visibilitychange', onVisibilityChange);
-    });
+    this.cleanupCallbacks.push(() => this.windowObj.removeEventListener('resize', onResize));
 
-    if (typeof this.windowObj.IntersectionObserver === 'function') {
-      this.viewportObserver = new this.windowObj.IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            this.isInViewport = entry.isIntersecting;
-            this.syncAnimationLoop();
-          }
-        },
-        { threshold: 0.02 }
-      );
-      this.viewportObserver.observe(this.hostElement);
-    }
-
-    canvas.classList.add('is-ready');
+    this.windowObj.requestAnimationFrame(() => canvas.classList.add('is-ready'));
     this.syncAnimationLoop();
   }
 
   /**
-   * Ajusta as dimensoes fisicas do canvas limitando DPR em `1.5` para economia de GPU.
+   * Redimensiona o canvas limitando DPR em `1.5`.
    *
    * @returns {void}
    */
   resizeCanvas() {
-    if (!this.canvas || !this.hostElement || !this.ctx) {
+    if (!this.canvas || !this.ctx) {
       return;
     }
-    const width = Math.max(this.hostElement.clientWidth || 1, 1);
-    const height = Math.max(this.hostElement.clientHeight || 1, 1);
+    const w = Math.max(this.windowObj.innerWidth || this.hostElement?.clientWidth || 1, 1);
+    const h = Math.max(this.windowObj.innerHeight || this.hostElement?.clientHeight || 1, 1);
     const dpr = Math.min(this.windowObj.devicePixelRatio || 1, 1.5);
 
-    this.canvas.width = Math.round(width * dpr);
-    this.canvas.height = Math.round(height * dpr);
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.logicalWidth = width;
-    this.logicalHeight = height;
+    this.logicalWidth = w;
+    this.logicalHeight = h;
   }
 
   /**
-   * Cria conjunto enxuto de particulas estelares proporcional a largura da tela.
+   * Cria campo estelar deterministico em 3 planos de profundidade `z`.
    *
    * @returns {void}
    */
-  seedParticles() {
-    const count = (this.logicalWidth || 1200) < 768 ? 14 : 28;
-    const width = this.logicalWidth || 1200;
-    const height = this.logicalHeight || 720;
-
-    this.particles = Array.from({ length: count }, (_, index) => {
-      // Distribuicao deterministica suave sem custo pesado de layout
-      const angle = index * 2.39996;
+  seedStarfield() {
+    const count = (this.logicalWidth || 1200) < 768 ? 24 : 56;
+    this.stars = Array.from({ length: count }, (_, i) => {
+      const layer = i % 3;
+      const r = Math.sqrt((i + 0.5) / count) * 0.62;
+      const a = i * 2.3999632297;
       return {
-        x: ((index * 137.5) % width),
-        y: ((index * 97.3) % height),
-        vx: Math.cos(angle) * 0.14,
-        vy: Math.sin(angle) * 0.1 - 0.04,
-        radius: 1 + (index % 3) * 0.55,
-        color: PARTICLE_COLORS[index % PARTICLE_COLORS.length],
-        phase: index * 0.7,
+        x: Math.cos(a) * r,
+        y: Math.sin(a) * r,
+        z: 0.14 + ((i * 0.6180339887) % 1) * 0.86,
+        speed: layer === 0 ? 0.0015 : layer === 1 ? 0.0027 : 0.0045,
+        size: layer === 0 ? 0.9 : layer === 1 ? 1.35 : 1.9,
+        color: STAR_COLORS[i % STAR_COLORS.length],
+        phase: i * 0.85,
       };
     });
   }
 
   /**
-   * Inicia ou pausa o loop `requestAnimationFrame` conforme visibilidade da Hero e da aba.
+   * Sincroniza o loop unico de animacao (Estagio 1 ou Estagio 2) com a visibilidade da aba.
    *
    * @returns {void}
    */
   syncAnimationLoop() {
-    const shouldRun = this.isInViewport && this.isTabVisible;
-    if (!shouldRun && this.rafId !== null) {
+    const needsLoop = this.isTabVisible && (Boolean(this.ctx) || (Boolean(this.heroElement) && this.hasFinePointer()));
+    if (!needsLoop && this.rafId !== null) {
       this.windowObj.cancelAnimationFrame?.(this.rafId);
       this.rafId = null;
       return;
     }
 
-    if (shouldRun && this.rafId === null) {
-      const renderFrame = (timestamp) => {
-        this.drawFrame(timestamp || 0);
-        if (this.isInViewport && this.isTabVisible) {
-          this.rafId = this.windowObj.requestAnimationFrame(renderFrame);
-        } else {
-          this.rafId = null;
+    if (needsLoop && this.rafId === null) {
+      this.lastFrameMs = 0;
+      const tick = (ts) => {
+        const dt = this.lastFrameMs ? Math.min((ts - this.lastFrameMs) / 1000, 0.05) : 0.016;
+        this.lastFrameMs = ts;
+
+        this.smoothX += (this.targetX - this.smoothX) * 0.05;
+        this.smoothY += (this.targetY - this.smoothY) * 0.05;
+
+        if (this.heroElement?.style) {
+          this.heroElement.style.setProperty('--space-mx', `${(-this.smoothX * 14).toFixed(2)}px`);
+          this.heroElement.style.setProperty('--space-my', `${(-this.smoothY * 10).toFixed(2)}px`);
         }
+
+        if (this.ctx) {
+          this.drawFrame(ts || 0, dt);
+        }
+
+        const keepRunning = this.isTabVisible && (Boolean(this.ctx) || (Boolean(this.heroElement) && this.hasFinePointer()));
+        this.rafId = keepRunning ? this.windowObj.requestAnimationFrame(tick) : null;
       };
-      this.rafId = this.windowObj.requestAnimationFrame(renderFrame);
+      this.rafId = this.windowObj.requestAnimationFrame(tick);
     }
   }
 
   /**
-   * Desenha um quadro leve com duas auroras lentas e estrelas sutis em deriva.
+   * Desenha nebulosas em deriva e campo estelar 2.5D com paralaxe de ponteiro e scroll.
    *
-   * @param {number} timestampMs Timestamp atual da animacao.
+   * @param {number} ts Timestamp em milissegundos.
+   * @param {number} dt Delta de tempo limitado a `0.05s`.
    * @returns {void}
    */
-  drawFrame(timestampMs) {
-    if (!this.ctx) {
-      return;
+  drawFrame(ts, dt) {
+    const ctx = this.ctx;
+    const w = this.logicalWidth || 1200;
+    const h = this.logicalHeight || 720;
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const focal = Math.min(w, h) * 0.85;
+    const t = ts * 0.000065;
+
+    const injected = Math.max(-90, Math.min(90, this.pendingScrollDelta));
+    this.pendingScrollDelta = 0;
+    this.scrollVelocity = Math.max(
+      -110,
+      Math.min(110, this.scrollVelocity * Math.exp(-dt * 7.5) + injected * 0.55)
+    );
+    if (Math.abs(this.scrollVelocity) < 0.04) {
+      this.scrollVelocity = 0;
     }
-    const width = this.logicalWidth || 1200;
-    const height = this.logicalHeight || 720;
-    const t = timestampMs * 0.00025;
+    this.scrollTravel += this.scrollVelocity * dt * 28;
+    const warpFactor = Math.min(1, Math.abs(this.scrollVelocity) / 28);
 
-    this.ctx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, w, h);
 
-    // Aurora ciano sutil a esquerda/centro
-    const cyanX = width * (0.28 + Math.sin(t) * 0.04);
-    const cyanY = height * (0.34 + Math.cos(t * 0.8) * 0.04);
-    const cyanGlow = this.ctx.createRadialGradient(cyanX, cyanY, 0, cyanX, cyanY, width * 0.28);
-    cyanGlow.addColorStop(0, 'rgba(0, 242, 255, 0.065)');
-    cyanGlow.addColorStop(1, 'rgba(0, 242, 255, 0)');
-    this.ctx.fillStyle = cyanGlow;
-    this.ctx.fillRect(0, 0, width, height);
-
-    // Aurora magenta discreta proximo ao emblema a direita
-    const magX = width * (0.76 + Math.cos(t * 0.9) * 0.03);
-    const magY = height * (0.42 + Math.sin(t * 0.7) * 0.04);
-    const magGlow = this.ctx.createRadialGradient(magX, magY, 0, magX, magY, width * 0.24);
-    magGlow.addColorStop(0, 'rgba(255, 0, 229, 0.055)');
-    magGlow.addColorStop(1, 'rgba(255, 0, 229, 0)');
-    this.ctx.fillStyle = magGlow;
-    this.ctx.fillRect(0, 0, width, height);
-
-    for (const particle of this.particles) {
-      particle.x = (particle.x + particle.vx + width) % width;
-      particle.y = (particle.y + particle.vy + height) % height;
-
-      this.ctx.beginPath();
-      this.ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      this.ctx.fillStyle = particle.color;
-      this.ctx.fill();
+    for (const n of NEBULA_SPECS) {
+      const x = w * (n.bx + Math.sin(t * n.fx) * n.ax) + this.smoothX * n.mx;
+      const y = h * (n.by + Math.cos(t * n.fy) * n.ay) + this.smoothY * n.my;
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, w * n.r);
+      grad.addColorStop(0, `rgba(${n.rgb}, ${n.a})`);
+      grad.addColorStop(1, `rgba(${n.rgb}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
     }
+
+    ctx.lineCap = 'round';
+    for (const s of this.stars) {
+      s.z -= s.speed * dt;
+      if (s.z <= 0.08) {
+        s.z = 1.0;
+      }
+
+      const depth = 1 - s.z;
+      const sx = cx + (s.x / s.z) * focal + this.smoothX * depth * 44;
+      const rawY =
+        cy +
+        (s.y / s.z) * focal +
+        this.smoothY * depth * 30 -
+        this.scrollTravel * (0.28 + depth * 1.5);
+      const sy = ((rawY % h) + h) % h;
+
+      if (sx < -24 || sx > w + 24) {
+        continue;
+      }
+
+      const fade = Math.min(1, (1 - s.z) / 0.18) * Math.min(1, (s.z - 0.08) / 0.08);
+      const twinkle = 0.8 + 0.2 * Math.sin(ts * 0.0006 + s.phase);
+      const alpha = Math.max(
+        0,
+        Math.min(0.95, fade * twinkle * (0.35 + depth * 0.65) * (1 + warpFactor * 0.35))
+      );
+      const rad = s.size * (0.55 + depth * 1.15);
+      const streak = Math.max(-68, Math.min(68, this.scrollVelocity * (0.45 + depth * 1.85)));
+
+      if (Math.abs(streak) > 2) {
+        const tailGrad = ctx.createLinearGradient(sx, sy, sx, sy + streak);
+        tailGrad.addColorStop(0, s.color);
+        tailGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.globalAlpha = alpha * 0.78;
+        ctx.strokeStyle = tailGrad;
+        ctx.lineWidth = rad * (1.1 + warpFactor * 0.55);
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, sy + streak);
+        ctx.stroke();
+      } else if (depth > 0.52) {
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = alpha * 0.24;
+        ctx.beginPath();
+        ctx.arc(sx, sy, rad * 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
   }
 
   /**
-   * Interrompe o loop e remove o `<canvas>` e ouvintes registrados.
+   * Interrompe loop, remove ouvintes e descarta o `<canvas>`.
    *
    * @returns {void}
    */
@@ -247,14 +375,10 @@ export class CosmicBackdropCanvas {
       this.windowObj?.cancelAnimationFrame?.(this.rafId);
       this.rafId = null;
     }
-    this.viewportObserver?.disconnect();
-    this.viewportObserver = null;
-
     for (const cleanup of this.cleanupCallbacks) {
       cleanup();
     }
     this.cleanupCallbacks = [];
-
     this.canvas?.remove();
     this.canvas = null;
     this.ctx = null;

@@ -160,27 +160,70 @@
   }
 }
 
-/* Camada do Canvas cosmico sutil pos-LCP na Hero da Home e de Projetos */
-body[data-page="home"] .hero-section,
-body[data-page="projects"] .hero-section {
-  position: relative;
+/* =========================================================================
+   Camada espacial 2.5D viva em 2 estagios (Home e /projetos/)
+   - Estagio 1: deriva GPU continua da imagem Hero + paralaxe `--space-mx/my`
+   - Estagio 2: canvas fixo pos-load atras das secoes e vidros `.glass`
+   ========================================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-page="home"] .hero-section,
+  body[data-page="projects"] .hero-section {
+    position: relative;
+    overflow: clip;
+    background-image: none;
+  }
+
+  body[data-page="home"] .hero-section::before,
+  body[data-page="projects"] .hero-section::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("../assets/backgrounds/bg-hero-d.webp");
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+    translate: var(--space-mx, 0px) var(--space-my, 0px) 0;
+    animation: dula-space-drift 110s ease-in-out infinite alternate;
+  }
+
+  body[data-page="home"] .hero-section::after,
+  body[data-page="projects"] .hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      100deg,
+      rgba(0, 0, 0, 0.84) 16%,
+      rgba(5, 6, 23, 0.22) 56%,
+      rgba(255, 255, 255, 0) 96%
+    );
+  }
 }
 
 body[data-page="home"] .hero-section > .container,
-body[data-page="projects"] .hero-section > .container {
+body[data-page="projects"] .hero-section > .container,
+body[data-page="home"] .page-section,
+body[data-page="projects"] .page-section,
+body[data-page="projects"] .projects-metrics-band,
+body[data-page="home"] .site-footer,
+body[data-page="projects"] .site-footer {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .cosmic-backdrop-canvas {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
   opacity: 0;
-  transition: opacity 700ms ease;
+  transition: opacity 1800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cosmic-backdrop-canvas.is-ready {
@@ -266,6 +309,18 @@ body[data-page="projects"] .hero-section > .container {
   }
 }
 
+@keyframes dula-space-drift {
+  0% {
+    transform: translate3d(-1.4%, -1%, 0) scale3d(1.06, 1.06, 1) rotate(-0.35deg);
+  }
+  50% {
+    transform: translate3d(1.2%, 0.9%, 0) scale3d(1.105, 1.105, 1) rotate(0.25deg);
+  }
+  100% {
+    transform: translate3d(-0.8%, 1.3%, 0) scale3d(1.08, 1.08, 1) rotate(-0.15deg);
+  }
+}
+
 /* Desligamento integral para usuarios com preferencia de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   .hero-title--home .hero-title-highlight,
@@ -273,14 +328,20 @@ body[data-page="projects"] .hero-section > .container {
   body[data-page="home"] .hero-copy > *,
   body[data-page="projects"] .projects-hero-stage > *,
   .home-process-track::after,
-  .home-process-step .home-process-orb {
+  .home-process-step .home-process-orb,
+  body[data-page="home"] .hero-section::before,
+  body[data-page="projects"] .hero-section::before {
     animation: none !important;
   }
 
   .home-process-track::after,
   .glass-interactive::before,
   .glass-interactive::after,
-  .cosmic-backdrop-canvas {
+  .cosmic-backdrop-canvas,
+  body[data-page="home"] .hero-section::before,
+  body[data-page="home"] .hero-section::after,
+  body[data-page="projects"] .hero-section::before,
+  body[data-page="projects"] .hero-section::after {
     display: none !important;
   }
 
