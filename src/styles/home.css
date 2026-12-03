@@ -281,6 +281,7 @@ body[data-page="home"] .section-subtitle {
 
 /* Componente de linha do tempo circular para Como Trabalhamos (5 etapas) */
 .home-process-track {
+  --process-orb-size: clamp(108px, 8.6vw, 134px);
   position: relative;
   list-style: none;
   padding: 0;
@@ -293,13 +294,15 @@ body[data-page="home"] .section-subtitle {
 .home-process-track::before {
   content: "";
   position: absolute;
-  top: calc(clamp(108px, 8.6vw, 134px) / 2);
+  top: calc(var(--process-orb-size) / 2 - 2px);
   left: 10%;
   right: 10%;
-  height: 0;
-  border-top: 3px dotted rgba(0, 242, 255, 0.72);
+  height: 4px;
   z-index: 0;
   pointer-events: none;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+  background: rgba(0, 242, 255, 0.34);
 }
 
 .home-process-step {
@@ -314,8 +317,8 @@ body[data-page="home"] .section-subtitle {
 }
 
 .home-process-orb {
-  width: clamp(108px, 8.6vw, 134px);
-  height: clamp(108px, 8.6vw, 134px);
+  width: var(--process-orb-size);
+  height: var(--process-orb-size);
   border-radius: 50%;
   display: inline-flex;
   align-items: center;

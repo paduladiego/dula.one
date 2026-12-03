@@ -20,9 +20,10 @@ const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
-test('Folha effects.css deve estar vinculada na Home, no Funil, na 404 e em /projetos/ sem transition: all e com guard reduced-motion', async () => {
-  const [effectsCss, funnelCss, notFoundCss, homeHtml, funnelHtml, notFoundHtml, indexHtml] = await Promise.all([
+test('Folha effects.css e folhas especificas devem estar vinculadas sem transition: all e com guard reduced-motion', async () => {
+  const [effectsCss, projectsCss, funnelCss, notFoundCss, homeHtml, funnelHtml, notFoundHtml, indexHtml] = await Promise.all([
     readFile(path.join(SRC_DIR, 'styles', 'effects.css'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'styles', 'projects.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'styles', 'funnel.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'styles', 'notfound.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'home.html'), 'utf8'),
@@ -34,9 +35,11 @@ test('Folha effects.css deve estar vinculada na Home, no Funil, na 404 e em /pro
   assert.ok(homeHtml.includes('href="./styles/effects.css"'), 'src/home.html deve carregar ./styles/effects.css');
   assert.ok(funnelHtml.includes('href="./styles/effects.css"'), 'src/funnel.html deve carregar ./styles/effects.css');
   assert.ok(notFoundHtml.includes('href="/styles/effects.css"'), 'src/404.html deve carregar /styles/effects.css');
+  assert.ok(indexHtml.includes('href="./styles/projects.css"'), 'src/index.html deve carregar ./styles/projects.css');
   assert.ok(indexHtml.includes('href="./styles/effects.css"'), 'src/index.html deve carregar ./styles/effects.css');
 
   const effectsWithoutComments = effectsCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const projectsWithoutComments = projectsCss.replace(/\/\*[\s\S]*?\*\//g, '');
   const funnelWithoutComments = funnelCss.replace(/\/\*[\s\S]*?\*\//g, '');
   const notFoundWithoutComments = notFoundCss.replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -44,6 +47,11 @@ test('Folha effects.css deve estar vinculada na Home, no Funil, na 404 e em /pro
     effectsWithoutComments,
     /transition\s*:\s*all\b/i,
     'src/styles/effects.css nao deve usar transition: all'
+  );
+  assert.doesNotMatch(
+    projectsWithoutComments,
+    /transition\s*:\s*all\b/i,
+    'src/styles/projects.css nao deve usar transition: all'
   );
   assert.doesNotMatch(
     funnelWithoutComments,
@@ -57,9 +65,10 @@ test('Folha effects.css deve estar vinculada na Home, no Funil, na 404 e em /pro
   );
   assert.ok(
     effectsCss.includes('prefers-reduced-motion: reduce') &&
+      projectsCss.includes('prefers-reduced-motion: reduce') &&
       funnelCss.includes('prefers-reduced-motion: reduce') &&
       notFoundCss.includes('prefers-reduced-motion: reduce'),
-    'src/styles/effects.css, funnel.css e notfound.css devem respeitar prefers-reduced-motion: reduce'
+    'src/styles/effects.css, projects.css, funnel.css e notfound.css devem respeitar prefers-reduced-motion: reduce'
   );
   assert.ok(
     effectsCss.includes('.home-process-track::after'),

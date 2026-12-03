@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="./styles/base.css" />
   <link rel="stylesheet" href="./styles/layout.css" />
   <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/projects.css" />
   <link rel="stylesheet" href="./styles/effects.css" />
 
   <script type="application/ld+json">
@@ -86,7 +87,7 @@
   }
   </script>
 </head>
-<body>
+<body data-page="projects">
   <a class="skip-link" href="#conteudo-principal" data-i18n="header.skipLink">Pular para o conteúdo principal</a>
 
   <header class="site-header">
@@ -107,10 +108,10 @@
 
         <nav id="primary-navigation" class="primary-nav" aria-label="Navegação da página de projetos" data-i18n-aria-label="header.navAria">
           <a href="../" class="nav-link" data-home-link data-i18n="header.nav.home">Home</a>
-          <a href="#servicos-rapidos" class="nav-link" data-i18n="header.nav.quickWins">Serviços Rápidos</a>
-          <a href="#servicos" class="nav-link" data-i18n="header.nav.services">Serviços</a>
           <a href="#cases-ancora" class="nav-link" data-i18n="header.nav.featuredCases">Cases de Impacto</a>
           <a href="#catalogo" class="nav-link" aria-current="page" data-i18n="header.nav.catalog">Portfólio</a>
+          <a href="#servicos-rapidos" class="nav-link" data-i18n="header.nav.quickWins">Serviços Rápidos</a>
+          <a href="#servicos" class="nav-link" data-i18n="header.nav.services">Serviços</a>
           <a href="#metodo" class="nav-link" data-i18n="header.nav.method">Método</a>
           <a href="#lideranca" class="nav-link" data-i18n="header.nav.leadership">Liderança</a>
           <a
@@ -166,622 +167,125 @@
 
   <main id="conteudo-principal">
     <!-- ===================================================================
-         1. HERO PRINCIPAL + FAIXA DE AUTORIDADE
+         1. ABERTURA MONUMENTAL ESPACIAL + ATALHOS DE DOMINIO
          =================================================================== -->
     <section id="topo" class="hero-section">
       <div class="container">
-        <div class="hero-layout">
-          <div class="hero-copy">
-            <span class="eyebrow" data-i18n="hero.eyebrow">Serviços Ofertados &amp; Portfólio Comprovado</span>
+        <div class="projects-hero-stage">
+          <h1 class="hero-title">
+            <span data-i18n="hero.titlePrefix">Engenharia, Software e Design integrados para tirar </span>
+            <span class="gradient-text-hero" data-i18n="hero.titleHighlight">operações e ideias do papel.</span>
+          </h1>
 
-            <h1 class="hero-title">
-              <span data-i18n="hero.titlePrefix">Engenharia, Software e Design integrados para tirar </span>
-              <span class="gradient-text-hero" data-i18n="hero.titleHighlight">operações e ideias do papel.</span>
-            </h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Consultoria de processos (BPMN e Master Data), automação inteligente (Python/RPA e IA), sistemas web sob medida,
+            UX/UI e governança industrial — entregas reais conectando chão de fábrica, controladoria e produtos digitais.
+          </p>
 
-            <p class="hero-lead" data-i18n="hero.lead">
-              Consultoria de processos (BPMN e Master Data), automação inteligente (Python/RPA e IA), sistemas web sob medida,
-              UX/UI e governança industrial — entregas reais conectando chão de fábrica, controladoria e produtos digitais.
-            </p>
-
-            <div class="hero-cta-row">
-              <a
-                href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Vim%20pela%20p%C3%A1gina%20dula.one%2Fprojetos%20e%20quero%20conversar%20sobre%20um%20projeto."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary"
-                data-i18n="hero.ctaPrimary"
-                data-i18n-wa="hero.waMessage"
-              >
-                Falar com Especialista
-              </a>
-              <a href="#cases-ancora" class="btn-secondary" data-i18n="hero.ctaSecondary">
-                Ver Cases &amp; Entregas Reais
-              </a>
-            </div>
-
-            <div class="hero-quickwin-shortcut">
-              <a href="#servicos-rapidos" class="quickwin-shortcut-link" data-hero-quickwin-link>
-                <span class="quickwin-shortcut-badge" data-i18n="hero.quickWinBadge">Express</span>
-                <span data-i18n="hero.quickWinText">Preciso de um site para meu negócio →</span>
-              </a>
-            </div>
+          <div class="projects-hero-actions hero-cta-row">
+            <a
+              href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Vim%20pela%20p%C3%A1gina%20dula.one%2Fprojetos%20e%20quero%20conversar%20sobre%20um%20projeto."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+              data-i18n="hero.ctaPrimary"
+              data-i18n-wa="hero.waMessage"
+            >
+              Falar com Especialista
+            </a>
+            <a
+              href="#servicos-rapidos"
+              class="projects-quickwin-inline"
+              data-hero-quickwin-link
+              data-i18n="hero.quickWinText"
+            >Preciso de um site para meu negócio →</a>
           </div>
-
-          <aside class="hero-showcase-card glass" aria-label="Atalhos por área de atuação" data-i18n-aria-label="hero.showcaseAria">
-            <div class="hero-showcase-top">
-              <div>
-                <h2 class="hero-showcase-title" data-i18n="hero.showcaseTitle">Diferencial Systems + Arts</h2>
-                <p class="hero-showcase-desc" data-i18n="hero.showcaseDesc">
-                  Precisão analítica de engenharia industrial somada à arquitetura de software e clareza visual no mesmo fluxo.
-                </p>
-              </div>
-            </div>
-
-            <div class="quick-domains-grid">
-              <button type="button" class="quick-domain-btn" data-quick-category="industrial">
-                <span class="quick-domain-count" data-quick-count>5 entregas</span>
-                <span class="quick-domain-name" data-i18n="hero.domains.industrial">Indústria, SAP &amp; PMO</span>
-              </button>
-              <button type="button" class="quick-domain-btn" data-quick-category="systems-rpa">
-                <span class="quick-domain-count" data-quick-count>9 entregas</span>
-                <span class="quick-domain-name" data-i18n="hero.domains.systems-rpa">Sistemas, SaaS &amp; RPA</span>
-              </button>
-              <button type="button" class="quick-domain-btn" data-quick-category="web-ux">
-                <span class="quick-domain-count" data-quick-count>13 entregas</span>
-                <span class="quick-domain-name" data-i18n="hero.domains.web-ux">Websites &amp; UX/UI</span>
-              </button>
-              <button type="button" class="quick-domain-btn" data-quick-category="3d-ai-lab">
-                <span class="quick-domain-count" data-quick-count>6 entregas</span>
-                <span class="quick-domain-name" data-i18n="hero.domains.3d-ai-lab">3D, Editorial &amp; IA</span>
-              </button>
-            </div>
-          </aside>
         </div>
 
-        <div class="stats-bar glass" aria-label="Indicadores auditáveis da Dula.One" data-i18n-aria-label="hero.statsAria">
-          <article class="stat-card">
+        <div class="projects-domain-index" role="group" aria-label="Atalhos por área de atuação" data-i18n-aria-label="hero.showcaseAria">
+          <button type="button" class="projects-domain-item" data-quick-category="industrial">
+            <span class="projects-domain-count" data-quick-count>5 entregas</span>
+            <span class="projects-domain-name" data-i18n="hero.domains.industrial">Indústria, SAP &amp; PMO</span>
+          </button>
+          <button type="button" class="projects-domain-item" data-quick-category="systems-rpa">
+            <span class="projects-domain-count" data-quick-count>9 entregas</span>
+            <span class="projects-domain-name" data-i18n="hero.domains.systems-rpa">Sistemas, SaaS &amp; RPA</span>
+          </button>
+          <button type="button" class="projects-domain-item" data-quick-category="web-ux">
+            <span class="projects-domain-count" data-quick-count>13 entregas</span>
+            <span class="projects-domain-name" data-i18n="hero.domains.web-ux">Websites &amp; UX/UI</span>
+          </button>
+          <button type="button" class="projects-domain-item" data-quick-category="3d-ai-lab">
+            <span class="projects-domain-count" data-quick-count>6 entregas</span>
+            <span class="projects-domain-name" data-i18n="hero.domains.3d-ai-lab">3D, Editorial &amp; IA</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         1B. FAIXA EDITORIAL DE IMPACTO AUDITAVEL
+         =================================================================== -->
+    <section class="projects-metrics-band" aria-label="Indicadores auditáveis da Dula.One" data-i18n-aria-label="hero.statsAria">
+      <div class="container">
+        <div class="projects-metrics-grid">
+          <article class="projects-metric-item">
             <strong
-              class="stat-value"
+              class="projects-metric-value"
               data-stat-id="experience-years"
               data-counter-target="22"
               data-counter-prefix="+"
               data-counter-suffix=" anos"
             >+22 anos</strong>
-            <span class="stat-label" data-i18n="hero.stats.experience-years.label">Experiência Integrada</span>
-            <span class="stat-detail" data-i18n="hero.stats.experience-years.detail">Engenharia industrial, gestão, software e design</span>
+            <span class="projects-metric-label" data-i18n="hero.stats.experience-years.label">Experiência Integrada</span>
+            <span class="projects-metric-detail" data-i18n="hero.stats.experience-years.detail">Engenharia industrial, gestão, software e design</span>
           </article>
 
-          <article class="stat-card">
+          <article class="projects-metric-item">
             <strong
-              class="stat-value"
+              class="projects-metric-value"
               data-stat-id="capex-governance"
               data-counter-target="2"
               data-counter-prefix="R$ "
               data-counter-suffix="B+"
             >R$ 2B+</strong>
-            <span class="stat-label" data-i18n="hero.stats.capex-governance.label">Governança CAPEX</span>
-            <span class="stat-detail" data-i18n="hero.stats.capex-governance.detail">Carteira industrial conduzida em projetos pela liderança</span>
+            <span class="projects-metric-label" data-i18n="hero.stats.capex-governance.label">Governança CAPEX</span>
+            <span class="projects-metric-detail" data-i18n="hero.stats.capex-governance.detail">Carteira industrial conduzida em projetos pela liderança</span>
           </article>
 
-          <article class="stat-card">
+          <article class="projects-metric-item">
             <strong
-              class="stat-value"
+              class="projects-metric-value"
               data-stat-id="inventory-efficiency"
               data-counter-target="88"
               data-counter-prefix="Até "
               data-counter-suffix="%"
             >Até 88%</strong>
-            <span class="stat-label" data-i18n="hero.stats.inventory-efficiency.label">Menos Tempo em Inventário</span>
-            <span class="stat-detail" data-i18n="hero.stats.inventory-efficiency.detail">Projetos integrados SAP S/4HANA + Nuvem multiunidade</span>
+            <span class="projects-metric-label" data-i18n="hero.stats.inventory-efficiency.label">Menos Tempo em Inventário</span>
+            <span class="projects-metric-detail" data-i18n="hero.stats.inventory-efficiency.detail">Projetos integrados SAP S/4HANA + Nuvem multiunidade</span>
           </article>
 
-          <article class="stat-card">
+          <article class="projects-metric-item">
             <strong
-              class="stat-value"
+              class="projects-metric-value"
               data-stat-id="rpa-productivity"
               data-counter-target="100"
               data-counter-prefix="+"
               data-counter-suffix="h/mês"
             >+100h/mês</strong>
-            <span class="stat-label" data-i18n="hero.stats.rpa-productivity.label">Economizadas via RPA</span>
-            <span class="stat-detail" data-i18n="hero.stats.rpa-productivity.detail">Projetos de automação Python reduzindo ciclos de 6h para 20 min</span>
+            <span class="projects-metric-label" data-i18n="hero.stats.rpa-productivity.label">Economizadas via RPA</span>
+            <span class="projects-metric-detail" data-i18n="hero.stats.rpa-productivity.detail">Projetos de automação Python reduzindo ciclos de 6h para 20 min</span>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         1B. SERVICOS RAPIDOS DULA.ONE (QUICK WINS & DIAGNOSTICO 3 CLIQUES)
-         =================================================================== -->
-    <section id="servicos-rapidos" class="page-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="quickWins.eyebrow">Entregas Enxutas &amp; Atuação Rápida</span>
-          <h2 class="section-title gradient-text-section" data-i18n="quickWins.title">Serviços Rápidos Dula.One</h2>
-          <div class="section-divider" aria-hidden="true"></div>
-          <p class="section-subtitle" data-i18n="quickWins.subtitle">
-            Soluções objetivas de escopo fechado para tirar sua operação do improviso em poucos dias — do site express para
-            negócios locais à automação de uma rotina crítica ou saneamento de cadastros.
-          </p>
-        </div>
-
-        <article class="quickwin-featured-card glass glass-interactive" data-quickwin-offer="express-page">
-          <div class="stack-column stack-column--md">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-rocket-400.webp" alt="" class="pillar-icon" width="60" height="60" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="quickWins.offers.express-page.code">Oferta de Entrada · Página Express</span>
-                <h3 class="pillar-title" data-i18n="quickWins.offers.express-page.title">Página Express para Pequenos Negócios</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="quickWins.offers.express-page.summary">
-              Ideal para negócios locais e prestadores que hoje divulgam apenas pelo Instagram e precisam de um endereço próprio
-              veloz para apresentar serviços, área de atendimento e receber pedidos de orçamento direto no WhatsApp.
-            </p>
-            <div class="quickwin-example-box">
-              <span class="quickwin-example-label" data-i18n="quickWins.offers.express-page.exampleLabel">Exemplo Prático de Estrutura</span>
-              <p data-i18n="quickWins.offers.express-page.exampleBody">
-                Dobra principal com oferta clara + lista dos serviços e região atendida + prova visual de entregas + botão direto de
-                orçamento no WhatsApp. O negócio envia textos e fotos e conta com 1 rodada de revisão sobre estrutura reutilizável.
-              </p>
-            </div>
-            <p class="quickwin-proposal-note" data-i18n="quickWins.offers.express-page.proposalNote">
-              Preço e prazo definidos na proposta conforme o conteúdo fornecido e a urgência do projeto.
-            </p>
-          </div>
-
-          <div class="stack-column stack-column--md">
-            <ul class="pillar-deliverables pillar-deliverables--flush">
-              <li data-i18n="quickWins.offers.express-page.deliverables.0">Apresentação clara de serviços, diferenciais e área de atendimento</li>
-              <li data-i18n="quickWins.offers.express-page.deliverables.1">Botão e fluxo de pedido de orçamento direto no WhatsApp</li>
-              <li data-i18n="quickWins.offers.express-page.deliverables.2">Layout responsivo rápido preparado para celular e Google</li>
-              <li data-i18n="quickWins.offers.express-page.deliverables.3">Conteúdo fornecido pelo negócio + 1 rodada de revisão objetiva</li>
-            </ul>
-            <div class="pillar-actions">
-              <a
-                href="#diagnostico-rapido"
-                class="btn-primary btn-compact"
-                data-select-offer="express-page"
-                data-i18n="quickWins.offers.express-page.selectBtn"
-              >Selecionar Página Express</a>
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vi%20a%20P%C3%A1gina%20Express%20em%20dula.one%2Fprojetos%20e%20quero%20receber%20uma%20proposta%20para%20meu%20neg%C3%B3cio."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-secondary btn-compact"
-                data-i18n="quickWins.offers.express-page.directWaBtn"
-                data-i18n-wa="quickWins.offers.express-page.directWaMessage"
-              >Pedir Proposta no WhatsApp</a>
-            </div>
-          </div>
-        </article>
-
-        <div class="quickwins-grid">
-          <article class="quickwin-card glass glass-interactive" data-quickwin-offer="admin-panel">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-code-400.webp" alt="" class="pillar-icon" width="56" height="56" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="quickWins.offers.admin-panel.code">Quick Win · Gestão Própria</span>
-                <h3 class="pillar-title" data-i18n="quickWins.offers.admin-panel.title">Sistema + Painel Administrativo</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="quickWins.offers.admin-panel.summary">
-              Painel enxuto para sua equipe atualizar catálogo de produtos, pedidos ou reservas com autonomia total, sem depender
-              de terceiros ou pagar mensalidades caras em ferramentas engessadas.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="quickWins.offers.admin-panel.deliverables.0">Catálogo dinâmico ou fluxo de pedido fácil em produção</li>
-              <li data-i18n="quickWins.offers.admin-panel.deliverables.1">Painel administrativo seguro para editar itens, status e registros</li>
-            </ul>
-            <p class="quickwin-proposal-note" data-i18n="quickWins.proposalNoteStandard">Preço e prazo definidos na proposta.</p>
-            <div class="pillar-actions">
-              <a
-                href="#diagnostico-rapido"
-                class="btn-secondary btn-compact"
-                data-select-offer="admin-panel"
-                data-i18n="quickWins.offers.admin-panel.selectBtn"
-              >
-                Montar Diagnóstico →
-              </a>
-            </div>
-          </article>
-
-          <article class="quickwin-card glass glass-interactive" data-quickwin-offer="rpa-automation">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-autmo-400.webp" alt="" class="pillar-icon" width="56" height="56" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="quickWins.offers.rpa-automation.code">Quick Win · Produtividade</span>
-                <h3 class="pillar-title" data-i18n="quickWins.offers.rpa-automation.title">Automação de Uma Rotina Crítica</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="quickWins.offers.rpa-automation.summary">
-              Substituição rápida de planilhas manuais, conferências repetitivas ou digitação entre sistemas por um robô Python
-              auditável que executa a rotina em minutos.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="quickWins.offers.rpa-automation.deliverables.0">Eliminação de erro humano em tarefas recorrentes de backoffice</li>
-              <li data-i18n="quickWins.offers.rpa-automation.deliverables.1">Execução automatizada com saída estruturada e log conferível</li>
-            </ul>
-            <p class="quickwin-proposal-note" data-i18n="quickWins.proposalNoteStandard">Preço e prazo definidos na proposta.</p>
-            <div class="pillar-actions">
-              <a
-                href="#diagnostico-rapido"
-                class="btn-secondary btn-compact"
-                data-select-offer="rpa-automation"
-                data-i18n="quickWins.offers.rpa-automation.selectBtn"
-              >
-                Montar Diagnóstico →
-              </a>
-            </div>
-          </article>
-
-          <article class="quickwin-card glass glass-interactive" data-quickwin-offer="data-cleanup">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-server-400.webp" alt="" class="pillar-icon" width="56" height="56" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="quickWins.offers.data-cleanup.code">Quick Win · Base Confiável</span>
-                <h3 class="pillar-title" data-i18n="quickWins.offers.data-cleanup.title">Saneamento de Uma Base de Cadastros</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="quickWins.offers.data-cleanup.summary">
-              Limpeza, desduplicação e padronização de cadastros de produtos, materiais ou clientes antes de virar de sistema,
-              implantar catálogo digital ou acelerar sua operação de vendas e estoque.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="quickWins.offers.data-cleanup.deliverables.0">Remoção de duplicidades, códigos quebrados e descrições inconsistentes</li>
-              <li data-i18n="quickWins.offers.data-cleanup.deliverables.1">Taxonomia limpa pronta para importação em ERP, loja ou painel</li>
-            </ul>
-            <p class="quickwin-proposal-note" data-i18n="quickWins.proposalNoteStandard">Preço e prazo definidos na proposta.</p>
-            <div class="pillar-actions">
-              <a
-                href="#diagnostico-rapido"
-                class="btn-secondary btn-compact"
-                data-select-offer="data-cleanup"
-                data-i18n="quickWins.offers.data-cleanup.selectBtn"
-              >
-                Montar Diagnóstico →
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div id="diagnostico-rapido" class="quickwin-diagnostic glass" aria-labelledby="diagnostic-heading">
-          <div class="stack-column stack-column--xs">
-            <span class="eyebrow" data-i18n="quickWins.diagnostic.eyebrow">Orçamento Direto em até 3 Cliques</span>
-            <h3 id="diagnostic-heading" class="case-title" data-i18n="quickWins.diagnostic.title">Configure seu Diagnóstico Rápido e Abra no WhatsApp</h3>
-          </div>
-
-          <div class="diagnostic-steps-grid">
-            <fieldset class="diagnostic-fieldset">
-              <legend class="diagnostic-legend" data-i18n="quickWins.diagnostic.step1Legend">1. Escolha a necessidade principal</legend>
-              <div class="diagnostic-options-grid">
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="express-page" aria-pressed="true" data-i18n="quickWins.diagnostic.needs.express-page">
-                  Página Express para meu negócio
-                </button>
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="admin-panel" aria-pressed="false" data-i18n="quickWins.diagnostic.needs.admin-panel">
-                  Painel para catálogo / pedidos
-                </button>
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="rpa-automation" aria-pressed="false" data-i18n="quickWins.diagnostic.needs.rpa-automation">
-                  Automação de uma rotina manual
-                </button>
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="data-cleanup" aria-pressed="false" data-i18n="quickWins.diagnostic.needs.data-cleanup">
-                  Saneamento de base de cadastros
-                </button>
-              </div>
-            </fieldset>
-
-            <fieldset class="diagnostic-fieldset">
-              <legend class="diagnostic-legend" data-i18n="quickWins.diagnostic.step2Legend">2. Indique a urgência</legend>
-              <div class="diagnostic-options-grid">
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-urgency="immediate" aria-pressed="true" data-i18n="quickWins.diagnostic.urgencies.immediate">
-                  Para esta semana / urgente
-                </button>
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-urgency="this-month" aria-pressed="false" data-i18n="quickWins.diagnostic.urgencies.this-month">
-                  Para os próximos 15 a 30 dias
-                </button>
-                <button type="button" class="diagnostic-option-btn" data-diagnostic-urgency="planning" aria-pressed="false" data-i18n="quickWins.diagnostic.urgencies.planning">
-                  Ainda avaliando escopo e proposta
-                </button>
-              </div>
-            </fieldset>
-          </div>
-
-          <div class="diagnostic-submit-box">
-            <label for="diagnostic-message-preview" class="diagnostic-label" data-i18n="quickWins.diagnostic.messageLabel">
-              Mensagem editável antes do envio
-            </label>
-            <textarea
-              id="diagnostic-message-preview"
-              class="diagnostic-textarea"
-              rows="3"
-              data-diagnostic-preview
-              data-i18n="quickWins.diagnostic.initialMessage"
-            >Olá! Vim pela página dula.one/projetos (Serviços Rápidos). Preciso de: Página Express para meu negócio. Urgência: Para esta semana / urgente. Gostaria de alinhar escopo e proposta.</textarea>
-
-            <div class="diagnostic-submit-actions">
-              <p class="quickwin-proposal-note" data-i18n="quickWins.diagnostic.messageHint">
-                Você pode editar livremente a mensagem acima antes de abrir a conversa no WhatsApp.
-              </p>
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20dula.one%2Fprojetos%20(Servi%C3%A7os%20R%C3%A1pidos).%20Preciso%20de%3A%20P%C3%A1gina%20Express%20para%20meu%20neg%C3%B3cio.%20Urg%C3%AAncia%3A%20Para%20esta%20semana%20%2F%20urgente.%20Gostaria%20de%20alinhar%20escopo%20e%20proposta."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary"
-                data-diagnostic-whatsapp
-                data-i18n="quickWins.diagnostic.submitBtn"
-                data-i18n-wa="quickWins.diagnostic.initialMessage"
-              >3. Abrir Diagnóstico no WhatsApp →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         2. CATALOGO DE SERVICOS OFERTADOS (6 PILARES)
-         =================================================================== -->
-    <section id="servicos" class="page-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow" data-i18n="services.eyebrow">O Que Entregamos</span>
-          <h2 class="section-title gradient-text-section" data-i18n="services.title">Catálogo de Serviços</h2>
-          <div class="section-divider" aria-hidden="true"></div>
-          <p class="section-subtitle" data-i18n="services.subtitle">
-            Seis frentes estruturadas para eliminar controles paralelos, automatizar rotinas críticas e construir sistemas
-            digitais escaláveis com ROI claro.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <!-- Pilar 1 -->
-          <article class="pillar-card glass glass-interactive">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-consult.webp" alt="" class="pillar-icon" width="64" height="64" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="services.pillars.process-consulting.code">Pilar 01</span>
-                <h3 class="pillar-title" data-i18n="services.pillars.process-consulting.title">Consultoria de Processos &amp; Excelência Operacional</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="services.pillars.process-consulting.summary">
-              Diagnóstico operacional ponta a ponta para eliminar controles paralelos ("Modo B"), gargalos invisíveis e retrabalho entre setores.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="services.pillars.process-consulting.deliverables.0">Mapeamento completo em BPMN (AS-IS e TO-BE)</li>
-              <li data-i18n="services.pillars.process-consulting.deliverables.1">POPs, fluxogramas, gestão à vista e plano de Quick Wins</li>
-              <li data-i18n="services.pillars.process-consulting.deliverables.2">Saneamento de dados mestres (Master Data / PDM / Taxonomia)</li>
-            </ul>
-            <p class="pillar-benefit">
-              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
-              <span data-i18n="services.pillars.process-consulting.benefit">Previsibilidade operacional e redução da dependência de conhecimento tácito.</span>
-            </p>
-            <div class="pillar-actions">
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vi%20o%20Pilar%2001%20(Consultoria%20de%20Processos%2C%20BPMN%20e%20Master%20Data)%20em%20dula.one%2Fprojetos%20e%20quero%20solicitar%20um%20diagn%C3%B3stico."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-compact"
-                data-i18n="services.ctaRequest"
-                data-i18n-wa="services.pillars.process-consulting.waMessage"
-              >Solicitar este Serviço</a>
-              <button type="button" class="btn-secondary btn-compact" data-pillar-filter="industrial" data-i18n="services.ctaViewCases">Ver Cases</button>
-            </div>
-          </article>
-
-          <!-- Pilar 2 -->
-          <article class="pillar-card glass glass-interactive">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-autmo-400.webp" alt="" class="pillar-icon" width="64" height="64" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="services.pillars.automation-rpa-ai.code">Pilar 02</span>
-                <h3 class="pillar-title" data-i18n="services.pillars.automation-rpa-ai.title">Automação (RPA), Dados &amp; IA Aplicada</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="services.pillars.automation-rpa-ai.summary">
-              Robôs, integrações e inteligência artificial prática para transformar horas de digitação manual em rotinas auditáveis de minutos.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="services.pillars.automation-rpa-ai.deliverables.0">Robôs e scripts em Python, RPA, VBA e Web Scraping</li>
-              <li data-i18n="services.pillars.automation-rpa-ai.deliverables.1">Integração via APIs, KPIs executivos e dashboards Power BI</li>
-              <li data-i18n="services.pillars.automation-rpa-ai.deliverables.2">Copilotos corporativos, agentes de IA e PoCs de Visão Computacional</li>
-            </ul>
-            <p class="pillar-benefit">
-              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
-              <span data-i18n="services.pillars.automation-rpa-ai.benefit">Queda drástica de horas manuais, zero erro de digitação e dados confiáveis.</span>
-            </p>
-            <div class="pillar-actions">
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Pilar%2002%20(Automa%C3%A7%C3%A3o%20RPA%2C%20Dados%20e%20IA%20Aplicada)%20de%20dula.one%2Fprojetos."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-compact"
-                data-i18n="services.ctaRequest"
-                data-i18n-wa="services.pillars.automation-rpa-ai.waMessage"
-              >Solicitar este Serviço</a>
-              <button type="button" class="btn-secondary btn-compact" data-pillar-filter="systems-rpa" data-i18n="services.ctaViewCases">Ver Cases</button>
-            </div>
-          </article>
-
-          <!-- Pilar 3 -->
-          <article class="pillar-card glass glass-interactive">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-code-400.webp" alt="" class="pillar-icon" width="64" height="64" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="services.pillars.web-systems-digital.code">Pilar 03</span>
-                <h3 class="pillar-title" data-i18n="services.pillars.web-systems-digital.title">Desenvolvimento de Sistemas Web &amp; Presença Digital</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="services.pillars.web-systems-digital.summary">
-              Aplicações corporativas sob medida, produtos SaaS e sites institucionais velozes moldados exatamente às regras do seu negócio.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="services.pillars.web-systems-digital.deliverables.0">Sistemas web e SaaS (Python/Flask, JS, SQL/PostgreSQL, APIs REST)</li>
-              <li data-i18n="services.pillars.web-systems-digital.deliverables.1">Portais internos, sites responsivos e Landing Pages Single-CTA</li>
-              <li data-i18n="services.pillars.web-systems-digital.deliverables.2">Otimização para buscadores tradicionais e IAs (SEO / GEO) e WordPress</li>
-            </ul>
-            <p class="pillar-benefit">
-              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
-              <span data-i18n="services.pillars.web-systems-digital.benefit">Tecnologia escalável, aderente à LGPD e orientada à conversão comercial.</span>
-            </p>
-            <div class="pillar-actions">
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20o%20Pilar%2003%20(Sistemas%20Web%20e%20Presen%C3%A7a%20Digital)%20em%20dula.one%2Fprojetos."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-compact"
-                data-i18n="services.ctaRequest"
-                data-i18n-wa="services.pillars.web-systems-digital.waMessage"
-              >Solicitar este Serviço</a>
-              <button type="button" class="btn-secondary btn-compact" data-pillar-filter="web-ux" data-i18n="services.ctaViewCases">Ver Cases</button>
-            </div>
-          </article>
-
-          <!-- Pilar 4 -->
-          <article class="pillar-card glass glass-interactive">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-uiux-400.webp" alt="" class="pillar-icon" width="64" height="64" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="services.pillars.ux-ui-design-systems.code">Pilar 04</span>
-                <h3 class="pillar-title" data-i18n="services.pillars.ux-ui-design-systems.title">UX/UI Design &amp; Design Systems</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="services.pillars.ux-ui-design-systems.summary">
-              Interfaces intuitivas que traduzem fluxos complexos em telas claras para operadores fabris, equipes administrativas e clientes finais.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="services.pillars.ux-ui-design-systems.deliverables.0">Pesquisa de uso, desenho de jornadas e prototipagem interativa no Figma</li>
-              <li data-i18n="services.pillars.ux-ui-design-systems.deliverables.1">Modernização de UX para softwares corporativos e ERPs legados</li>
-              <li data-i18n="services.pillars.ux-ui-design-systems.deliverables.2">Criação de Design Systems escaláveis e interfaces acessíveis (WAI-ARIA)</li>
-            </ul>
-            <p class="pillar-benefit">
-              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
-              <span data-i18n="services.pillars.ux-ui-design-systems.benefit">Rápida adoção pelos usuários, menor custo de treinamento e maior retenção.</span>
-            </p>
-            <div class="pillar-actions">
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20o%20Pilar%2004%20(UX%2FUI%20Design%20e%20Design%20Systems)%20de%20dula.one%2Fprojetos."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-compact"
-                data-i18n="services.ctaRequest"
-                data-i18n-wa="services.pillars.ux-ui-design-systems.waMessage"
-              >Solicitar este Serviço</a>
-              <button type="button" class="btn-secondary btn-compact" data-pillar-filter="web-ux" data-i18n="services.ctaViewCases">Ver Cases</button>
-            </div>
-          </article>
-
-          <!-- Pilar 5 -->
-          <article class="pillar-card glass glass-interactive">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-engr-400.webp" alt="" class="pillar-icon" width="64" height="64" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="services.pillars.pmo-capex-engineering.code">Pilar 05</span>
-                <h3 class="pillar-title" data-i18n="services.pillars.pmo-capex-engineering.title">Gestão de Projetos (PMO), CAPEX &amp; Engenharia</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="services.pillars.pmo-capex-engineering.summary">
-              Governança técnica e orçamentária rigorosa alinhando diretoria, controladoria, engenharia industrial e tecnologia da informação.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="services.pillars.pmo-capex-engineering.deliverables.0">Gestão E2E de projetos industriais/digitais, viabilidade e CAPEX</li>
-              <li data-i18n="services.pillars.pmo-capex-engineering.deliverables.1">Acompanhamento de obras, utilidades e instalações de equipamentos</li>
-              <li data-i18n="services.pillars.pmo-capex-engineering.deliverables.2">Governança de inventários/ativos e interface TI–Negócio SAP S/4HANA</li>
-            </ul>
-            <p class="pillar-benefit">
-              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
-              <span data-i18n="services.pillars.pmo-capex-engineering.benefit">Entregas no prazo, controle financeiro rigoroso e rastreabilidade auditável.</span>
-            </p>
-            <div class="pillar-actions">
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vi%20o%20Pilar%2005%20(PMO%2C%20CAPEX%20e%20Engenharia%20Industrial%20%2F%20SAP)%20em%20dula.one%2Fprojetos%20e%20quero%20conversar."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-compact"
-                data-i18n="services.ctaRequest"
-                data-i18n-wa="services.pillars.pmo-capex-engineering.waMessage"
-              >Solicitar este Serviço</a>
-              <button type="button" class="btn-secondary btn-compact" data-pillar-filter="industrial" data-i18n="services.ctaViewCases">Ver Cases</button>
-            </div>
-          </article>
-
-          <!-- Card complementar de diagnostico rapido fechando a grade 3x2 antes do banner Systems + Arts -->
-          <article class="pillar-card glass glass-interactive">
-            <div class="pillar-head">
-              <img src="./assets/icons/ico-alvo-400.webp" alt="" class="pillar-icon" width="64" height="64" loading="lazy" decoding="async" />
-              <div>
-                <span class="pillar-code" data-i18n="services.entryCard.code">Porta de Entrada</span>
-                <h3 class="pillar-title" data-i18n="services.entryCard.title">Diagnóstico Operacional &amp; Roadmap Quick Wins</h3>
-              </div>
-            </div>
-            <p class="pillar-summary" data-i18n="services.entryCard.summary">
-              Não sabe por onde começar? Mapeamos seus gargalos atuais e entregamos um plano priorizado separando ganhos rápidos de evoluções estruturais.
-            </p>
-            <ul class="pillar-deliverables">
-              <li data-i18n="services.entryCard.deliverables.0">Imersão guiada nos fluxos críticos da operação ou produto</li>
-              <li data-i18n="services.entryCard.deliverables.1">Matriz Esforço × Impacto (Quick Wins de 30 dias vs. 180 dias)</li>
-              <li data-i18n="services.entryCard.deliverables.2">Especificação clara antes de investir em software ou ERP</li>
-            </ul>
-            <p class="pillar-benefit">
-              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
-              <span data-i18n="services.entryCard.benefit">Decisão segura baseada em diagnóstico de engenharia, sem desperdício de verba.</span>
-            </p>
-            <div class="pillar-actions">
-              <a
-                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Quero%20agendar%20um%20Diagn%C3%B3stico%20Operacional%20%26%20Roadmap%20Quick%20Wins%20pela%20Dula.One."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-primary btn-compact"
-                data-i18n="services.entryCard.cta"
-                data-i18n-wa="services.entryCard.waMessage"
-              >Agendar Diagnóstico</a>
-            </div>
-          </article>
-
-          <!-- Pilar 6 — Banner Aliança Systems + Arts -->
-          <article class="pillar-card pillar-card--spotlight glass glass-interactive">
-            <div class="stack-column stack-column--md">
-              <div class="pillar-head">
-                <img src="./assets/icons/ico-cube-400.webp" alt="" class="pillar-icon" width="68" height="68" loading="lazy" decoding="async" />
-                <div>
-                  <span class="pillar-code" data-i18n="services.pillars.systems-plus-arts.code">Pilar 06 · Aliança Estratégica Internacional</span>
-                  <h3 class="pillar-title" data-i18n="services.pillars.systems-plus-arts.title" data-i18n-brand="true">Ecossistema "Systems + Arts" — em parceria com <span class="brand-newdreams"><span class="brand-newdreams__new">New</span><span class="brand-newdreams__dreams">Dreams</span></span> Studio™</h3>
-                </div>
-              </div>
-              <p class="pillar-summary" data-i18n="services.pillars.systems-plus-arts.summary" data-i18n-brand="true">
-                Unimos a arquitetura técnica da Dula.One à direção de arte multidisciplinar da <span class="brand-newdreams"><span class="brand-newdreams__new">New</span><span class="brand-newdreams__dreams">Dreams</span></span> Studio™ (São Paulo · Praia Grande · Tóquio)
-                para resolver desde o back-end industrial até a identidade visual, 3D e audiovisual da sua marca.
-              </p>
-              <div class="pillar-actions">
-                <a
-                  href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Ecossistema%20Systems%20%2B%20Arts%20(Dula.One%20%2B%20NewDreams%20Studio)%20em%20dula.one%2Fprojetos."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-primary btn-compact"
-                  data-i18n="services.ctaIntegrated"
-                  data-i18n-wa="services.pillars.systems-plus-arts.waMessage"
-                >Falar sobre Projeto Integrado</a>
-                <button type="button" class="btn-secondary btn-compact" data-pillar-filter="3d-ai-lab" data-i18n="services.ctaView3dAi">Ver Entregas 3D &amp; IA</button>
-              </div>
-            </div>
-
-            <ul class="pillar-deliverables pillar-deliverables--flush">
-              <li data-i18n="services.pillars.systems-plus-arts.deliverables.0">Branding completo, Manual de Identidade Visual, Logos e Ilustrações</li>
-              <li data-i18n="services.pillars.systems-plus-arts.deliverables.1">Modelagem e Animação 3D no Blender (produtos técnicos e Digital Twins)</li>
-              <li data-i18n="services.pillars.systems-plus-arts.deliverables.2">Produção Audiovisual, Pipelines Generativos IA e Gamificação Corporativa</li>
-              <li data-i18n="services.pillars.systems-plus-arts.deliverables.3">Benefício único: um só time integrando engenharia, software e estética</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         3. CASES ANCORA DE ALTO IMPACTO (NIVEL 1)
+         2. CASES EM DESTAQUE — DOSSIE EDITORIAL ASSIMETRICO
          =================================================================== -->
     <section id="cases-ancora" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="featuredCases.eyebrow">Resultados Auditáveis em Campo</span>
           <h2 class="section-title gradient-text-section" data-i18n="featuredCases.title">Cases em Destaque</h2>
           <div class="section-divider" aria-hidden="true"></div>
           <p class="section-subtitle" data-i18n="featuredCases.subtitle">
@@ -790,188 +294,172 @@
           </p>
         </div>
 
-        <div class="featured-cases-grid">
-          <!-- Case Ancora 1 -->
-          <article class="featured-case-card glass glass-interactive">
-            <div class="case-card-top">
-              <div class="case-meta-group">
-                <img src="./assets/icons/ico-ind-400.webp" alt="" class="case-icon" width="56" height="56" loading="lazy" decoding="async" />
-                <div>
-                  <span class="case-context" data-i18n="projects.industrial-transformation-ndasafe.clientOrContext">Indústria Metalúrgica de Alumínio · Projeto sob NDA</span>
-                  <h3 class="case-title" data-i18n="projects.industrial-transformation-ndasafe.title">Transformação Operacional E2E &amp; Indústria 4.0</h3>
-                </div>
+        <div class="projects-featured-grid">
+          <!-- Case Ancora 1 (Destaque Principal Assimetrico) -->
+          <article class="projects-case-card projects-case-lead glass glass-interactive">
+            <div class="projects-case-aside">
+              <div class="projects-case-head">
+                <img src="./assets/icons/ico-ind-400.webp" alt="" class="case-icon" width="52" height="52" loading="lazy" decoding="async" />
+                <span class="projects-case-context" data-i18n="projects.industrial-transformation-ndasafe.clientOrContext">Indústria Metalúrgica de Alumínio · Projeto sob NDA</span>
               </div>
-              <span class="impact-badge" data-i18n="projects.industrial-transformation-ndasafe.impactMetric">~4.200 SKUs · Roadmap 180d</span>
+              <p class="projects-case-metric" data-i18n="projects.industrial-transformation-ndasafe.impactMetric">~4.200 SKUs · Roadmap 180d</p>
+              <p class="projects-case-highlight" data-i18n="projects.industrial-transformation-ndasafe.impactHighlight">
+                Diagnóstico em 8 ondas + PoC de Visão Computacional para +2,5M kg/ano
+              </p>
             </div>
-            <p class="case-highlight-bar" data-i18n="projects.industrial-transformation-ndasafe.impactHighlight">
-              Diagnóstico em 8 ondas + PoC de Visão Computacional para +2,5M kg/ano
-            </p>
-            <p class="case-summary" data-i18n="projects.industrial-transformation-ndasafe.summary">
-              Imersão operacional ponta a ponta em indústria metalúrgica de pintura eletrostática, anodização e sublimação de alumínio para eliminar o "Modo B" e orquestrar a transição do ERP legado.
-            </p>
-            <div class="tag-list">
-              <span class="tech-tag" data-i18n="projects.industrial-transformation-ndasafe.tags.0">BPMN</span>
-              <span class="tech-tag" data-i18n="projects.industrial-transformation-ndasafe.tags.1">Indústria 4.0</span>
-              <span class="tech-tag" data-i18n="projects.industrial-transformation-ndasafe.tags.2">Master Data</span>
-              <span class="tech-tag" data-i18n="projects.industrial-transformation-ndasafe.tags.3">Visão Computacional</span>
-            </div>
-            <div class="case-footer-actions">
-              <button type="button" class="btn-primary btn-compact" data-open-case="industrial-transformation-ndasafe" data-i18n="featuredCases.openDetailsBtn">
-                Abrir Ficha Técnica Completa
-              </button>
+            <div class="projects-case-body">
+              <h3 class="case-title" data-i18n="projects.industrial-transformation-ndasafe.title">Transformação Operacional E2E &amp; Indústria 4.0</h3>
+              <p class="case-summary" data-i18n="projects.industrial-transformation-ndasafe.summary">
+                Imersão operacional ponta a ponta em indústria metalúrgica de pintura eletrostática, anodização e sublimação de alumínio para eliminar o "Modo B" e orquestrar a transição do ERP legado.
+              </p>
+              <div class="projects-inline-tags">
+                <span data-i18n="projects.industrial-transformation-ndasafe.tags.0">BPMN</span>
+                <span data-i18n="projects.industrial-transformation-ndasafe.tags.1">Indústria 4.0</span>
+                <span data-i18n="projects.industrial-transformation-ndasafe.tags.2">Master Data</span>
+                <span data-i18n="projects.industrial-transformation-ndasafe.tags.3">Visão Computacional</span>
+              </div>
+              <div class="case-footer-actions">
+                <button type="button" class="projects-text-action" data-open-case="industrial-transformation-ndasafe" data-i18n="featuredCases.openDetailsBtn">
+                  Abrir Ficha Técnica Completa
+                </button>
+              </div>
             </div>
           </article>
 
           <!-- Case Ancora 2 -->
-          <article class="featured-case-card glass glass-interactive">
-            <div class="case-card-top">
-              <div class="case-meta-group">
-                <img src="./assets/icons/ico-integra-400.webp" alt="" class="case-icon" width="56" height="56" loading="lazy" decoding="async" />
-                <div>
-                  <span class="case-context" data-i18n="projects.sap-cloud-inventory-multiunit.clientOrContext">Indústria Multiunidade · Experiência da Liderança</span>
-                  <h3 class="case-title" data-i18n="projects.sap-cloud-inventory-multiunit.title">Sistema Integrado de Inventário SAP + Nuvem</h3>
-                </div>
-              </div>
-              <span class="impact-badge" data-i18n="projects.sap-cloud-inventory-multiunit.impactMetric">Até 88% menos tempo</span>
+          <article class="projects-case-card">
+            <div class="projects-case-head">
+              <img src="./assets/icons/ico-integra-400.webp" alt="" class="case-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <span class="projects-case-context" data-i18n="projects.sap-cloud-inventory-multiunit.clientOrContext">Indústria Multiunidade · Experiência da Liderança</span>
             </div>
-            <p class="case-highlight-bar" data-i18n="projects.sap-cloud-inventory-multiunit.impactHighlight">
+            <p class="projects-case-metric" data-i18n="projects.sap-cloud-inventory-multiunit.impactMetric">Até 88% menos tempo</p>
+            <h3 class="case-title" data-i18n="projects.sap-cloud-inventory-multiunit.title">Sistema Integrado de Inventário SAP + Nuvem</h3>
+            <p class="projects-case-highlight" data-i18n="projects.sap-cloud-inventory-multiunit.impactHighlight">
               Queda drástica no tempo médio de contagem física multiunidade
             </p>
             <p class="case-summary" data-i18n="projects.sap-cloud-inventory-multiunit.summary">
               Liderança na estruturação de processos e implantação de plataforma em nuvem integrada ao SAP S/4HANA para governança corporativa de estoques em múltiplas plantas industriais.
             </p>
-            <div class="tag-list">
-              <span class="tech-tag" data-i18n="projects.sap-cloud-inventory-multiunit.tags.0">SAP S/4HANA</span>
-              <span class="tech-tag" data-i18n="projects.sap-cloud-inventory-multiunit.tags.1">MM / WM / EWM</span>
-              <span class="tech-tag" data-i18n="projects.sap-cloud-inventory-multiunit.tags.2">Cloud System</span>
-              <span class="tech-tag" data-i18n="projects.sap-cloud-inventory-multiunit.tags.4">Auditoria</span>
+            <div class="projects-inline-tags">
+              <span data-i18n="projects.sap-cloud-inventory-multiunit.tags.0">SAP S/4HANA</span>
+              <span data-i18n="projects.sap-cloud-inventory-multiunit.tags.1">MM / WM / EWM</span>
+              <span data-i18n="projects.sap-cloud-inventory-multiunit.tags.2">Cloud System</span>
+              <span data-i18n="projects.sap-cloud-inventory-multiunit.tags.4">Auditoria</span>
             </div>
             <div class="case-footer-actions">
-              <button type="button" class="btn-primary btn-compact" data-open-case="sap-cloud-inventory-multiunit" data-i18n="featuredCases.openDetailsBtn">
+              <button type="button" class="projects-text-action" data-open-case="sap-cloud-inventory-multiunit" data-i18n="featuredCases.openDetailsBtn">
                 Abrir Ficha Técnica Completa
               </button>
             </div>
           </article>
 
           <!-- Case Ancora 3 -->
-          <article class="featured-case-card glass glass-interactive">
-            <div class="case-card-top">
-              <div class="case-meta-group">
-                <img src="./assets/icons/ico-barras-400.webp" alt="" class="case-icon" width="56" height="56" loading="lazy" decoding="async" />
-                <div>
-                  <span class="case-context" data-i18n="projects.capex-industrial-governance.clientOrContext">Controladoria Industrial · Experiência da Liderança</span>
-                  <h3 class="case-title" data-i18n="projects.capex-industrial-governance.title">Governança de CAPEX &amp; Controladoria de Investimentos</h3>
-                </div>
-              </div>
-              <span class="impact-badge" data-i18n="projects.capex-industrial-governance.impactMetric">R$ 2 bilhões+ em CAPEX</span>
+          <article class="projects-case-card">
+            <div class="projects-case-head">
+              <img src="./assets/icons/ico-barras-400.webp" alt="" class="case-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <span class="projects-case-context" data-i18n="projects.capex-industrial-governance.clientOrContext">Controladoria Industrial · Experiência da Liderança</span>
             </div>
-            <p class="case-highlight-bar" data-i18n="projects.capex-industrial-governance.impactHighlight">
+            <p class="projects-case-metric" data-i18n="projects.capex-industrial-governance.impactMetric">R$ 2 bilhões+ em CAPEX</p>
+            <h3 class="case-title" data-i18n="projects.capex-industrial-governance.title">Governança de CAPEX &amp; Controladoria de Investimentos</h3>
+            <p class="projects-case-highlight" data-i18n="projects.capex-industrial-governance.impactHighlight">
               Controle orçamentário, viabilidade econômico-financeira e governança patrimonial
             </p>
             <p class="case-summary" data-i18n="projects.capex-industrial-governance.summary">
               Gestão e acompanhamento executivo de carteira superior a R$ 2 bilhões em projetos de investimento industrial, integrando engenharia, controladoria, fiscal e contabilidade.
             </p>
-            <div class="tag-list">
-              <span class="tech-tag" data-i18n="projects.capex-industrial-governance.tags.0">CAPEX</span>
-              <span class="tech-tag" data-i18n="projects.capex-industrial-governance.tags.1">PMO Industrial</span>
-              <span class="tech-tag" data-i18n="projects.capex-industrial-governance.tags.2">Viabilidade Econômica</span>
-              <span class="tech-tag" data-i18n="projects.capex-industrial-governance.tags.4">Governança Patrimonial</span>
+            <div class="projects-inline-tags">
+              <span data-i18n="projects.capex-industrial-governance.tags.0">CAPEX</span>
+              <span data-i18n="projects.capex-industrial-governance.tags.1">PMO Industrial</span>
+              <span data-i18n="projects.capex-industrial-governance.tags.2">Viabilidade Econômica</span>
+              <span data-i18n="projects.capex-industrial-governance.tags.4">Governança Patrimonial</span>
             </div>
             <div class="case-footer-actions">
-              <button type="button" class="btn-primary btn-compact" data-open-case="capex-industrial-governance" data-i18n="featuredCases.openDetailsBtn">
+              <button type="button" class="projects-text-action" data-open-case="capex-industrial-governance" data-i18n="featuredCases.openDetailsBtn">
                 Abrir Ficha Técnica Completa
               </button>
             </div>
           </article>
 
-          <!-- Case Ancora 4 -->
-          <article class="featured-case-card glass glass-interactive">
-            <div class="case-card-top">
-              <div class="case-meta-group">
-                <img src="./assets/icons/ico-shild-400.webp" alt="" class="case-icon" width="56" height="56" loading="lazy" decoding="async" />
-                <div>
-                  <span class="case-context" data-i18n="projects.aeropost-saas-lgpd.clientOrContext">Produto SaaS · Dula.One</span>
-                  <h3 class="case-title" data-i18n="projects.aeropost-saas-lgpd.title">AeroPost (PostFlow) v2.0 — Correspondências Corporativas</h3>
-                </div>
+          <!-- Case Ancora 4 (Destaque Produto SaaS Assimetrico) -->
+          <article class="projects-case-card projects-case-lead glass glass-interactive">
+            <div class="projects-case-aside">
+              <div class="projects-case-head">
+                <img src="./assets/icons/ico-shild-400.webp" alt="" class="case-icon" width="52" height="52" loading="lazy" decoding="async" />
+                <span class="projects-case-context" data-i18n="projects.aeropost-saas-lgpd.clientOrContext">Produto SaaS · Dula.One</span>
               </div>
-              <span class="impact-badge" data-i18n="projects.aeropost-saas-lgpd.impactMetric">5 Perfis RBAC · LGPD</span>
+              <p class="projects-case-metric" data-i18n="projects.aeropost-saas-lgpd.impactMetric">5 Perfis RBAC · LGPD</p>
+              <p class="projects-case-highlight" data-i18n="projects.aeropost-saas-lgpd.impactHighlight">
+                Assinatura digital em tablet, alocação inteligente e trilha completa de auditoria
+              </p>
             </div>
-            <p class="case-highlight-bar" data-i18n="projects.aeropost-saas-lgpd.impactHighlight">
-              Assinatura digital em tablet, alocação inteligente e trilha completa de auditoria
-            </p>
-            <p class="case-summary" data-i18n="projects.aeropost-saas-lgpd.summary">
-              Aplicação web modular SaaS criada para erradicar controles em papel no recebimento e entrega de encomendas e malotes em edifícios e condomínios corporativos.
-            </p>
-            <div class="tag-list">
-              <span class="tech-tag" data-i18n="projects.aeropost-saas-lgpd.tags.0">Python 3.12</span>
-              <span class="tech-tag" data-i18n="projects.aeropost-saas-lgpd.tags.1">Flask</span>
-              <span class="tech-tag" data-i18n="projects.aeropost-saas-lgpd.tags.2">PostgreSQL / SQLite</span>
-              <span class="tech-tag" data-i18n="projects.aeropost-saas-lgpd.tags.4">LGPD / RBAC</span>
-            </div>
-            <div class="case-footer-actions">
-              <button type="button" class="btn-primary btn-compact" data-open-case="aeropost-saas-lgpd" data-i18n="featuredCases.openDetailsBtn">
-                Abrir Ficha Técnica Completa
-              </button>
+            <div class="projects-case-body">
+              <h3 class="case-title" data-i18n="projects.aeropost-saas-lgpd.title">AeroPost (PostFlow) v2.0 — Correspondências Corporativas</h3>
+              <p class="case-summary" data-i18n="projects.aeropost-saas-lgpd.summary">
+                Aplicação web modular SaaS criada para erradicar controles em papel no recebimento e entrega de encomendas e malotes em edifícios e condomínios corporativos.
+              </p>
+              <div class="projects-inline-tags">
+                <span data-i18n="projects.aeropost-saas-lgpd.tags.0">Python 3.12</span>
+                <span data-i18n="projects.aeropost-saas-lgpd.tags.1">Flask</span>
+                <span data-i18n="projects.aeropost-saas-lgpd.tags.2">PostgreSQL / SQLite</span>
+                <span data-i18n="projects.aeropost-saas-lgpd.tags.4">LGPD / RBAC</span>
+              </div>
+              <div class="case-footer-actions">
+                <button type="button" class="projects-text-action" data-open-case="aeropost-saas-lgpd" data-i18n="featuredCases.openDetailsBtn">
+                  Abrir Ficha Técnica Completa
+                </button>
+              </div>
             </div>
           </article>
 
           <!-- Case Ancora 5 -->
-          <article class="featured-case-card glass glass-interactive">
-            <div class="case-card-top">
-              <div class="case-meta-group">
-                <img src="./assets/icons/ico-clock-400.webp" alt="" class="case-icon" width="56" height="56" loading="lazy" decoding="async" />
-                <div>
-                  <span class="case-context" data-i18n="projects.pycorreio-rpa-invoices.clientOrContext">Automação Administrativa · Experiência da Liderança</span>
-                  <h3 class="case-title" data-i18n="projects.pycorreio-rpa-invoices.title">PyCorreio — Automação RPA de Faturas e Boletos</h3>
-                </div>
-              </div>
-              <span class="impact-badge" data-i18n="projects.pycorreio-rpa-invoices.impactMetric">De 6h para 20 min (-94%)</span>
+          <article class="projects-case-card">
+            <div class="projects-case-head">
+              <img src="./assets/icons/ico-clock-400.webp" alt="" class="case-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <span class="projects-case-context" data-i18n="projects.pycorreio-rpa-invoices.clientOrContext">Automação Administrativa · Experiência da Liderança</span>
             </div>
-            <p class="case-highlight-bar" data-i18n="projects.pycorreio-rpa-invoices.impactHighlight">
+            <p class="projects-case-metric" data-i18n="projects.pycorreio-rpa-invoices.impactMetric">De 6h para 20 min (-94%)</p>
+            <h3 class="case-title" data-i18n="projects.pycorreio-rpa-invoices.title">PyCorreio — Automação RPA de Faturas e Boletos</h3>
+            <p class="projects-case-highlight" data-i18n="projects.pycorreio-rpa-invoices.impactHighlight">
               Integra o pacote de automações que liberou +100 horas/mês na operação
             </p>
             <p class="case-summary" data-i18n="projects.pycorreio-rpa-invoices.summary">
               Robô em Python para coleta, leitura estruturada e processamento automatizado de faturas e documentos fiscais dos Correios sem intervenção manual.
             </p>
-            <div class="tag-list">
-              <span class="tech-tag" data-i18n="projects.pycorreio-rpa-invoices.tags.0">Python</span>
-              <span class="tech-tag" data-i18n="projects.pycorreio-rpa-invoices.tags.1">RPA</span>
-              <span class="tech-tag" data-i18n="projects.pycorreio-rpa-invoices.tags.2">Web Scraping</span>
-              <span class="tech-tag" data-i18n="projects.pycorreio-rpa-invoices.tags.3">Automação Fiscal</span>
+            <div class="projects-inline-tags">
+              <span data-i18n="projects.pycorreio-rpa-invoices.tags.0">Python</span>
+              <span data-i18n="projects.pycorreio-rpa-invoices.tags.1">RPA</span>
+              <span data-i18n="projects.pycorreio-rpa-invoices.tags.2">Web Scraping</span>
+              <span data-i18n="projects.pycorreio-rpa-invoices.tags.3">Automação Fiscal</span>
             </div>
             <div class="case-footer-actions">
-              <button type="button" class="btn-primary btn-compact" data-open-case="pycorreio-rpa-invoices" data-i18n="featuredCases.openDetailsBtn">
+              <button type="button" class="projects-text-action" data-open-case="pycorreio-rpa-invoices" data-i18n="featuredCases.openDetailsBtn">
                 Abrir Ficha Técnica Completa
               </button>
             </div>
           </article>
 
           <!-- Case Ancora 6 -->
-          <article class="featured-case-card glass glass-interactive">
-            <div class="case-card-top">
-              <div class="case-meta-group">
-                <img src="./assets/icons/ico-server-400.webp" alt="" class="case-icon" width="56" height="56" loading="lazy" decoding="async" />
-                <div>
-                  <span class="case-context" data-i18n="projects.pdm-wms-textile-industry.clientOrContext">Indústria Têxtil &amp; Varejo · Experiência da Liderança</span>
-                  <h3 class="case-title" data-i18n="projects.pdm-wms-textile-industry.title">Saneamento de Cadastros (PDM) &amp; Implantação WMS</h3>
-                </div>
-              </div>
-              <span class="impact-badge" data-i18n="projects.pdm-wms-textile-industry.impactMetric">PDM + WMS Integrados</span>
+          <article class="projects-case-card">
+            <div class="projects-case-head">
+              <img src="./assets/icons/ico-server-400.webp" alt="" class="case-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <span class="projects-case-context" data-i18n="projects.pdm-wms-textile-industry.clientOrContext">Indústria Têxtil &amp; Varejo · Experiência da Liderança</span>
             </div>
-            <p class="case-highlight-bar" data-i18n="projects.pdm-wms-textile-industry.impactHighlight">
+            <p class="projects-case-metric" data-i18n="projects.pdm-wms-textile-industry.impactMetric">PDM + WMS Integrados</p>
+            <h3 class="case-title" data-i18n="projects.pdm-wms-textile-industry.title">Saneamento de Cadastros (PDM) &amp; Implantação WMS</h3>
+            <p class="projects-case-highlight" data-i18n="projects.pdm-wms-textile-industry.impactHighlight">
               Taxonomia padronizada conectando engenharia, produção, sourcing e expedição
             </p>
             <p class="case-summary" data-i18n="projects.pdm-wms-textile-industry.summary">
               Reestruturação completa da base de dados mestres de materiais e insumos aliada ao redesenho dos fluxos logísticos para implantação de WMS na indústria têxtil.
             </p>
-            <div class="tag-list">
-              <span class="tech-tag" data-i18n="projects.pdm-wms-textile-industry.tags.0">PDM / Taxonomia</span>
-              <span class="tech-tag" data-i18n="projects.pdm-wms-textile-industry.tags.1">Master Data</span>
-              <span class="tech-tag" data-i18n="projects.pdm-wms-textile-industry.tags.2">WMS</span>
-              <span class="tech-tag" data-i18n="projects.pdm-wms-textile-industry.tags.3">Supply Chain</span>
+            <div class="projects-inline-tags">
+              <span data-i18n="projects.pdm-wms-textile-industry.tags.0">PDM / Taxonomia</span>
+              <span data-i18n="projects.pdm-wms-textile-industry.tags.1">Master Data</span>
+              <span data-i18n="projects.pdm-wms-textile-industry.tags.2">WMS</span>
+              <span data-i18n="projects.pdm-wms-textile-industry.tags.3">Supply Chain</span>
             </div>
             <div class="case-footer-actions">
-              <button type="button" class="btn-primary btn-compact" data-open-case="pdm-wms-textile-industry" data-i18n="featuredCases.openDetailsBtn">
+              <button type="button" class="projects-text-action" data-open-case="pdm-wms-textile-industry" data-i18n="featuredCases.openDetailsBtn">
                 Abrir Ficha Técnica Completa
               </button>
             </div>
@@ -981,12 +469,11 @@
     </section>
 
     <!-- ===================================================================
-         4. PORTFOLIO COMPLETO FILTRAVEL (NIVEL 2 — TODOS OS 29 PROJETOS)
+         3. PORTFOLIO COMPLETO FILTRAVEL (33 ENTREGAS REAIS)
          =================================================================== -->
     <section id="catalogo" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="catalog.eyebrow">Acervo Completo Realizado</span>
           <h2 class="section-title gradient-text-section" data-i18n="catalog.title">Portfólio Completo por Categoria</h2>
           <div class="section-divider" aria-hidden="true"></div>
           <p class="section-subtitle" data-i18n="catalog.subtitle">
@@ -994,7 +481,7 @@
           </p>
         </div>
 
-        <div class="catalog-toolbar glass">
+        <div class="projects-catalog-controls">
           <div
             class="filter-chips-row"
             data-filter-chips
@@ -1038,12 +525,481 @@
     </section>
 
     <!-- ===================================================================
-         5. O METODO DULA.ONE + MATRIZ DE STACK TECNOLOGICA
+         4. SERVICOS RAPIDOS & DIAGNOSTICO EM 3 CLIQUES (BANCADA UNIFICADA)
+         =================================================================== -->
+    <section id="servicos-rapidos" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title gradient-text-section" data-i18n="quickWins.title">Serviços Rápidos Dula.One</h2>
+          <div class="section-divider" aria-hidden="true"></div>
+          <p class="section-subtitle" data-i18n="quickWins.subtitle">
+            Soluções objetivas de escopo fechado para tirar sua operação do improviso em poucos dias — do site express para
+            negócios locais à automação de uma rotina crítica ou saneamento de cadastros.
+          </p>
+        </div>
+
+        <div class="projects-workbench">
+          <div class="projects-offers-list">
+            <article class="projects-offer-row" data-quickwin-offer="express-page">
+              <div class="pillar-head">
+                <img src="./assets/icons/ico-rocket-400.webp" alt="" class="pillar-icon" width="52" height="52" loading="lazy" decoding="async" />
+                <div>
+                  <span class="pillar-code" data-i18n="quickWins.offers.express-page.code">Oferta de Entrada · Página Express</span>
+                  <h3 class="pillar-title" data-i18n="quickWins.offers.express-page.title">Página Express para Pequenos Negócios</h3>
+                </div>
+              </div>
+              <p class="pillar-summary" data-i18n="quickWins.offers.express-page.summary">
+                Ideal para negócios locais e prestadores que hoje divulgam apenas pelo Instagram e precisam de um endereço próprio
+                veloz para apresentar serviços, área de atendimento e receber pedidos de orçamento direto no WhatsApp.
+              </p>
+              <div class="quickwin-example-box">
+                <span class="quickwin-example-label" data-i18n="quickWins.offers.express-page.exampleLabel">Exemplo Prático de Estrutura</span>
+                <p data-i18n="quickWins.offers.express-page.exampleBody">
+                  Dobra principal com oferta clara + lista dos serviços e região atendida + prova visual de entregas + botão direto de
+                  orçamento no WhatsApp. O negócio envia textos e fotos e conta com 1 rodada de revisão sobre estrutura reutilizável.
+                </p>
+              </div>
+              <ul class="pillar-deliverables pillar-deliverables--flush">
+                <li data-i18n="quickWins.offers.express-page.deliverables.0">Apresentação clara de serviços, diferenciais e área de atendimento</li>
+                <li data-i18n="quickWins.offers.express-page.deliverables.1">Botão e fluxo de pedido de orçamento direto no WhatsApp</li>
+                <li data-i18n="quickWins.offers.express-page.deliverables.2">Layout responsivo rápido preparado para celular e Google</li>
+                <li data-i18n="quickWins.offers.express-page.deliverables.3">Conteúdo fornecido pelo negócio + 1 rodada de revisão objetiva</li>
+              </ul>
+              <p class="quickwin-proposal-note" data-i18n="quickWins.offers.express-page.proposalNote">
+                Preço e prazo definidos na proposta conforme o conteúdo fornecido e a urgência do projeto.
+              </p>
+              <div class="pillar-actions">
+                <a
+                  href="#diagnostico-rapido"
+                  class="projects-text-action"
+                  data-select-offer="express-page"
+                  data-i18n="quickWins.offers.express-page.selectBtn"
+                >Selecionar Página Express</a>
+                <a
+                  href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vi%20a%20P%C3%A1gina%20Express%20em%20dula.one%2Fprojetos%20e%20quero%20receber%20uma%20proposta%20para%20meu%20neg%C3%B3cio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="projects-quickwin-inline"
+                  data-i18n="quickWins.offers.express-page.directWaBtn"
+                  data-i18n-wa="quickWins.offers.express-page.directWaMessage"
+                >Pedir Proposta no WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="projects-offer-row" data-quickwin-offer="admin-panel">
+              <div class="pillar-head">
+                <img src="./assets/icons/ico-code-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+                <div>
+                  <span class="pillar-code" data-i18n="quickWins.offers.admin-panel.code">Quick Win · Gestão Própria</span>
+                  <h3 class="pillar-title" data-i18n="quickWins.offers.admin-panel.title">Sistema + Painel Administrativo</h3>
+                </div>
+              </div>
+              <p class="pillar-summary" data-i18n="quickWins.offers.admin-panel.summary">
+                Painel enxuto para sua equipe atualizar catálogo de produtos, pedidos ou reservas com autonomia total, sem depender
+                de terceiros ou pagar mensalidades caras em ferramentas engessadas.
+              </p>
+              <ul class="pillar-deliverables pillar-deliverables--flush">
+                <li data-i18n="quickWins.offers.admin-panel.deliverables.0">Catálogo dinâmico ou fluxo de pedido fácil em produção</li>
+                <li data-i18n="quickWins.offers.admin-panel.deliverables.1">Painel administrativo seguro para editar itens, status e registros</li>
+              </ul>
+              <p class="quickwin-proposal-note" data-i18n="quickWins.proposalNoteStandard">Preço e prazo definidos na proposta.</p>
+              <div class="pillar-actions">
+                <a
+                  href="#diagnostico-rapido"
+                  class="projects-text-action"
+                  data-select-offer="admin-panel"
+                  data-i18n="quickWins.offers.admin-panel.selectBtn"
+                >Montar Diagnóstico →</a>
+              </div>
+            </article>
+
+            <article class="projects-offer-row" data-quickwin-offer="rpa-automation">
+              <div class="pillar-head">
+                <img src="./assets/icons/ico-autmo-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+                <div>
+                  <span class="pillar-code" data-i18n="quickWins.offers.rpa-automation.code">Quick Win · Produtividade</span>
+                  <h3 class="pillar-title" data-i18n="quickWins.offers.rpa-automation.title">Automação de Uma Rotina Crítica</h3>
+                </div>
+              </div>
+              <p class="pillar-summary" data-i18n="quickWins.offers.rpa-automation.summary">
+                Substituição rápida de planilhas manuais, conferências repetitivas ou digitação entre sistemas por um robô Python
+                auditável que executa a rotina em minutos.
+              </p>
+              <ul class="pillar-deliverables pillar-deliverables--flush">
+                <li data-i18n="quickWins.offers.rpa-automation.deliverables.0">Eliminação de erro humano em tarefas recorrentes de backoffice</li>
+                <li data-i18n="quickWins.offers.rpa-automation.deliverables.1">Execução automatizada com saída estruturada e log conferível</li>
+              </ul>
+              <p class="quickwin-proposal-note" data-i18n="quickWins.proposalNoteStandard">Preço e prazo definidos na proposta.</p>
+              <div class="pillar-actions">
+                <a
+                  href="#diagnostico-rapido"
+                  class="projects-text-action"
+                  data-select-offer="rpa-automation"
+                  data-i18n="quickWins.offers.rpa-automation.selectBtn"
+                >Montar Diagnóstico →</a>
+              </div>
+            </article>
+
+            <article class="projects-offer-row" data-quickwin-offer="data-cleanup">
+              <div class="pillar-head">
+                <img src="./assets/icons/ico-server-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+                <div>
+                  <span class="pillar-code" data-i18n="quickWins.offers.data-cleanup.code">Quick Win · Base Confiável</span>
+                  <h3 class="pillar-title" data-i18n="quickWins.offers.data-cleanup.title">Saneamento de Uma Base de Cadastros</h3>
+                </div>
+              </div>
+              <p class="pillar-summary" data-i18n="quickWins.offers.data-cleanup.summary">
+                Limpeza, desduplicação e padronização de cadastros de produtos, materiais ou clientes antes de virar de sistema,
+                implantar catálogo digital ou acelerar sua operação de vendas e estoque.
+              </p>
+              <ul class="pillar-deliverables pillar-deliverables--flush">
+                <li data-i18n="quickWins.offers.data-cleanup.deliverables.0">Remoção de duplicidades, códigos quebrados e descrições inconsistentes</li>
+                <li data-i18n="quickWins.offers.data-cleanup.deliverables.1">Taxonomia limpa pronta para importação em ERP, loja ou painel</li>
+              </ul>
+              <p class="quickwin-proposal-note" data-i18n="quickWins.proposalNoteStandard">Preço e prazo definidos na proposta.</p>
+              <div class="pillar-actions">
+                <a
+                  href="#diagnostico-rapido"
+                  class="projects-text-action"
+                  data-select-offer="data-cleanup"
+                  data-i18n="quickWins.offers.data-cleanup.selectBtn"
+                >Montar Diagnóstico →</a>
+              </div>
+            </article>
+          </div>
+
+          <div id="diagnostico-rapido" class="quickwin-diagnostic glass" aria-labelledby="diagnostic-heading">
+            <h3 id="diagnostic-heading" class="case-title" data-i18n="quickWins.diagnostic.title">
+              Configure seu Diagnóstico Rápido e Abra no WhatsApp
+            </h3>
+
+            <fieldset class="diagnostic-fieldset">
+              <legend class="diagnostic-legend" data-i18n="quickWins.diagnostic.step1Legend">1. Escolha a necessidade principal</legend>
+              <div class="diagnostic-options-grid">
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="express-page" aria-pressed="true" data-i18n="quickWins.diagnostic.needs.express-page">
+                  Página Express para meu negócio
+                </button>
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="admin-panel" aria-pressed="false" data-i18n="quickWins.diagnostic.needs.admin-panel">
+                  Painel para catálogo / pedidos
+                </button>
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="rpa-automation" aria-pressed="false" data-i18n="quickWins.diagnostic.needs.rpa-automation">
+                  Automação de uma rotina manual
+                </button>
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-need="data-cleanup" aria-pressed="false" data-i18n="quickWins.diagnostic.needs.data-cleanup">
+                  Saneamento de base de cadastros
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset class="diagnostic-fieldset">
+              <legend class="diagnostic-legend" data-i18n="quickWins.diagnostic.step2Legend">2. Indique a urgência</legend>
+              <div class="diagnostic-options-grid">
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-urgency="immediate" aria-pressed="true" data-i18n="quickWins.diagnostic.urgencies.immediate">
+                  Para esta semana / urgente
+                </button>
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-urgency="this-month" aria-pressed="false" data-i18n="quickWins.diagnostic.urgencies.this-month">
+                  Para os próximos 15 a 30 dias
+                </button>
+                <button type="button" class="diagnostic-option-btn" data-diagnostic-urgency="planning" aria-pressed="false" data-i18n="quickWins.diagnostic.urgencies.planning">
+                  Ainda avaliando escopo e proposta
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="diagnostic-submit-box">
+              <label for="diagnostic-message-preview" class="diagnostic-label" data-i18n="quickWins.diagnostic.messageLabel">
+                Mensagem editável antes do envio
+              </label>
+              <textarea
+                id="diagnostic-message-preview"
+                class="diagnostic-textarea"
+                rows="3"
+                data-diagnostic-preview
+                data-i18n="quickWins.diagnostic.initialMessage"
+              >Olá! Vim pela página dula.one/projetos (Serviços Rápidos). Preciso de: Página Express para meu negócio. Urgência: Para esta semana / urgente. Gostaria de alinhar escopo e proposta.</textarea>
+
+              <p class="quickwin-proposal-note" data-i18n="quickWins.diagnostic.messageHint">
+                Você pode editar livremente a mensagem acima antes de abrir a conversa no WhatsApp.
+              </p>
+              <div>
+                <a
+                  href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20dula.one%2Fprojetos%20(Servi%C3%A7os%20R%C3%A1pidos).%20Preciso%20de%3A%20P%C3%A1gina%20Express%20para%20meu%20neg%C3%B3cio.%20Urg%C3%AAncia%3A%20Para%20esta%20semana%20%2F%20urgente.%20Gostaria%20de%20alinhar%20escopo%20e%20proposta."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                  data-diagnostic-whatsapp
+                  data-i18n="quickWins.diagnostic.submitBtn"
+                  data-i18n-wa="quickWins.diagnostic.initialMessage"
+                >3. Abrir Diagnóstico no WhatsApp →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. CATALOGO DE SERVICOS OFERTADOS (INDICE EDITORIAL + ALIANCA)
+         =================================================================== -->
+    <section id="servicos" class="page-section page-section--deferred">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title gradient-text-section" data-i18n="services.title">Catálogo de Serviços</h2>
+          <div class="section-divider" aria-hidden="true"></div>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Seis frentes estruturadas para eliminar controles paralelos, automatizar rotinas críticas e construir sistemas
+            digitais escaláveis com ROI claro.
+          </p>
+        </div>
+
+        <div class="projects-pillars-list">
+          <!-- Pilar 1 -->
+          <article class="projects-pillar-row">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-consult.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.pillars.process-consulting.code">Pilar 01</span>
+                <h3 class="pillar-title" data-i18n="services.pillars.process-consulting.title">Consultoria de Processos &amp; Excelência Operacional</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.pillars.process-consulting.summary">
+              Diagnóstico operacional ponta a ponta para eliminar controles paralelos ("Modo B"), gargalos invisíveis e retrabalho entre setores.
+            </p>
+            <ul class="pillar-deliverables pillar-deliverables--flush">
+              <li data-i18n="services.pillars.process-consulting.deliverables.0">Mapeamento completo em BPMN (AS-IS e TO-BE)</li>
+              <li data-i18n="services.pillars.process-consulting.deliverables.1">POPs, fluxogramas, gestão à vista e plano de Quick Wins</li>
+              <li data-i18n="services.pillars.process-consulting.deliverables.2">Saneamento de dados mestres (Master Data / PDM / Taxonomia)</li>
+            </ul>
+            <p class="projects-pillar-benefit">
+              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
+              <span data-i18n="services.pillars.process-consulting.benefit">Previsibilidade operacional e redução da dependência de conhecimento tácito.</span>
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vi%20o%20Pilar%2001%20(Consultoria%20de%20Processos%2C%20BPMN%20e%20Master%20Data)%20em%20dula.one%2Fprojetos%20e%20quero%20solicitar%20um%20diagn%C3%B3stico."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects-text-action"
+                data-i18n="services.ctaRequest"
+                data-i18n-wa="services.pillars.process-consulting.waMessage"
+              >Solicitar este Serviço</a>
+              <button type="button" class="projects-text-action" data-pillar-filter="industrial" data-i18n="services.ctaViewCases">Ver Cases</button>
+            </div>
+          </article>
+
+          <!-- Pilar 2 -->
+          <article class="projects-pillar-row">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-autmo-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.pillars.automation-rpa-ai.code">Pilar 02</span>
+                <h3 class="pillar-title" data-i18n="services.pillars.automation-rpa-ai.title">Automação (RPA), Dados &amp; IA Aplicada</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.pillars.automation-rpa-ai.summary">
+              Robôs, integrações e inteligência artificial prática para transformar horas de digitação manual em rotinas auditáveis de minutos.
+            </p>
+            <ul class="pillar-deliverables pillar-deliverables--flush">
+              <li data-i18n="services.pillars.automation-rpa-ai.deliverables.0">Robôs e scripts em Python, RPA, VBA e Web Scraping</li>
+              <li data-i18n="services.pillars.automation-rpa-ai.deliverables.1">Integração via APIs, KPIs executivos e dashboards Power BI</li>
+              <li data-i18n="services.pillars.automation-rpa-ai.deliverables.2">Copilotos corporativos, agentes de IA e PoCs de Visão Computacional</li>
+            </ul>
+            <p class="projects-pillar-benefit">
+              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
+              <span data-i18n="services.pillars.automation-rpa-ai.benefit">Queda drástica de horas manuais, zero erro de digitação e dados confiáveis.</span>
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Pilar%2002%20(Automa%C3%A7%C3%A3o%20RPA%2C%20Dados%20e%20IA%20Aplicada)%20de%20dula.one%2Fprojetos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects-text-action"
+                data-i18n="services.ctaRequest"
+                data-i18n-wa="services.pillars.automation-rpa-ai.waMessage"
+              >Solicitar este Serviço</a>
+              <button type="button" class="projects-text-action" data-pillar-filter="systems-rpa" data-i18n="services.ctaViewCases">Ver Cases</button>
+            </div>
+          </article>
+
+          <!-- Pilar 3 -->
+          <article class="projects-pillar-row">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-code-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.pillars.web-systems-digital.code">Pilar 03</span>
+                <h3 class="pillar-title" data-i18n="services.pillars.web-systems-digital.title">Desenvolvimento de Sistemas Web &amp; Presença Digital</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.pillars.web-systems-digital.summary">
+              Aplicações corporativas sob medida, produtos SaaS e sites institucionais velozes moldados exatamente às regras do seu negócio.
+            </p>
+            <ul class="pillar-deliverables pillar-deliverables--flush">
+              <li data-i18n="services.pillars.web-systems-digital.deliverables.0">Sistemas web e SaaS (Python/Flask, JS, SQL/PostgreSQL, APIs REST)</li>
+              <li data-i18n="services.pillars.web-systems-digital.deliverables.1">Portais internos, sites responsivos e Landing Pages Single-CTA</li>
+              <li data-i18n="services.pillars.web-systems-digital.deliverables.2">Otimização para buscadores tradicionais e IAs (SEO / GEO) e WordPress</li>
+            </ul>
+            <p class="projects-pillar-benefit">
+              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
+              <span data-i18n="services.pillars.web-systems-digital.benefit">Tecnologia escalável, aderente à LGPD e orientada à conversão comercial.</span>
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20o%20Pilar%2003%20(Sistemas%20Web%20e%20Presen%C3%A7a%20Digital)%20em%20dula.one%2Fprojetos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects-text-action"
+                data-i18n="services.ctaRequest"
+                data-i18n-wa="services.pillars.web-systems-digital.waMessage"
+              >Solicitar este Serviço</a>
+              <button type="button" class="projects-text-action" data-pillar-filter="web-ux" data-i18n="services.ctaViewCases">Ver Cases</button>
+            </div>
+          </article>
+
+          <!-- Pilar 4 -->
+          <article class="projects-pillar-row">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-uiux-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.pillars.ux-ui-design-systems.code">Pilar 04</span>
+                <h3 class="pillar-title" data-i18n="services.pillars.ux-ui-design-systems.title">UX/UI Design &amp; Design Systems</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.pillars.ux-ui-design-systems.summary">
+              Interfaces intuitivas que traduzem fluxos complexos em telas claras para operadores fabris, equipes administrativas e clientes finais.
+            </p>
+            <ul class="pillar-deliverables pillar-deliverables--flush">
+              <li data-i18n="services.pillars.ux-ui-design-systems.deliverables.0">Pesquisa de uso, desenho de jornadas e prototipagem interativa no Figma</li>
+              <li data-i18n="services.pillars.ux-ui-design-systems.deliverables.1">Modernização de UX para softwares corporativos e ERPs legados</li>
+              <li data-i18n="services.pillars.ux-ui-design-systems.deliverables.2">Criação de Design Systems escaláveis e interfaces acessíveis (WAI-ARIA)</li>
+            </ul>
+            <p class="projects-pillar-benefit">
+              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
+              <span data-i18n="services.pillars.ux-ui-design-systems.benefit">Rápida adoção pelos usuários, menor custo de treinamento e maior retenção.</span>
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20o%20Pilar%2004%20(UX%2FUI%20Design%20e%20Design%20Systems)%20de%20dula.one%2Fprojetos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects-text-action"
+                data-i18n="services.ctaRequest"
+                data-i18n-wa="services.pillars.ux-ui-design-systems.waMessage"
+              >Solicitar este Serviço</a>
+              <button type="button" class="projects-text-action" data-pillar-filter="web-ux" data-i18n="services.ctaViewCases">Ver Cases</button>
+            </div>
+          </article>
+
+          <!-- Pilar 5 -->
+          <article class="projects-pillar-row">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-engr-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.pillars.pmo-capex-engineering.code">Pilar 05</span>
+                <h3 class="pillar-title" data-i18n="services.pillars.pmo-capex-engineering.title">Gestão de Projetos (PMO), CAPEX &amp; Engenharia</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.pillars.pmo-capex-engineering.summary">
+              Governança técnica e orçamentária rigorosa alinhando diretoria, controladoria, engenharia industrial e tecnologia da informação.
+            </p>
+            <ul class="pillar-deliverables pillar-deliverables--flush">
+              <li data-i18n="services.pillars.pmo-capex-engineering.deliverables.0">Gestão E2E de projetos industriais/digitais, viabilidade e CAPEX</li>
+              <li data-i18n="services.pillars.pmo-capex-engineering.deliverables.1">Acompanhamento de obras, utilidades e instalações de equipamentos</li>
+              <li data-i18n="services.pillars.pmo-capex-engineering.deliverables.2">Governança de inventários/ativos e interface TI–Negócio SAP S/4HANA</li>
+            </ul>
+            <p class="projects-pillar-benefit">
+              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
+              <span data-i18n="services.pillars.pmo-capex-engineering.benefit">Entregas no prazo, controle financeiro rigoroso e rastreabilidade auditável.</span>
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Vi%20o%20Pilar%2005%20(PMO%2C%20CAPEX%20e%20Engenharia%20Industrial%20%2F%20SAP)%20em%20dula.one%2Fprojetos%20e%20quero%20conversar."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects-text-action"
+                data-i18n="services.ctaRequest"
+                data-i18n-wa="services.pillars.pmo-capex-engineering.waMessage"
+              >Solicitar este Serviço</a>
+              <button type="button" class="projects-text-action" data-pillar-filter="industrial" data-i18n="services.ctaViewCases">Ver Cases</button>
+            </div>
+          </article>
+
+          <!-- Porta de entrada -->
+          <article class="projects-pillar-row">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-alvo-400.webp" alt="" class="pillar-icon" width="48" height="48" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.entryCard.code">Porta de Entrada</span>
+                <h3 class="pillar-title" data-i18n="services.entryCard.title">Diagnóstico Operacional &amp; Roadmap Quick Wins</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.entryCard.summary">
+              Não sabe por onde começar? Mapeamos seus gargalos atuais e entregamos um plano priorizado separando ganhos rápidos de evoluções estruturais.
+            </p>
+            <ul class="pillar-deliverables pillar-deliverables--flush">
+              <li data-i18n="services.entryCard.deliverables.0">Imersão guiada nos fluxos críticos da operação ou produto</li>
+              <li data-i18n="services.entryCard.deliverables.1">Matriz Esforço × Impacto (Quick Wins de 30 dias vs. 180 dias)</li>
+              <li data-i18n="services.entryCard.deliverables.2">Especificação clara antes de investir em software ou ERP</li>
+            </ul>
+            <p class="projects-pillar-benefit">
+              <strong data-i18n="services.benefitLabel">Benefício direto:</strong>
+              <span data-i18n="services.entryCard.benefit">Decisão segura baseada em diagnóstico de engenharia, sem desperdício de verba.</span>
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Quero%20agendar%20um%20Diagn%C3%B3stico%20Operacional%20%26%20Roadmap%20Quick%20Wins%20pela%20Dula.One."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="projects-text-action"
+                data-i18n="services.entryCard.cta"
+                data-i18n-wa="services.entryCard.waMessage"
+              >Agendar Diagnóstico</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pilar 6 — Banner Aliança Systems + Arts (Unica peca glass full-width da secao) -->
+        <article class="pillar-card pillar-card--spotlight glass glass-interactive">
+          <div class="stack-column stack-column--md">
+            <div class="pillar-head">
+              <img src="./assets/icons/ico-cube-400.webp" alt="" class="pillar-icon" width="60" height="60" loading="lazy" decoding="async" />
+              <div>
+                <span class="pillar-code" data-i18n="services.pillars.systems-plus-arts.code">Pilar 06 · Aliança Estratégica Internacional</span>
+                <h3 class="pillar-title" data-i18n="services.pillars.systems-plus-arts.title" data-i18n-brand="true">Ecossistema "Systems + Arts" — em parceria com <span class="brand-newdreams"><span class="brand-newdreams__new">New</span><span class="brand-newdreams__dreams">Dreams</span></span> Studio™</h3>
+              </div>
+            </div>
+            <p class="pillar-summary" data-i18n="services.pillars.systems-plus-arts.summary" data-i18n-brand="true">
+              Unimos a arquitetura técnica da Dula.One à direção de arte multidisciplinar da <span class="brand-newdreams"><span class="brand-newdreams__new">New</span><span class="brand-newdreams__dreams">Dreams</span></span> Studio™ (São Paulo · Praia Grande · Tóquio)
+              para resolver desde o back-end industrial até a identidade visual, 3D e audiovisual da sua marca.
+            </p>
+            <div class="pillar-actions">
+              <a
+                href="https://wa.me/5511942659089?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Ecossistema%20Systems%20%2B%20Arts%20(Dula.One%20%2B%20NewDreams%20Studio)%20em%20dula.one%2Fprojetos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary btn-compact"
+                data-i18n="services.ctaIntegrated"
+                data-i18n-wa="services.pillars.systems-plus-arts.waMessage"
+              >Falar sobre Projeto Integrado</a>
+              <button type="button" class="projects-text-action" data-pillar-filter="3d-ai-lab" data-i18n="services.ctaView3dAi">Ver Entregas 3D &amp; IA</button>
+            </div>
+          </div>
+
+          <ul class="pillar-deliverables pillar-deliverables--flush">
+            <li data-i18n="services.pillars.systems-plus-arts.deliverables.0">Branding completo, Manual de Identidade Visual, Logos e Ilustrações</li>
+            <li data-i18n="services.pillars.systems-plus-arts.deliverables.1">Modelagem e Animação 3D no Blender (produtos técnicos e Digital Twins)</li>
+            <li data-i18n="services.pillars.systems-plus-arts.deliverables.2">Produção Audiovisual, Pipelines Generativos IA e Gamificação Corporativa</li>
+            <li data-i18n="services.pillars.systems-plus-arts.deliverables.3">Benefício único: um só time integrando engenharia, software e estética</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. O METODO DULA.ONE (TRILHO DE ORBES) + MATRIZ TECNOLOGICA
          =================================================================== -->
     <section id="metodo" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="method.eyebrow">Menos Improviso · Mais Execução</span>
           <h2 class="section-title gradient-text-section" data-i18n="method.title">Como Trabalhamos</h2>
           <div class="section-divider" aria-hidden="true"></div>
           <p class="section-subtitle" data-i18n="method.subtitle">
@@ -1052,108 +1008,108 @@
           </p>
         </div>
 
-        <div class="method-grid">
-          <article class="method-step-card glass glass-interactive">
-            <div class="method-badge">
-              <img src="./assets/icons/ico-lupa-400.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+        <ol class="home-process-track projects-process-track method-grid">
+          <li class="home-process-step projects-process-step">
+            <div class="home-process-orb projects-process-orb glass">
+              <img src="./assets/icons/ico-lupa-400.webp" alt="" width="54" height="54" loading="lazy" decoding="async" />
             </div>
-            <span class="method-number">01</span>
-            <h3 class="method-title" data-i18n="method.steps.understand.title">Entender</h3>
-            <p class="method-desc" data-i18n="method.steps.understand.description">Imersão profunda no negócio e no chão de fábrica/operação para mapear dores reais.</p>
-          </article>
+            <span class="projects-process-number">01</span>
+            <h3 class="projects-process-title" data-i18n="method.steps.understand.title">Entender</h3>
+            <p class="projects-process-desc" data-i18n="method.steps.understand.description">Imersão profunda no negócio e no chão de fábrica/operação para mapear dores reais.</p>
+          </li>
 
-          <article class="method-step-card glass glass-interactive">
-            <div class="method-badge">
-              <img src="./assets/icons/ico-alvo-400.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <li class="home-process-step projects-process-step">
+            <div class="home-process-orb projects-process-orb glass">
+              <img src="./assets/icons/ico-alvo-400.webp" alt="" width="54" height="54" loading="lazy" decoding="async" />
             </div>
-            <span class="method-number">02</span>
-            <h3 class="method-title" data-i18n="method.steps.plan.title">Planejar</h3>
-            <p class="method-desc" data-i18n="method.steps.plan.description">Arquitetura da solução, matriz de impacto (Quick Wins vs. Estruturais) e cronograma claro.</p>
-          </article>
+            <span class="projects-process-number">02</span>
+            <h3 class="projects-process-title" data-i18n="method.steps.plan.title">Planejar</h3>
+            <p class="projects-process-desc" data-i18n="method.steps.plan.description">Arquitetura da solução, matriz de impacto (Quick Wins vs. Estruturais) e cronograma claro.</p>
+          </li>
 
-          <article class="method-step-card glass glass-interactive">
-            <div class="method-badge">
-              <img src="./assets/icons/ico-chip-400.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <li class="home-process-step projects-process-step">
+            <div class="home-process-orb projects-process-orb glass">
+              <img src="./assets/icons/ico-chip-400.webp" alt="" width="54" height="54" loading="lazy" decoding="async" />
             </div>
-            <span class="method-number">03</span>
-            <h3 class="method-title" data-i18n="method.steps.develop.title">Desenvolver</h3>
-            <p class="method-desc" data-i18n="method.steps.develop.description">Construção técnica com rigor de engenharia: software, RPA, processo BPMN ou interface UX/UI.</p>
-          </article>
+            <span class="projects-process-number">03</span>
+            <h3 class="projects-process-title" data-i18n="method.steps.develop.title">Desenvolver</h3>
+            <p class="projects-process-desc" data-i18n="method.steps.develop.description">Construção técnica com rigor de engenharia: software, RPA, processo BPMN ou interface UX/UI.</p>
+          </li>
 
-          <article class="method-step-card glass glass-interactive">
-            <div class="method-badge">
-              <img src="./assets/icons/ico-rocket-400.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <li class="home-process-step projects-process-step">
+            <div class="home-process-orb projects-process-orb glass">
+              <img src="./assets/icons/ico-rocket-400.webp" alt="" width="54" height="54" loading="lazy" decoding="async" />
             </div>
-            <span class="method-number">04</span>
-            <h3 class="method-title" data-i18n="method.steps.deliver.title">Entregar</h3>
-            <p class="method-desc" data-i18n="method.steps.deliver.description">Implantação segura em produção, POPs/manuais claros, treinamento e operação assistida.</p>
-          </article>
+            <span class="projects-process-number">04</span>
+            <h3 class="projects-process-title" data-i18n="method.steps.deliver.title">Entregar</h3>
+            <p class="projects-process-desc" data-i18n="method.steps.deliver.description">Implantação segura em produção, POPs/manuais claros, treinamento e operação assistida.</p>
+          </li>
 
-          <article class="method-step-card glass glass-interactive">
-            <div class="method-badge">
-              <img src="./assets/icons/ico-cresc-400.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+          <li class="home-process-step projects-process-step">
+            <div class="home-process-orb projects-process-orb glass">
+              <img src="./assets/icons/ico-cresc-400.webp" alt="" width="54" height="54" loading="lazy" decoding="async" />
             </div>
-            <span class="method-number">05</span>
-            <h3 class="method-title" data-i18n="method.steps.evolve.title">Evoluir</h3>
-            <p class="method-desc" data-i18n="method.steps.evolve.description">Monitoramento de KPIs e ciclos contínuos PDCA/PDSA para expandir o retorno obtido.</p>
-          </article>
-        </div>
+            <span class="projects-process-number">05</span>
+            <h3 class="projects-process-title" data-i18n="method.steps.evolve.title">Evoluir</h3>
+            <p class="projects-process-desc" data-i18n="method.steps.evolve.description">Monitoramento de KPIs e ciclos contínuos PDCA/PDSA para expandir o retorno obtido.</p>
+          </li>
+        </ol>
 
         <div class="stack-grid" aria-label="Domínio tecnológico da Dula.One" data-i18n-aria-label="method.stackAria">
-          <article class="stack-card glass">
+          <article class="stack-card">
             <h3 class="stack-card-title" data-i18n="method.stackGroups.engineering-pmo">Engenharia &amp; PMO</h3>
-            <div class="tag-list">
-              <span class="tech-tag">BPMN</span>
-              <span class="tech-tag">Lean / PDCA</span>
-              <span class="tech-tag">CAPEX</span>
-              <span class="tech-tag">PMO</span>
-              <span class="tech-tag">PDM / Taxonomia</span>
-              <span class="tech-tag">AutoCAD</span>
+            <div class="projects-inline-tags">
+              <span>BPMN</span>
+              <span>Lean / PDCA</span>
+              <span>CAPEX</span>
+              <span>PMO</span>
+              <span>PDM / Taxonomia</span>
+              <span>AutoCAD</span>
             </div>
           </article>
 
-          <article class="stack-card glass">
+          <article class="stack-card">
             <h3 class="stack-card-title" data-i18n="method.stackGroups.erp-bi">ERP &amp; Business Intelligence</h3>
-            <div class="tag-list">
-              <span class="tech-tag">SAP S/4HANA (MM/WM/EWM)</span>
-              <span class="tech-tag">WMS</span>
-              <span class="tech-tag">Power BI</span>
-              <span class="tech-tag">SharePoint</span>
-              <span class="tech-tag">M365 / Workspace</span>
+            <div class="projects-inline-tags">
+              <span>SAP S/4HANA (MM/WM/EWM)</span>
+              <span>WMS</span>
+              <span>Power BI</span>
+              <span>SharePoint</span>
+              <span>M365 / Workspace</span>
             </div>
           </article>
 
-          <article class="stack-card glass">
+          <article class="stack-card">
             <h3 class="stack-card-title" data-i18n="method.stackGroups.dev-rpa">Software &amp; Automação</h3>
-            <div class="tag-list">
-              <span class="tech-tag">Python &amp; Flask</span>
-              <span class="tech-tag">RPA / Scraping</span>
-              <span class="tech-tag">JavaScript</span>
-              <span class="tech-tag">PostgreSQL / SQLite</span>
-              <span class="tech-tag">APIs REST &amp; PHP</span>
-              <span class="tech-tag">WordPress</span>
+            <div class="projects-inline-tags">
+              <span>Python &amp; Flask</span>
+              <span>RPA / Scraping</span>
+              <span>JavaScript</span>
+              <span>PostgreSQL / SQLite</span>
+              <span>APIs REST &amp; PHP</span>
+              <span>WordPress</span>
             </div>
           </article>
 
-          <article class="stack-card glass">
+          <article class="stack-card">
             <h3 class="stack-card-title" data-i18n="method.stackGroups.ai-data">IA &amp; Ciência de Dados</h3>
-            <div class="tag-list">
-              <span class="tech-tag">IA Generativa</span>
-              <span class="tech-tag">Copilot Studio</span>
-              <span class="tech-tag">Azure OpenAI</span>
-              <span class="tech-tag">Databricks</span>
-              <span class="tech-tag">Visão Computacional</span>
+            <div class="projects-inline-tags">
+              <span>IA Generativa</span>
+              <span>Copilot Studio</span>
+              <span>Azure OpenAI</span>
+              <span>Databricks</span>
+              <span>Visão Computacional</span>
             </div>
           </article>
 
-          <article class="stack-card glass">
+          <article class="stack-card">
             <h3 class="stack-card-title" data-i18n="method.stackGroups.design-3d">UX/UI, Design &amp; 3D</h3>
-            <div class="tag-list">
-              <span class="tech-tag">Figma</span>
-              <span class="tech-tag">Design Systems</span>
-              <span class="tech-tag">WAI-ARIA</span>
-              <span class="tech-tag">Blender 3D</span>
-              <span class="tech-tag">Digital Twins</span>
+            <div class="projects-inline-tags">
+              <span>Figma</span>
+              <span>Design Systems</span>
+              <span>WAI-ARIA</span>
+              <span>Blender 3D</span>
+              <span>Digital Twins</span>
             </div>
           </article>
         </div>
@@ -1161,14 +1117,13 @@
     </section>
 
     <!-- ===================================================================
-         6. LIDERANCA TECNICA & CREDENCIAIS
+         7. LIDERANCA TECNICA & CREDENCIAIS
          =================================================================== -->
     <section id="lideranca" class="page-section page-section--deferred">
       <div class="container">
-        <div class="leadership-card glass">
+        <div class="leadership-card">
           <div class="stack-column stack-column--lg">
-            <span class="eyebrow" data-i18n="leadership.eyebrow">Liderança &amp; Governança Técnica</span>
-            <h2 class="section-title section-title--left section-title--compact" data-i18n="leadership.name">
+            <h2 class="section-title section-title--left gradient-text-section section-title--compact" data-i18n="leadership.name">
               Padula, Diego A.
             </h2>
             <p class="leadership-tagline" data-i18n="leadership.tagline">
@@ -1186,21 +1141,21 @@
                 href="https://www.linkedin.com/in/paduladiego"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-secondary btn-compact"
+                class="projects-social-link"
                 data-i18n="leadership.social.linkedin"
               >LinkedIn Oficial ↗</a>
               <a
                 href="https://github.com/paduladiego"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-secondary btn-compact"
+                class="projects-social-link"
                 data-i18n="leadership.social.github"
               >GitHub (+36 repos) ↗</a>
               <a
                 href="https://www.behance.net/paduladiego"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-secondary btn-compact"
+                class="projects-social-link"
                 data-i18n="leadership.social.behance"
               >Portfólio Behance ↗</a>
             </div>
@@ -1218,13 +1173,12 @@
     </section>
 
     <!-- ===================================================================
-         7. CHAMADA FINAL SINGLE-CTA
+         8. CHAMADA FINAL SINGLE-CTA
          =================================================================== -->
     <section id="contato" class="page-section page-section--deferred">
       <div class="container">
         <div class="cta-banner glass">
           <div class="stack-column stack-column--lg">
-            <span class="eyebrow" data-i18n="contact.eyebrow">Próximo Passo</span>
             <h2 class="section-title section-title--left gradient-text-section" data-i18n="contact.title">
               Pronto para transformar seu desafio operacional ou digital em entrega real?
             </h2>
@@ -1232,7 +1186,7 @@
               Vamos conversar diretamente sobre o seu cenário — seja um diagnóstico de processo industrial, uma automação RPA/IA,
               um sistema sob medida ou uma nova presença digital.
             </p>
-            <div class="hero-cta-row">
+            <div class="projects-hero-actions hero-cta-row">
               <a
                 href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Estou%20em%20dula.one%2Fprojetos%20e%20quero%20agendar%20uma%20conversa%20diagn%C3%B3stica."
                 target="_blank"
@@ -1243,7 +1197,7 @@
               >
                 Falar com Especialista no WhatsApp
               </a>
-              <a href="mailto:ajudae@dula.one" class="btn-secondary" data-i18n="contact.ctaEmail">
+              <a href="mailto:ajudae@dula.one" class="projects-email-link" data-i18n="contact.ctaEmail">
                 Enviar E-mail (ajudae@dula.one)
               </a>
             </div>
@@ -1281,10 +1235,10 @@
           <h2 class="footer-heading" data-i18n="footer.navHeading">Navegação</h2>
           <ul class="footer-list">
             <li><a href="../" class="footer-link" data-home-link data-i18n="footer.nav.home">Página Inicial (dula.one)</a></li>
-            <li><a href="#servicos-rapidos" class="footer-link" data-i18n="footer.nav.quickWins">Serviços Rápidos</a></li>
-            <li><a href="#servicos" class="footer-link" data-i18n="footer.nav.services">Catálogo de Serviços</a></li>
             <li><a href="#cases-ancora" class="footer-link" data-i18n="footer.nav.featuredCases">Cases de Impacto</a></li>
             <li><a href="#catalogo" class="footer-link" data-i18n="footer.nav.catalog">Portfólio Filtrável</a></li>
+            <li><a href="#servicos-rapidos" class="footer-link" data-i18n="footer.nav.quickWins">Serviços Rápidos</a></li>
+            <li><a href="#servicos" class="footer-link" data-i18n="footer.nav.services">Catálogo de Serviços</a></li>
             <li><a href="#metodo" class="footer-link" data-i18n="footer.nav.method">Método Dula.One</a></li>
             <li><a href="#lideranca" class="footer-link" data-i18n="footer.nav.leadership">Liderança &amp; Credenciais</a></li>
           </ul>
@@ -1353,7 +1307,7 @@
   </footer>
 
   <!-- =====================================================================
-       ESPACO DA BARRA DISCRETA DE CONSENTIMENTO LGPD (ATIVADA NA MILESTONE 8)
+       BARRA DISCRETA DE CONSENTIMENTO LGPD
        ===================================================================== -->
   <aside
     id="lgpd-consent-bar"

@@ -101,9 +101,10 @@ async function bootstrapApplication() {
   });
   motionEffectsController.init();
 
-  if (document.body?.dataset?.page === 'home') {
+  const pageType = document.body?.dataset?.page;
+  if (pageType === 'home' || pageType === 'projects') {
     const cosmicBackdrop = new CosmicBackdropCanvas({
-      hostSelector: '#inicio',
+      hostSelector: pageType === 'home' ? '#inicio' : '#topo',
       root: document,
       windowObj: window,
     });

@@ -68,6 +68,7 @@ DulaOne/
 │   │   ├── layout.css                                    # Containers, header fixo, Hero 100svh, grids responsivos e rodape
 │   │   ├── components.css                                # Superficie .glass, botoes, cards, chips de filtro e <dialog> modal
 │   │   ├── home.css                                      # Estilos dedicados dos grids de 5/4 colunas, alianca e cards da Home
+│   │   ├── projects.css                                  # Camada editorial dedicada da pagina Servicos & Portfolio (/projetos/)
 │   │   ├── funnel.css                                    # Estilos dedicados da Pagina Funil Single-CTA (/comecar/) e FAQ nativo
 │   │   ├── notfound.css                                  # Palco interativo da pagina 404 (Canvas gravitacional + cartao de atalhos)
 │   │   └── effects.css                                   # Micro-interacoes GPU reactbits-style, feixe pontilhado e reduced-motion

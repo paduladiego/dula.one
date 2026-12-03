@@ -1,0 +1,721 @@
+/**
+ * Camada editorial exclusiva da pagina de Servicos e Portfolio (`/projetos/`).
+ *
+ * Responsabilidade: substituir grades repetitivas de cards `.glass` por abertura
+ * monumental com espaco negativo, hierarquia de 3 niveis tipograficos, dossie
+ * editorial assimetrico, catalogo em abas limpas, bancada sticky de Servicos Rapidos
+ * e trilho de orbes do Metodo, mantendo 100% dos tokens oficiais da Dula.One.
+ */
+
+body[data-page="projects"] .page-section {
+  padding-block: clamp(4.75rem, 7.5vw, 7rem);
+}
+
+/* Cabecalhos de secao alinhados a esquerda e diretos no H2 (sem eyebrows repetitivos) */
+body[data-page="projects"] .section-header {
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.9rem;
+  margin-bottom: clamp(2.25rem, 3.8vw, 3.25rem);
+}
+
+body[data-page="projects"] .section-title {
+  font-size: clamp(1.75rem, 2.7vw, 2.85rem);
+  letter-spacing: -0.025em;
+}
+
+body[data-page="projects"] .section-subtitle {
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.62;
+}
+
+/* =========================================================================
+   1. Abertura Monumental Espacial + Faixa de Dominios
+   ========================================================================= */
+body[data-page="projects"] .hero-section {
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + clamp(2.4rem, 5.5vh, 4.25rem));
+  padding-bottom: clamp(1.75rem, 3.5vh, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+body[data-page="projects"] .hero-section > .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: clamp(2.5rem, 5vh, 4rem);
+}
+
+.projects-hero-stage {
+  max-width: 940px;
+  margin-block: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+body[data-page="projects"] .hero-title {
+  font-size: clamp(2.45rem, 4.6vw, 4.6rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+body[data-page="projects"] .hero-lead {
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.62;
+}
+
+.projects-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem 1.75rem;
+  margin-top: 0.4rem;
+}
+
+.projects-quickwin-inline,
+.projects-email-link,
+.projects-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+  border-bottom: 1px solid var(--color-cyan-44t);
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms var(--ease-out-strong);
+}
+
+.projects-domain-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-cyan-20t);
+}
+
+.projects-domain-item {
+  position: relative;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.5rem 0 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.projects-domain-count {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-cyan);
+}
+
+.projects-domain-name {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* =========================================================================
+   1B. Faixa Editorial de Impacto (separada do Hero, sem caixa 3px)
+   ========================================================================= */
+.projects-metrics-band {
+  background: rgba(7, 8, 24, 0.74);
+  border-top: 1px solid var(--color-cyan-20t);
+  border-bottom: 1px solid var(--color-cyan-20t);
+  padding-block: clamp(2rem, 3.6vw, 2.85rem);
+}
+
+.projects-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.projects-metric-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-right: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.projects-metric-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  right: 0;
+  width: 1px;
+  height: 84%;
+  background: var(--color-cyan-20t);
+}
+
+.projects-metric-value {
+  font-family: var(--font-accent);
+  font-size: clamp(1.8rem, 2.6vw, 2.65rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+}
+
+.projects-metric-label {
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.projects-metric-detail {
+  max-width: 24ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* =========================================================================
+   2. Cases em Destaque — Dossie Editorial Assimetrico
+   ========================================================================= */
+.projects-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.projects-case-card {
+  min-width: 0;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 242, 255, 0.22);
+  background: rgba(11, 11, 30, 0.62);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 200ms var(--ease-out-strong), border-color 200ms ease;
+}
+
+.projects-case-lead {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 1.5rem 2.75rem;
+  align-items: start;
+}
+
+.projects-case-aside,
+.projects-case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.projects-case-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.projects-case-context {
+  font-family: var(--font-title);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-cyan);
+}
+
+.projects-case-metric {
+  font-family: var(--font-accent);
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: #ff8df2;
+}
+
+.projects-case-lead .projects-case-metric {
+  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+}
+
+.projects-case-highlight {
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text);
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--color-cyan-44t);
+}
+
+.projects-inline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.55rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-soft);
+}
+
+.projects-inline-tags > span:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.55rem;
+  color: var(--color-cyan-50t);
+}
+
+.projects-text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-cyan-44t);
+  background: transparent;
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-cyan);
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+/* =========================================================================
+   3. Portfolio Completo Filtravel (Abas limpas + Cards editoriais)
+   ========================================================================= */
+.projects-catalog-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+body[data-page="projects"] .filter-chips-row {
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-cyan-20t);
+}
+
+body[data-page="projects"] .filter-chip {
+  min-height: 44px;
+  padding: 0.65rem 0.15rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+body[data-page="projects"] .filter-chip[aria-pressed="true"] {
+  background: transparent;
+  border-bottom-color: var(--color-cyan);
+  color: var(--color-cyan);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+body[data-page="projects"] .chip-count {
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  color: var(--color-text-soft);
+}
+
+body[data-page="projects"] .filter-chip[aria-pressed="true"] .chip-count {
+  color: var(--color-cyan);
+}
+
+body[data-page="projects"] .search-field-wrap {
+  max-width: 520px;
+  border: 0;
+  border-bottom: 1px solid var(--color-cyan-32t);
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0.15rem;
+}
+
+body[data-page="projects"] .catalog-status {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+}
+
+body[data-page="projects"] .portfolio-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0, 242, 255, 0.18);
+  background: rgba(10, 10, 28, 0.54);
+  transition: transform 180ms var(--ease-out-strong), border-color 180ms ease;
+}
+
+body[data-page="projects"] .portfolio-card--recommended {
+  border-width: 2px;
+  border-color: var(--color-magenta);
+}
+
+body[data-page="projects"] .portfolio-card-category {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+body[data-page="projects"] .portfolio-card-metric {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-title);
+  font-size: 0.9375rem;
+}
+
+body[data-page="projects"] .portfolio-card .tag-list {
+  gap: 0.2rem 0.5rem;
+}
+
+body[data-page="projects"] .portfolio-card .tech-tag {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-text-soft);
+}
+
+body[data-page="projects"] .portfolio-card .tech-tag:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.5rem;
+  color: var(--color-cyan-44t);
+}
+
+/* =========================================================================
+   4. Servicos Rapidos + Diagnostico (Bancada Unificada 2 Colunas)
+   ========================================================================= */
+.projects-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+
+.projects-offers-list {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--color-cyan-20t);
+}
+
+.projects-offer-row {
+  padding: 1.65rem 1.25rem 1.65rem 1.5rem;
+  border-top: 1px solid var(--color-cyan-20t);
+  border-left: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: background-color 180ms ease, border-left-color 180ms ease;
+}
+
+.projects-offer-row.quickwin-featured-card--selected,
+.projects-offer-row.quickwin-card--selected {
+  border-left-color: var(--color-cyan);
+  background: linear-gradient(90deg, rgba(0, 242, 255, 0.08) 0%, transparent 100%);
+}
+
+body[data-page="projects"] .quickwin-example-box {
+  padding: 0.15rem 0 0.15rem 0.95rem;
+  border-radius: 0;
+  background: transparent;
+  border-left: 2px solid var(--color-cyan-44t);
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+body[data-page="projects"] .quickwin-diagnostic {
+  margin-top: 0;
+  position: sticky;
+  top: calc(var(--header-height) + 1.25rem);
+}
+
+body[data-page="projects"] .diagnostic-option-btn {
+  border-radius: var(--radius-sm);
+  background: rgba(10, 10, 28, 0.56);
+}
+
+body[data-page="projects"] .diagnostic-option-btn[aria-pressed="true"] {
+  background: rgba(0, 242, 255, 0.16);
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* =========================================================================
+   5. Catalogo de Servicos (Indice Editorial + Banner Systems + Arts)
+   ========================================================================= */
+.projects-pillars-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 3.5vw, 3.5rem);
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.projects-pillar-row {
+  padding-block: 1.85rem;
+  border-top: 1px solid var(--color-cyan-20t);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.projects-pillar-benefit {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+.projects-pillar-benefit strong {
+  color: var(--color-cyan);
+}
+
+/* =========================================================================
+   6. Como Trabalhamos (Trilho de Orbes igual ao da Home + Tabela Stack)
+   ========================================================================= */
+.projects-process-track {
+  --process-orb-size: clamp(96px, 7.8vw, 120px);
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 2rem);
+}
+
+.projects-process-track::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--process-orb-size) / 2 - 2px);
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+  background: rgba(0, 242, 255, 0.34);
+}
+
+.projects-process-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.projects-process-orb {
+  width: var(--process-orb-size);
+  height: var(--process-orb-size);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+  background-color: rgba(14, 15, 38, 0.86);
+}
+
+.projects-process-orb img {
+  width: clamp(48px, 3.8vw, 60px);
+  height: clamp(48px, 3.8vw, 60px);
+  object-fit: contain;
+}
+
+.projects-process-number {
+  font-family: var(--font-accent);
+  font-size: clamp(1.35rem, 1.75vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-cyan);
+  text-shadow: var(--shadow-text-cyan);
+}
+
+.projects-process-title {
+  font-family: var(--font-title);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.projects-process-desc {
+  max-width: 24ch;
+  font-size: 1rem;
+  line-height: 1.58;
+  color: var(--color-text-muted);
+}
+
+body[data-page="projects"] .stack-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: clamp(3rem, 5vw, 4.25rem);
+  border-bottom: 1px solid var(--color-cyan-20t);
+}
+
+body[data-page="projects"] .stack-card {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--color-cyan-20t);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+  gap: 0.65rem 2rem;
+  align-items: baseline;
+}
+
+body[data-page="projects"] .stack-card-title {
+  font-size: 0.9375rem;
+}
+
+/* =========================================================================
+   7. Lideranca & CTA Final
+   ========================================================================= */
+body[data-page="projects"] .leadership-card {
+  padding: 0;
+  gap: 2rem 3.5rem;
+  align-items: start;
+}
+
+body[data-page="projects"] .leadership-credentials {
+  padding: 0.25rem 0 0.25rem 2rem;
+  border: 0;
+  border-left: 1px solid var(--color-cyan-20t);
+  border-radius: 0;
+  background: transparent;
+}
+
+body[data-page="projects"] .social-pills {
+  gap: 0.75rem 1.75rem;
+}
+
+/* =========================================================================
+   Interacoes Hover (somente ponteiro fino) & Responsividade
+   ========================================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .projects-quickwin-inline:hover,
+  .projects-email-link:hover,
+  .projects-social-link:hover,
+  .projects-text-action:hover {
+    color: var(--color-magenta);
+    border-bottom-color: var(--color-magenta);
+  }
+
+  .projects-domain-item:hover {
+    border-bottom-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+
+  .projects-case-card:not(.glass):hover,
+  body[data-page="projects"] .portfolio-card:not(.glass):hover {
+    transform: translateY(-2px);
+    border-color: var(--color-magenta-50t);
+  }
+}
+
+@media (max-width: 1024px) {
+  .projects-workbench,
+  .projects-case-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="projects"] .quickwin-diagnostic {
+    position: static;
+  }
+
+  .projects-process-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+
+  .projects-process-track::before {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .projects-domain-index,
+  .projects-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-metric-item:nth-child(2)::after {
+    display: none;
+  }
+
+  .projects-featured-grid,
+  .projects-pillars-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="projects"] .stack-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body[data-page="projects"] .leadership-credentials {
+    padding: 1.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-cyan-20t);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-domain-index,
+  .projects-metrics-grid,
+  .projects-process-track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .projects-metric-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .projects-hero-actions .btn-primary {
+    width: 100%;
+  }
+
+  .projects-offer-row {
+    padding-inline: 0.75rem 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-quickwin-inline,
+  .projects-email-link,
+  .projects-social-link,
+  .projects-domain-item,
+  .projects-case-card,
+  .projects-text-action,
+  .projects-offer-row,
+  body[data-page="projects"] .portfolio-card {
+    transition: none !important;
+  }
+}

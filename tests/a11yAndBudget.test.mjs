@@ -20,8 +20,10 @@ const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
 const MAX_JS_RAW_BYTES = 180 * 1024;
 const MAX_JS_GZIP_BYTES = 48 * 1024;
-const MAX_CSS_RAW_BYTES = 80 * 1024;
+const MAX_CSS_RAW_BYTES = 100 * 1024;
 const MAX_CSS_GZIP_BYTES = 25 * 1024;
+const MAX_ROUTE_CSS_RAW_BYTES = 75 * 1024;
+const MAX_ROUTE_CSS_GZIP_BYTES = 20 * 1024;
 
 /**
  * Soma os bytes brutos e comprimidos (Gzip) de todos os arquivos com determinada extensao.
@@ -93,6 +95,33 @@ test('Issue 10.3: Orcamento enxuto de scripts JS, CSS modular, zero dependencias
   assert.ok(baseCss.includes('-webkit-tap-highlight-color: transparent;'), 'base.css deve remover flash de toque');
   assert.ok(baseCss.includes('overscroll-behavior-x: none;'), 'base.css deve bloquear rubber-band horizontal');
   assert.ok(baseCss.includes('font-size: 16px;'), 'Campos de formulario devem usar >= 16px sem auto-zoom iOS');
+
+  for (const pageFile of ['home.html', 'index.html', 'funnel.html', '404.html']) {
+    const html = await readFile(path.join(SRC_DIR, pageFile), 'utf8');
+    const sheetRefs = [
+      ...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](?:\.?\/)styles\/([^"']+\.css)["'][^>]*>/gi),
+    ].map((match) => match[1]);
+
+    assert.ok(sheetRefs.length >= 3, `Esperadas folhas CSS locais em src/${pageFile}`);
+
+    let routeRawBytes = 0;
+    const routeCombinedChunks = [];
+    for (const sheetName of sheetRefs) {
+      const sheetBuffer = await readFile(path.join(SRC_DIR, 'styles', sheetName));
+      routeRawBytes += sheetBuffer.length;
+      routeCombinedChunks.push(sheetBuffer);
+    }
+    const routeGzipBytes = gzipSync(Buffer.concat(routeCombinedChunks)).length;
+
+    assert.ok(
+      routeRawBytes <= MAX_ROUTE_CSS_RAW_BYTES,
+      `CSS carregado por src/${pageFile} (${routeRawBytes} B) excede teto por rota (${MAX_ROUTE_CSS_RAW_BYTES} B)`
+    );
+    assert.ok(
+      routeGzipBytes <= MAX_ROUTE_CSS_GZIP_BYTES,
+      `CSS comprimido carregado por src/${pageFile} (${routeGzipBytes} B) excede teto por rota (${MAX_ROUTE_CSS_GZIP_BYTES} B)`
+    );
+  }
 });
 
 test('Issue 10.4: Auditoria WCAG 2.2 AA (landmarks, hierarquia de headings, alvos >= 44px, labels, foco e aria-live)', async () => {

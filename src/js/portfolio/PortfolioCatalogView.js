@@ -241,7 +241,7 @@ export class PortfolioCatalogView {
     const article = this.root.createElement('article');
     article.className = isRecommended
       ? 'portfolio-card portfolio-card--recommended glass glass-interactive'
-      : 'portfolio-card glass glass-interactive';
+      : 'portfolio-card';
     article.style.viewTransitionName = `proj-${project.id}`;
     article.dataset.projectId = project.id;
 
@@ -260,8 +260,8 @@ export class PortfolioCatalogView {
     icon.className = 'portfolio-card-icon';
     icon.src = new URL(`../../${project.icon.replace(/^\.\//, '')}`, import.meta.url).href;
     icon.alt = '';
-    icon.width = 44;
-    icon.height = 44;
+    icon.width = 40;
+    icon.height = 40;
     icon.loading = 'lazy';
     icon.decoding = 'async';
 
@@ -303,7 +303,7 @@ export class PortfolioCatalogView {
 
     const detailsBtn = this.root.createElement('button');
     detailsBtn.type = 'button';
-    detailsBtn.className = 'btn-secondary btn-compact';
+    detailsBtn.className = 'projects-text-action';
     detailsBtn.textContent = this.i18nService.t('catalog.cardDetailsBtn') || 'Ver Ficha Técnica';
     detailsBtn.addEventListener('click', () => {
       this.dialogController.openProjectModal(project, detailsBtn);

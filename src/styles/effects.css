@@ -83,16 +83,19 @@
     animation: dula-shiny-sweep 7s ease-in-out infinite;
   }
 
-  /* Entrada cinetica suave na Hero da Home sem ocultar opacity (zero atraso no LCP) */
-  body[data-page="home"] .hero-copy > * {
+  /* Entrada cinetica suave na Hero da Home e de Projetos sem ocultar opacity (zero atraso no LCP) */
+  body[data-page="home"] .hero-copy > *,
+  body[data-page="projects"] .projects-hero-stage > * {
     animation: dula-hero-settle 560ms var(--ease-out-strong) both;
   }
 
-  body[data-page="home"] .hero-copy > *:nth-child(2) {
+  body[data-page="home"] .hero-copy > *:nth-child(2),
+  body[data-page="projects"] .projects-hero-stage > *:nth-child(2) {
     animation-delay: 45ms;
   }
 
-  body[data-page="home"] .hero-copy > *:nth-child(3) {
+  body[data-page="home"] .hero-copy > *:nth-child(3),
+  body[data-page="projects"] .projects-hero-stage > *:nth-child(3) {
     animation-delay: 90ms;
   }
 
@@ -107,14 +110,10 @@
 
 /* Trilha pontilhada esquerda -> direita com iluminacao sequencial 01..05 (Como Trabalhamos) */
 @media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
-  .home-process-track::before {
-    border-top-color: rgba(0, 242, 255, 0.34);
-  }
-
   .home-process-track::after {
     content: "";
     position: absolute;
-    top: calc(clamp(108px, 8.6vw, 134px) / 2 - 2px);
+    top: calc(var(--process-orb-size, clamp(108px, 8.6vw, 134px)) / 2 - 2px);
     left: 10%;
     right: 10%;
     height: 4px;
@@ -161,12 +160,14 @@
   }
 }
 
-/* Camada do Canvas cosmico sutil pos-LCP restrita a Hero da Home */
-body[data-page="home"] .hero-section {
+/* Camada do Canvas cosmico sutil pos-LCP na Hero da Home e de Projetos */
+body[data-page="home"] .hero-section,
+body[data-page="projects"] .hero-section {
   position: relative;
 }
 
-body[data-page="home"] .hero-section > .container {
+body[data-page="home"] .hero-section > .container,
+body[data-page="projects"] .hero-section > .container {
   position: relative;
   z-index: 1;
 }
@@ -270,6 +271,7 @@ body[data-page="home"] .hero-section > .container {
   .hero-title--home .hero-title-highlight,
   .gradient-text-hero,
   body[data-page="home"] .hero-copy > *,
+  body[data-page="projects"] .projects-hero-stage > *,
   .home-process-track::after,
   .home-process-step .home-process-orb {
     animation: none !important;
