@@ -102,10 +102,10 @@ async function bootstrapApplication() {
   motionEffectsController.init();
 
   const pageType = document.body?.dataset?.page;
-  if (pageType === 'home' || pageType === 'projects') {
+  if (pageType === 'home' || pageType === 'projects' || pageType === 'funnel') {
     const cosmicBackdrop = new CosmicBackdropCanvas({
       hostSelector: 'body',
-      heroSelector: pageType === 'home' ? '#inicio' : '#topo',
+      heroSelector: pageType === 'projects' ? '#topo' : '#inicio',
       root: document,
       windowObj: window,
     });
@@ -179,7 +179,20 @@ async function bootstrapApplication() {
     funnelController.init();
   }
 
-  headerController.restoreScrollAfterLocaleSwitch();
+  const restoredLocaleScroll = headerController.restoreScrollAfterLocaleSwitch();
+  if (!restoredLocaleScroll && window.location.hash.length > 1) {
+    try {
+      const targetId = decodeURIComponent(window.location.hash.slice(1));
+      const hashTarget = targetId ? document.getElementById(targetId) : null;
+      if (hashTarget && typeof hashTarget.scrollIntoView === 'function') {
+        requestAnimationFrame(() => {
+          hashTarget.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+      }
+    } catch {
+      // Ignora fragmentos de URL malformados sem interromper a aplicacao
+    }
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -150,7 +150,7 @@
 
   <main id="conteudo-principal">
     <!-- ===================================================================
-         1. HERO SINGLE-CTA + DIAGNOSTICO EM 3 CLIQUES NA PRIMEIRA DOBRA
+         1. ABERTURA DIRECT-TO-VALUE + PAINEL UNICO `.glass` DE DIAGNOSTICO
          =================================================================== -->
     <section id="inicio" class="hero-section funnel-hero">
       <div class="container">
@@ -168,7 +168,7 @@
                 data-funnel-offer-switch="express-page"
                 aria-pressed="true"
               >
-                <img src="./assets/icons/ico-rocket-400.webp" alt="" width="28" height="28" decoding="async" />
+                <img src="./assets/icons/ico-rocket-400.webp" alt="" width="24" height="24" decoding="async" />
                 <span data-i18n="quickWins.diagnostic.needs.express-page">Página Express para meu negócio</span>
               </button>
               <button
@@ -177,7 +177,7 @@
                 data-funnel-offer-switch="admin-panel"
                 aria-pressed="false"
               >
-                <img src="./assets/icons/ico-code-400.webp" alt="" width="28" height="28" decoding="async" />
+                <img src="./assets/icons/ico-code-400.webp" alt="" width="24" height="24" decoding="async" />
                 <span data-i18n="quickWins.diagnostic.needs.admin-panel">Painel para catálogo / pedidos</span>
               </button>
               <button
@@ -186,7 +186,7 @@
                 data-funnel-offer-switch="rpa-automation"
                 aria-pressed="false"
               >
-                <img src="./assets/icons/ico-autmo-400.webp" alt="" width="28" height="28" decoding="async" />
+                <img src="./assets/icons/ico-autmo-400.webp" alt="" width="24" height="24" decoding="async" />
                 <span data-i18n="quickWins.diagnostic.needs.rpa-automation">Automação de uma rotina manual</span>
               </button>
               <button
@@ -195,13 +195,13 @@
                 data-funnel-offer-switch="data-cleanup"
                 aria-pressed="false"
               >
-                <img src="./assets/icons/ico-server-400.webp" alt="" width="28" height="28" decoding="async" />
+                <img src="./assets/icons/ico-server-400.webp" alt="" width="24" height="24" decoding="async" />
                 <span data-i18n="quickWins.diagnostic.needs.data-cleanup">Saneamento de base de cadastros</span>
               </button>
             </div>
 
-            <span class="eyebrow" data-funnel-offer-code data-i18n="quickWins.offers.express-page.code">
-              Quick Win · Presença Digital
+            <span class="funnel-offer-code" data-funnel-offer-code data-i18n="quickWins.offers.express-page.code">
+              Oferta de Entrada · Página Express
             </span>
 
             <h1 class="hero-title funnel-hero-title gradient-text-hero" data-funnel-offer-title data-i18n="quickWins.offers.express-page.title">
@@ -209,20 +209,20 @@
             </h1>
 
             <p class="hero-lead" data-funnel-offer-summary data-i18n="quickWins.offers.express-page.summary">
-              Ideal para empresas que hoje dependem apenas de Instagram ou link improvisado e precisam de uma página profissional
-              com serviços claros, provas reais e botão direto para orçamento no WhatsApp.
+              Ideal para negócios locais e prestadores que hoje divulgam apenas pelo Instagram e precisam de um endereço próprio
+              veloz para apresentar serviços, área de atendimento e receber pedidos de orçamento direto no WhatsApp.
             </p>
 
-            <div class="funnel-deliverables-card glass">
+            <div class="funnel-deliverables-card">
               <h2 class="funnel-deliverables-heading" data-i18n="funnelPage.hero.deliverablesHeading">
                 O que entra nesta entrega
               </h2>
               <ul class="pillar-deliverables pillar-deliverables--flush" data-funnel-deliverables>
                 <li data-i18n="quickWins.offers.express-page.deliverables.0">
-                  Design responsivo com identidade da sua marca e carregamento veloz
+                  Apresentação clara de serviços, diferenciais e área de atendimento
                 </li>
                 <li data-i18n="quickWins.offers.express-page.deliverables.1">
-                  SEO base, Google Analytics e botão direto de WhatsApp para pedidos
+                  Botão e fluxo de pedido de orçamento direto no WhatsApp
                 </li>
               </ul>
               <p class="funnel-note-badge" data-i18n="funnelPage.hero.noFixedPriceNote">
@@ -230,11 +230,11 @@
               </p>
             </div>
 
-            <div class="hero-cta-row">
-              <a href="#provas-reais" class="btn-secondary" data-i18n="funnelPage.hero.ctaProofs">
+            <div class="funnel-hero-links">
+              <a href="#provas-reais" class="funnel-text-action" data-i18n="funnelPage.hero.ctaProofs">
                 Ver Provas &amp; Cases Reais
               </a>
-              <a href="../projetos/" class="btn-secondary" data-projects-link data-i18n="funnelPage.hero.ctaPortfolioSecondary">
+              <a href="../projetos/" class="funnel-text-action" data-projects-link data-i18n="funnelPage.hero.ctaPortfolioSecondary">
                 Explorar Catálogo Completo
               </a>
             </div>
@@ -245,12 +245,9 @@
             class="quickwin-diagnostic glass funnel-diagnostic-card"
             aria-labelledby="diagnostic-heading"
           >
-            <div class="stack-column stack-column--xs">
-              <span class="eyebrow" data-i18n="quickWins.diagnostic.eyebrow">Orçamento Direto em até 3 Cliques</span>
-              <h2 id="diagnostic-heading" class="case-title" data-i18n="quickWins.diagnostic.title">
-                Configure seu Diagnóstico Rápido e Abra no WhatsApp
-              </h2>
-            </div>
+            <h2 id="diagnostic-heading" class="case-title" data-i18n="quickWins.diagnostic.title">
+              Configure seu Diagnóstico Rápido e Abra no WhatsApp
+            </h2>
 
             <div class="funnel-diagnostic-fields">
               <fieldset class="diagnostic-fieldset">
@@ -362,37 +359,40 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- =================================================================
-             2. FAIXA DE GARANTIA E CREDENCIAIS
-             ================================================================= -->
-        <div
-          class="stats-bar glass funnel-trust-bar"
-          role="region"
-          aria-label="Garantias e credenciais de entrega rápida da Dula.One"
-          data-i18n-aria-label="funnelPage.trust.regionAria"
-        >
-          <article class="stat-card">
-            <strong class="stat-value" data-i18n="funnelPage.trust.items.experience.value">+22 anos</strong>
-            <p class="stat-label" data-i18n="funnelPage.trust.items.experience.label">
+    <!-- ===================================================================
+         2. FAIXA EDITORIAL DE GARANTIA E CREDENCIAIS (FORA DO HERO)
+         =================================================================== -->
+    <section
+      class="funnel-trust-band"
+      aria-label="Garantias e credenciais de entrega rápida da Dula.One"
+      data-i18n-aria-label="funnelPage.trust.regionAria"
+    >
+      <div class="container">
+        <div class="funnel-trust-grid">
+          <article class="funnel-trust-item">
+            <strong class="funnel-trust-value" data-i18n="funnelPage.trust.items.experience.value">+22 anos</strong>
+            <p class="funnel-trust-label" data-i18n="funnelPage.trust.items.experience.label">
               Experiência em engenharia, software e operações
             </p>
           </article>
-          <article class="stat-card">
-            <strong class="stat-value" data-i18n="funnelPage.trust.items.speed.value">3 cliques</strong>
-            <p class="stat-label" data-i18n="funnelPage.trust.items.speed.label">
+          <article class="funnel-trust-item">
+            <strong class="funnel-trust-value" data-i18n="funnelPage.trust.items.speed.value">3 cliques</strong>
+            <p class="funnel-trust-label" data-i18n="funnelPage.trust.items.speed.label">
               Para enviar seu diagnóstico estruturado ao especialista
             </p>
           </article>
-          <article class="stat-card">
-            <strong class="stat-value stat-value--text" data-i18n="funnelPage.trust.items.scope.value">Escopo Fechado</strong>
-            <p class="stat-label" data-i18n="funnelPage.trust.items.scope.label">
+          <article class="funnel-trust-item">
+            <strong class="funnel-trust-value" data-i18n="funnelPage.trust.items.scope.value">Escopo Fechado</strong>
+            <p class="funnel-trust-label" data-i18n="funnelPage.trust.items.scope.label">
               Proposta clara sem surpresas nem burocracia
             </p>
           </article>
-          <article class="stat-card">
-            <strong class="stat-value" data-i18n="funnelPage.trust.items.ownership.value">100% Seu</strong>
-            <p class="stat-label" data-i18n="funnelPage.trust.items.ownership.label">
+          <article class="funnel-trust-item">
+            <strong class="funnel-trust-value" data-i18n="funnelPage.trust.items.ownership.value">100% Seu</strong>
+            <p class="funnel-trust-label" data-i18n="funnelPage.trust.items.ownership.label">
               Domínio, código e operação sob seu controle
             </p>
           </article>
@@ -406,7 +406,6 @@
     <section id="provas-reais" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="funnelPage.proofs.eyebrow">Provas Reais desta Frente</span>
           <h2 class="section-title gradient-text-section" data-i18n="funnelPage.proofs.title">
             Entregas Reais Relacionadas
           </h2>
@@ -428,7 +427,7 @@
 
         <div class="funnel-proofs-grid" data-funnel-proofs-grid></div>
 
-        <aside class="funnel-alliance-note glass">
+        <aside class="funnel-alliance-note">
           <p>
             <span data-i18n="funnelPage.proofs.allianceNotePrefix">Projetos que também exigem direção visual 3D e branding contam com apoio criativo de </span><a href="https://newdreams.studio" target="_blank" rel="noopener noreferrer" class="funnel-brand-link" aria-label="Visitar NewDreams Studio™ (abre em nova aba)" data-i18n-aria-label="funnelPage.proofs.allianceBrandAria"><span class="brand-newdreams"><span class="brand-newdreams__new">New</span><span class="brand-newdreams__dreams">Dreams</span></span><span>Studio™</span></a><span data-i18n="funnelPage.proofs.allianceNoteSuffix">.</span>
           </p>
@@ -437,12 +436,11 @@
     </section>
 
     <!-- ===================================================================
-         4. COMO FUNCIONA NA PRATICA (3 PASSOS ENXUTOS)
+         4. COMO FUNCIONA NA PRATICA (3 COLUNAS EDITORIAIS LIMPAS)
          =================================================================== -->
     <section id="como-funciona" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="funnelPage.steps.eyebrow">Da Escolha ao Ar sem Atrito</span>
           <h2 class="section-title gradient-text-section" data-i18n="funnelPage.steps.title">
             Como Funciona na Prática
           </h2>
@@ -453,15 +451,15 @@
         </div>
 
         <ol class="funnel-steps-grid">
-          <li class="funnel-step-card glass glass-interactive">
+          <li class="funnel-step-card">
             <div class="funnel-step-top">
               <img
                 src="./assets/icons/ico-lupa-400.webp"
                 alt="Ícone da etapa 01 Diagnóstico em 3 Cliques"
                 data-i18n-alt="funnelPage.steps.items.diagnose.alt"
                 class="funnel-step-icon"
-                width="56"
-                height="56"
+                width="48"
+                height="48"
                 loading="lazy"
                 decoding="async"
               />
@@ -473,15 +471,15 @@
             </p>
           </li>
 
-          <li class="funnel-step-card glass glass-interactive">
+          <li class="funnel-step-card">
             <div class="funnel-step-top">
               <img
                 src="./assets/icons/ico-alvo-400.webp"
                 alt="Ícone da etapa 02 Recorte e Proposta Clara"
                 data-i18n-alt="funnelPage.steps.items.scope.alt"
                 class="funnel-step-icon"
-                width="56"
-                height="56"
+                width="48"
+                height="48"
                 loading="lazy"
                 decoding="async"
               />
@@ -493,15 +491,15 @@
             </p>
           </li>
 
-          <li class="funnel-step-card glass glass-interactive">
+          <li class="funnel-step-card">
             <div class="funnel-step-top">
               <img
                 src="./assets/icons/ico-rocket-400.webp"
                 alt="Ícone da etapa 03 Execução e Go-Live"
                 data-i18n-alt="funnelPage.steps.items.deliver.alt"
                 class="funnel-step-icon"
-                width="56"
-                height="56"
+                width="48"
+                height="48"
                 loading="lazy"
                 decoding="async"
               />
@@ -517,12 +515,11 @@
     </section>
 
     <!-- ===================================================================
-         5. DUVIDAS FREQUENTES (ACCORDION NATIVO <details>)
+         5. DUVIDAS FREQUENTES (ACCORDION EDITORIAL `<details>`)
          =================================================================== -->
     <section id="faq" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow" data-i18n="funnelPage.faq.eyebrow">Dúvidas Frequentes</span>
           <h2 class="section-title gradient-text-section" data-i18n="funnelPage.faq.title">
             Perguntas Diretas antes do Contato
           </h2>
@@ -533,7 +530,7 @@
         </div>
 
         <div class="funnel-faq-list">
-          <details class="funnel-faq-item glass" open>
+          <details class="funnel-faq-item" open>
             <summary class="funnel-faq-summary" data-i18n="funnelPage.faq.items.timeline.question">
               Quanto tempo leva para colocar uma entrega rápida no ar?
             </summary>
@@ -543,7 +540,7 @@
             </p>
           </details>
 
-          <details class="funnel-faq-item glass">
+          <details class="funnel-faq-item">
             <summary class="funnel-faq-summary" data-i18n="funnelPage.faq.items.pricing.question">
               Por que os valores não ficam tabelados na página?
             </summary>
@@ -553,7 +550,7 @@
             </p>
           </details>
 
-          <details class="funnel-faq-item glass">
+          <details class="funnel-faq-item">
             <summary class="funnel-faq-summary" data-i18n="funnelPage.faq.items.materials.question">
               O que preciso ter pronto antes de chamar no WhatsApp?
             </summary>
@@ -563,7 +560,7 @@
             </p>
           </details>
 
-          <details class="funnel-faq-item glass">
+          <details class="funnel-faq-item">
             <summary class="funnel-faq-summary" data-i18n="funnelPage.faq.items.ownership.question">
               Depois da entrega, tudo fica no meu domínio e sob meu controle?
             </summary>
@@ -583,14 +580,13 @@
       <div class="container">
         <div class="cta-banner glass">
           <div class="stack-column stack-column--lg">
-            <span class="eyebrow" data-i18n="funnelPage.ctaBanner.eyebrow">Pronto para Avançar?</span>
             <h2 class="section-title section-title--left gradient-text-section" data-i18n="funnelPage.ctaBanner.title">
               Tire sua demanda do papel com quem resolve ponta a ponta.
             </h2>
             <p class="section-subtitle section-subtitle--left" data-i18n="funnelPage.ctaBanner.subtitle">
               Envie seu diagnóstico pelo WhatsApp ou explore os 33 projetos completos do acervo Dula.One.
             </p>
-            <div class="hero-cta-row">
+            <div class="funnel-hero-links hero-cta-row">
               <a
                 href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Estou%20na%20p%C3%A1gina%20de%20entrada%20r%C3%A1pida%20e%20quero%20alinhar%20um%20projeto."
                 target="_blank"
@@ -601,7 +597,7 @@
               >
                 Enviar Diagnóstico no WhatsApp
               </a>
-              <a href="../projetos/" class="btn-secondary" data-projects-link data-i18n="funnelPage.ctaBanner.ctaSecondary">
+              <a href="../projetos/" class="funnel-text-action" data-projects-link data-i18n="funnelPage.ctaBanner.ctaSecondary">
                 Ver Portfólio Completo
               </a>
             </div>
@@ -744,7 +740,7 @@
     <div class="dialog-inner">
       <div class="dialog-header">
         <div class="stack-column stack-column--xs">
-          <span class="eyebrow" data-dialog-category>Categoria</span>
+          <span class="dialog-category" data-dialog-category>Categoria</span>
           <h2 id="case-dialog-title" class="case-title" data-dialog-title>Título do Projeto</h2>
           <p class="portfolio-card-client" data-dialog-client>Cliente / Contexto</p>
         </div>
@@ -759,7 +755,7 @@
       </div>
 
       <div>
-        <span class="impact-badge" data-dialog-metric>Indicador</span>
+        <span class="dialog-metric" data-dialog-metric>Indicador</span>
       </div>
 
       <div>
@@ -798,7 +794,7 @@
           href="https://dula.one/"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-secondary btn-compact"
+          class="dialog-external-link"
           data-dialog-external
           hidden
           data-i18n="dialog.ctaExternalDefault"

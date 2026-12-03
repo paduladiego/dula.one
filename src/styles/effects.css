@@ -161,20 +161,22 @@
 }
 
 /* =========================================================================
-   Camada espacial 2.5D viva em 2 estagios (Home e /projetos/)
+   Camada espacial 2.5D viva em 2 estagios (Home, /projetos/ e /comecar/)
    - Estagio 1: deriva GPU continua da imagem Hero + paralaxe `--space-mx/my`
    - Estagio 2: canvas fixo pos-load atras das secoes e vidros `.glass`
    ========================================================================= */
 @media (prefers-reduced-motion: no-preference) {
   body[data-page="home"] .hero-section,
-  body[data-page="projects"] .hero-section {
+  body[data-page="projects"] .hero-section,
+  body[data-page="funnel"] .hero-section {
     position: relative;
     overflow: clip;
     background-image: none;
   }
 
   body[data-page="home"] .hero-section::before,
-  body[data-page="projects"] .hero-section::before {
+  body[data-page="projects"] .hero-section::before,
+  body[data-page="funnel"] .hero-section::before {
     content: "";
     position: absolute;
     inset: -6%;
@@ -189,7 +191,8 @@
   }
 
   body[data-page="home"] .hero-section::after,
-  body[data-page="projects"] .hero-section::after {
+  body[data-page="projects"] .hero-section::after,
+  body[data-page="funnel"] .hero-section::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -206,11 +209,15 @@
 
 body[data-page="home"] .hero-section > .container,
 body[data-page="projects"] .hero-section > .container,
+body[data-page="funnel"] .hero-section > .container,
 body[data-page="home"] .page-section,
 body[data-page="projects"] .page-section,
+body[data-page="funnel"] .page-section,
 body[data-page="projects"] .projects-metrics-band,
+body[data-page="funnel"] .funnel-trust-band,
 body[data-page="home"] .site-footer,
-body[data-page="projects"] .site-footer {
+body[data-page="projects"] .site-footer,
+body[data-page="funnel"] .site-footer {
   position: relative;
   z-index: 2;
 }
@@ -330,7 +337,8 @@ body[data-page="projects"] .site-footer {
   .home-process-track::after,
   .home-process-step .home-process-orb,
   body[data-page="home"] .hero-section::before,
-  body[data-page="projects"] .hero-section::before {
+  body[data-page="projects"] .hero-section::before,
+  body[data-page="funnel"] .hero-section::before {
     animation: none !important;
   }
 
@@ -341,7 +349,9 @@ body[data-page="projects"] .site-footer {
   body[data-page="home"] .hero-section::before,
   body[data-page="home"] .hero-section::after,
   body[data-page="projects"] .hero-section::before,
-  body[data-page="projects"] .hero-section::after {
+  body[data-page="projects"] .hero-section::after,
+  body[data-page="funnel"] .hero-section::before,
+  body[data-page="funnel"] .hero-section::after {
     display: none !important;
   }
 

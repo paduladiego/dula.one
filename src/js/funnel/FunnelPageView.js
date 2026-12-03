@@ -194,7 +194,7 @@ export class FunnelPageView {
    */
   createProofCardElement(project) {
     const article = this.root.createElement('article');
-    article.className = 'portfolio-card glass glass-interactive';
+    article.className = 'portfolio-card funnel-proof-card';
     article.dataset.projectId = project.id;
 
     const header = this.root.createElement('div');
@@ -204,8 +204,8 @@ export class FunnelPageView {
     icon.className = 'portfolio-card-icon';
     icon.src = new URL(`../../${project.icon.replace(/^\.\//, '')}`, import.meta.url).href;
     icon.alt = '';
-    icon.width = 44;
-    icon.height = 44;
+    icon.width = 40;
+    icon.height = 40;
     icon.loading = 'lazy';
     icon.decoding = 'async';
 
@@ -247,7 +247,7 @@ export class FunnelPageView {
 
     const detailsBtn = this.root.createElement('button');
     detailsBtn.type = 'button';
-    detailsBtn.className = 'btn-secondary btn-compact';
+    detailsBtn.className = 'funnel-text-action';
     detailsBtn.textContent = this.i18nService.t('funnelPage.proofs.cardDetailsBtn') || 'Ver Ficha Técnica';
     detailsBtn.addEventListener('click', () => {
       this.dialogController?.openProjectModal(project, detailsBtn);
