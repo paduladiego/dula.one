@@ -184,6 +184,7 @@ test('Se 00_Dist existir, deve conter Home + /comecar/ + /projetos/ + 404 nos 3 
     const htaccessContent = await readFile(path.join(DIST_ROOT_DIR, ...htaccessRelPath.split('/')), 'utf8');
     for (const directive of [
       'Options -Indexes -ExecCGI',
+      'AddDefaultCharset UTF-8',
       'ErrorDocument 404 /404.html',
       'X-Content-Type-Options',
       'X-Frame-Options',
@@ -220,6 +221,11 @@ test('Se 00_Dist existir, deve conter Home + /comecar/ + /projetos/ + 404 nos 3 
       /\sstyle\s*=\s*["'][^"']*["']/i,
       `Atributo style inline proibido em 00_Dist/${htmlRelPath}`
     );
+    assert.equal(
+      htmlContent.includes('&amp;amp;'),
+      false,
+      `Duplo escape HTML (&amp;amp;) proibido em 00_Dist/${htmlRelPath}`
+    );
   }
 
   const distNotFoundHtml = await readFile(path.join(DIST_ROOT_DIR, '404.html'), 'utf8');
@@ -235,6 +241,10 @@ test('Se 00_Dist existir, deve conter Home + /comecar/ + /projetos/ + 404 nos 3 
     assert.ok(
       socialHtml.includes('https://dula.one/assets/brand/og-dula-one.jpg'),
       `Card og:image dedicado ausente em 00_Dist/${socialHtmlPath}`
+    );
+    assert.ok(
+      socialHtml.includes('property="og:image:secure_url"'),
+      `Tag og:image:secure_url ausente em 00_Dist/${socialHtmlPath}`
     );
     assert.ok(
       socialHtml.includes('property="og:image:width" content="1200"') ||

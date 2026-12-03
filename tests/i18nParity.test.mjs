@@ -297,6 +297,7 @@ test('Pre-renderizacao estatica e seletor PT | EN | ES devem entregar SEO/GEO e 
 
     const inlineStyles = rendered.match(/\sstyle\s*=\s*["'][^"']*["']/gi) ?? [];
     assert.equal(inlineStyles.length, 0, `Estilo inline encontrado no HTML pre-renderizado de ${locale}`);
+    assert.equal(rendered.includes('&amp;amp;'), false, `Duplo escape HTML detectado em /projetos/ (${locale})`);
     assert.doesNotMatch(
       rendered,
       /\bDula(?:\s+|%20)One\b/i,
@@ -477,6 +478,7 @@ test('Home pre-renderizada deve atender /, /en/ e /es/ com SEO/GEO completo e fu
 
     const inlineStyles = rendered.match(/\sstyle\s*=\s*["'][^"']*["']/gi) ?? [];
     assert.equal(inlineStyles.length, 0, `Estilo inline encontrado na Home pre-renderizada de ${locale}`);
+    assert.equal(rendered.includes('&amp;amp;'), false, `Duplo escape HTML detectado na Home (${locale})`);
     assert.doesNotMatch(
       rendered,
       /\bDula(?:\s+|%20)One\b/i,
@@ -702,6 +704,7 @@ test('Pagina Funil pre-renderizada deve atender /comecar/, /comecar/en/ e /comec
 
     const inlineStyles = rendered.match(/\sstyle\s*=\s*["'][^"']*["']/gi) ?? [];
     assert.equal(inlineStyles.length, 0, `Estilo inline encontrado no Funil pre-renderizado (${locale})`);
+    assert.equal(rendered.includes('&amp;amp;'), false, `Duplo escape HTML detectado no Funil (${locale})`);
     assert.doesNotMatch(rendered, /\bDula(?:\s+|%20)One\b/i);
     assert.ok(rendered.includes(newDreamsBadge), `Componente NewDreams ausente no Funil (${locale})`);
 

@@ -793,7 +793,7 @@ function applyLocalizedTagAttributes(
         const prefixLen = currentHref.startsWith('./projetos/')
           ? './projetos/'.length
           : '../projetos/'.length;
-        let suffix = currentHref.slice(prefixLen);
+        let suffix = currentHref.slice(prefixLen).replaceAll('&amp;', '&');
         if (safeLocale === 'en') {
           suffix = suffix.replace('?busca=dados', '?busca=data');
         } else if (safeLocale === 'es') {

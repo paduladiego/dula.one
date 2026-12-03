@@ -183,6 +183,7 @@ function buildHardenedHtaccessContent() {
   return [
     '# Dula.One - Hardening de Seguranca e Performance',
     'Options -Indexes -ExecCGI',
+    'AddDefaultCharset UTF-8',
     'DirectoryIndex index.html',
     'ErrorDocument 404 /404.html',
     '',
