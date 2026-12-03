@@ -617,7 +617,7 @@
    - Animacao discreta de entrada/saida com @starting-style e data-closing
    ========================================================================= */
 .case-dialog {
-  width: min(92vw, 860px);
+  width: min(calc(100vw - 3rem), 860px);
   max-height: min(90svh, 860px);
   margin: auto;
   padding: 0;
@@ -1023,7 +1023,7 @@
   left: 50%;
   bottom: max(1rem, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  width: min(calc(100% - 2rem), 960px);
+  width: min(calc(100% - 3.5rem), 960px);
   z-index: 980;
   padding: 1.15rem 1.4rem;
   display: flex;
