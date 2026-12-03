@@ -108,6 +108,9 @@
   min-width: 40px;
   min-height: 36px;
   padding: 0.25rem 0.55rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   border-radius: var(--radius-pill);
   font-family: var(--font-accent);
   font-size: 0.875rem;

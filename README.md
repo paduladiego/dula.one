@@ -1,6 +1,6 @@
 # Dula.One — Ecossistema Web Oficial (`https://dula.one` e `/projetos`)
 
-Repositório oficial do ecossistema estático de alta performance da **Dula.One**, integrando a **Home institucional (`https://dula.one/` em `/`, `/en/`, `/es/`)** e a vitrine de **Serviços Ofertados, Serviços Rápidos e Portfólio (`https://dula.one/projetos/` em `/projetos/`, `/projetos/en/`, `/projetos/es/`)** com zero dependências externas, arquitetura OOP modular em ES Modules e empacotamento enxuto para hospedagem.
+Repositório oficial do ecossistema estático de alta performance da **Dula.One**, integrando a **Home institucional (`https://dula.one/` em `/`, `/en/`, `/es/`)**, a **Página Funil de divulgação (`https://dula.one/comecar/` em `/comecar/`, `/comecar/en/`, `/comecar/es/`)** e a vitrine de **Serviços Ofertados, Serviços Rápidos e Portfólio (`https://dula.one/projetos/` em `/projetos/`, `/projetos/en/`, `/projetos/es/`)** com zero dependências externas, arquitetura OOP modular em ES Modules e empacotamento enxuto para hospedagem.
 
 > 📋 **Acompanhamento de Progresso (Comece por aqui):** Consulte [**`00_DevInfo/TASKS.md`**](./00_DevInfo/TASKS.md) para visualizar o Milestone ativo, as atividades em andamento e os critérios objetivos de conclusão.
 
@@ -22,10 +22,10 @@ Repositório oficial do ecossistema estático de alta performance da **Dula.One*
 ## Requisitos e Scripts Principais
 
 - **Runtime local para desenvolvimento e empacotamento:** Node.js `>= 22.0.0` (zero dependências externas de terceiros).
-- **Saída de publicação (gerada apenas sob autorização na Milestone 13):** `00_Dist/` contendo Home (`/`, `/en/`, `/es/`) e `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`) prontos para upload em `public_html/`.
+- **Saída de publicação (gerada apenas sob autorização na Milestone 14):** `00_Dist/` contendo Home (`/`, `/en/`, `/es/`), Página Funil (`/comecar/`, `/comecar/en/`, `/comecar/es/`) e `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`) prontos para upload em `public_html/`.
 - **Scripts definidos em `package.json`:**
-  - `npm run dev` — Servidor HTTP local pré-renderizando Home e `/projetos/` ao vivo nos 3 idiomas sem gerar `00_Dist/`.
+  - `npm run dev` — Servidor HTTP local pré-renderizando Home, Página Funil e `/projetos/` ao vivo nos 3 idiomas sem gerar `00_Dist/`.
   - `npm test` — Executa toda a suíte automatizada (`node:test`) validando consultas, NDA Zero-Leak, CWV, WCAG 2.2 AA, efeitos GPU, LGPD e paridade i18n.
   - `npm run sync-assets` — Copia os ativos visuais curados para `src/assets/`.
   - `npm run clean` — Limpa integralmente `00_Dist/`.
-  - `npm run build` — Limpa, copia seletivamente `src/`, pré-renderiza as 6 rotas estáticas, minifica HTML/CSS/JS/JSON/SVG e gera o `.htaccess` de segurança.
+  - `npm run build` — Limpa, copia seletivamente `src/`, pré-renderiza as 9 rotas estáticas, minifica HTML/CSS/JS/JSON/SVG e gera o `.htaccess` de segurança.

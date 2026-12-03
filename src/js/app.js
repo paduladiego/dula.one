@@ -21,6 +21,8 @@ import { HeaderController } from './navigation/HeaderController.js';
 import { CounterAnimator } from './effects/CounterAnimator.js';
 import { MotionEffectsController } from './effects/MotionEffectsController.js';
 import { CosmicBackdropCanvas } from './effects/CosmicBackdropCanvas.js';
+import { NotFoundSceneController } from './effects/NotFoundSceneController.js';
+import { FunnelPageView } from './funnel/FunnelPageView.js';
 import { QuickWinFunnelController } from './funnel/QuickWinFunnelController.js';
 import { ConsentManager } from './telemetry/ConsentManager.js';
 import { TelemetryService } from './telemetry/TelemetryService.js';
@@ -31,11 +33,16 @@ import { TelemetryService } from './telemetry/TelemetryService.js';
  * @returns {Promise<void>}
  */
 async function bootstrapApplication() {
+  HeaderController.prepositionLocaleScroll(document, window);
+
   const eventBus = new EventBus();
   const domSanitizer = new DomSanitizer();
 
   const resolvedLocale = I18nService.resolveLocaleFromPath(window.location.pathname);
-  const activeLocale = document.documentElement.getAttribute('lang') || resolvedLocale;
+  const activeLocale =
+    document.body?.dataset?.page === 'not-found'
+      ? resolvedLocale
+      : document.documentElement.getAttribute('lang') || resolvedLocale;
 
   const { dictionary, fallbackDictionary } = await I18nService.loadWithFallback(activeLocale);
 
@@ -80,6 +87,7 @@ async function bootstrapApplication() {
     i18nService,
     eventBus,
     root: document,
+    windowObj: window,
     locationObj: window.location,
   });
   headerController.init();
@@ -102,12 +110,24 @@ async function bootstrapApplication() {
     cosmicBackdrop.init();
   }
 
+  if (document.body?.dataset?.page === 'not-found') {
+    const notFoundScene = new NotFoundSceneController({
+      i18nService,
+      domSanitizer,
+      brandRepository,
+      root: document,
+      windowObj: window,
+    });
+    notFoundScene.init();
+  }
+
   const catalogGrid = document.querySelector('[data-portfolio-grid]');
   const dialogElement = document.getElementById('case-detail-dialog');
+  let dialogController = null;
   let portfolioView = null;
 
-  if (catalogGrid && dialogElement) {
-    const dialogController = new CaseDialogController({
+  if (dialogElement) {
+    dialogController = new CaseDialogController({
       dialogElement,
       domSanitizer,
       i18nService,
@@ -115,7 +135,9 @@ async function bootstrapApplication() {
       eventBus,
     });
     dialogController.init();
+  }
 
+  if (catalogGrid && dialogController) {
     portfolioView = new PortfolioCatalogView({
       portfolioRepository,
       queryService,
@@ -126,6 +148,20 @@ async function bootstrapApplication() {
       root: document,
     });
     portfolioView.init();
+  }
+
+  if (document.body?.dataset?.page === 'funnel') {
+    const funnelPageView = new FunnelPageView({
+      quickWinsRepository,
+      portfolioRepository,
+      i18nService,
+      domSanitizer,
+      dialogController,
+      eventBus,
+      root: document,
+      windowObj: window,
+    });
+    funnelPageView.init();
   }
 
   if (document.getElementById('diagnostico-rapido')) {
@@ -140,6 +176,8 @@ async function bootstrapApplication() {
     });
     funnelController.init();
   }
+
+  headerController.restoreScrollAfterLocaleSwitch();
 }
 
 document.addEventListener('DOMContentLoaded', () => {

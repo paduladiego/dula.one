@@ -16,9 +16,10 @@
 | **Milestone 8** | LGPD (`ConsentManager`) e Telemetria Não-Bloqueante (GA4 e Clarity) em Todo o Site | Done | `4 / 4` |
 | **Milestone 9** | Replicação da Home (`https://dula.one/`) 100% em `PT-BR` na Arquitetura Compartilhada | Done | `4 / 4` |
 | **Milestone 10** | Toque Final Unificado (Home + `/projetos/`): Animações GPU `reactbits.dev`, CWV e WCAG 2.2 AA | Done | `5 / 5` |
-| **Milestone 11** | Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR` | Pending | `0 / 2` |
-| **Milestone 12** | Guia Interno de Prospecção B2B e Campanha Comercial | Pending | `0 / 1` entrega técnica |
-| **Milestone 13** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | Pending | `0 / 3` |
+| **Milestone 11** | Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR` | Done | `2 / 2` |
+| **Milestone 12** | Expansão do Portfólio Público (Novos Projetos Autorizados & Links Oficiais em `PT`/`EN`/`ES`) | Done | `5 / 5` |
+| **Milestone 13** | Páginas Funil Dedicadas, Página 404 Interativa & Guia Interno B2B | In Progress | `3 / 4` entregas técnicas |
+| **Milestone 14** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | In Progress | `2 / 3` |
 
 ---
 
@@ -111,7 +112,7 @@
 - [x] **Issue 7.2 — Concluir o serviço de idiomas e o seletor visual `PT | EN | ES` no cabeçalho**
   - *Critério de pronto:* O seletor abre a rota equivalente no idioma escolhido conservando o parâmetro `foco` quando presente, atualizando idioma do documento, título da aba, metadados e mensagens de atendimento sem recarregamentos quebrados.
 - [x] **Issue 7.3 — Habilitar pré-renderização multi-idioma compartilhada no servidor local e no empacotador**
-  - *Critério de pronto:* O servidor de desenvolvimento e o empacotador usam o mesmo motor sobre os dicionários JSON para entregar `/projetos/`, `/projetos/en/` e `/projetos/es/`; com JavaScript desativado, o HTML inicial já exibe título, oferta e link de WhatsApp no idioma da rota (ou fallback `pt-BR`). A geração de `00_Dist/` continua bloqueada até autorização na Milestone 13.
+  - *Critério de pronto:* O servidor de desenvolvimento e o empacotador usam o mesmo motor sobre os dicionários JSON para entregar `/projetos/`, `/projetos/en/` e `/projetos/es/`; com JavaScript desativado, o HTML inicial já exibe título, oferta e link de WhatsApp no idioma da rota (ou fallback `pt-BR`). A geração de `00_Dist/` continua bloqueada até autorização na Milestone 14.
 - [x] **Issue 7.4 — Configurar SEO internacional (`hreflang`, `canonical`, Open Graph) e dados estruturados SEO/GEO**
   - *Critério de pronto:* Marcações canônicas, alternativas entre Português, Inglês e Espanhol e metadados estruturados JSON-LD localizados descrevendo organização, serviços, serviços rápidos, liderança e catálogo para buscadores tradicionais e motores de inteligência artificial.
 - [x] **Issue 7.5 — Estender sincronização cliente de links WhatsApp (`data-i18n-wa`), governança (`README.md`/`PLAN.md`) e validação de `00_Dist/` para 100% do ecossistema (`/` e `/projetos/`)**
@@ -162,30 +163,51 @@
 
 ## Milestone 11 — Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR`
 
-- [ ] **Issue 11.1 — Traduzir 100% da Home e sincronizar revisões finais em `en.json` e `es.json`**
+- [x] **Issue 11.1 — Traduzir 100% da Home e sincronizar revisões finais em `en.json` e `es.json`**
   - *Critério de pronto:* Com todas as telas, textos e ajustes finais congelados em `pt-BR.json`, os dicionários `en.json` e `es.json` recebem a tradução completa de 100% do site (Home + `/projetos/`) sem chaves pendentes nem fallback residual, mantendo NDA Zero-Leak, `Dula.One`, `NewDreams` bicolor e zero preços fixos.
-- [ ] **Issue 11.2 — Validar paridade 100%, pré-renderização estática e SEO/GEO completo nas 6 rotas**
+- [x] **Issue 11.2 — Validar paridade 100%, pré-renderização estática e SEO/GEO completo nas 6 rotas**
   - *Critério de pronto:* Teste automatizado aprovando paridade total entre `pt-BR.json`, `en.json` e `es.json` e confirmando títulos, metadados `hreflang`, `canonical`, Open Graph e JSON-LD localizados em `/`, `/en/`, `/es/`, `/projetos/`, `/projetos/en/` e `/projetos/es/` mesmo com JavaScript desativado.
 
 ---
 
-## Milestone 12 — Guia Interno de Prospecção B2B e Campanha Comercial
+## Milestone 12 — Expansão do Portfólio Público (Novos Projetos Autorizados & Links Oficiais em `PT`/`EN`/`ES`)
 
-- [ ] **Issue 12.1 — Preparar o guia interno de prospecção B2B**
-  - *Critério de pronto:* O guia em `00_DevInfo/` associa cada oferta rápida a um perfil de empresa, um sinal observável de necessidade, uma abordagem curta, a porta institucional via Home (`/`) e o link direto de campanha `/projetos/?foco=...` (exemplo para Página Express: comércio local que divulga pelo Instagram e precisa reunir serviços e pedidos de orçamento em um único endereço).
-
-### Meta comercial — pós-publicação (acompanhamento próprio)
-
-- [ ] **Issue 12.2 — Enviar 60 abordagens B2B, realizar 10 reuniões de diagnóstico e fechar 2 a 3 contratos de serviço rápido com entrada de 50% recebida à vista**
-  - *Critério de pronto:* O controle interno registra, por empresa, oferta, etapa e próximo contato, distinguindo abordagem enviada, reunião realizada, contrato assinado e entrada recebida. A campanha usa os links publicados e corre em paralelo, sem bloquear a Milestone 13.
+- [x] **Issue 12.1 — Incluir `NE.ON(E) PONG ARCADE` (`https://apps.dula.one/pong/`) no catálogo de projetos (`PT`/`EN`/`ES`)**
+  - *Critério de pronto:* Case cadastrado no `PortfolioRepository.js` com URL HTTPS oficial validada e ficha completa traduzida nos 3 dicionários (`pt-BR.json`, `en.json`, `es.json`) mantendo 100% de paridade.
+- [x] **Issue 12.2 — Incluir `WhatsLink.me` (`https://whatslink.me/`) no catálogo de projetos (`PT`/`EN`/`ES`)**
+  - *Critério de pronto:* Case cadastrado no `PortfolioRepository.js` com URL HTTPS oficial e ficha completa traduzida em `PT`, `EN` e `ES`, preservando NDA Zero-Leak e paridade integral.
+- [x] **Issue 12.3 — Incluir projeto `Kizuna 2026` (`https://see.newdreams.studio/app/kizuna2026/`) com `NewDreams` Studio™ (vídeos, modelos 3D e sistema de totens) no catálogo (`PT`/`EN`/`ES`)**
+  - *Critério de pronto:* Case cadastrado no `PortfolioRepository.js` destacando a frente *Systems + Arts* (criação de vídeos, modelos 3D e sistema interativo de totens) com link oficial `https://see.newdreams.studio/app/kizuna2026/`, grafia bicolor `NewDreams` e tradução completa nos 3 idiomas.
+- [x] **Issue 12.4 — Incluir `Fracta` (`https://apps.dula.one/fracta/`) no catálogo de projetos (`PT`/`EN`/`ES`)**
+  - *Critério de pronto:* Case cadastrado no `PortfolioRepository.js` com URL HTTPS oficial e ficha técnica completa nos 3 idiomas (`pt-BR`, `en`, `es`) sem quebrar paridade nem orçamento de peso.
+- [x] **Issue 12.5 — Revisar e consolidar links externos dos projetos já listados (`Oranges Marketing`, `iinoc’ia`, `Studio Alta Vista`, `NewDreams` Studio™), contadores do catálogo e testes automatizados**
+  - *Critério de pronto:* URLs externas confirmadas com o titular (incluindo definição do link oficial de `Oranges Marketing` entre `somosoranges.com.br` e o endereço de homologação), contadores iniciais/dinâmicos de categorias sincronizados em `src/index.html` e suíte `npm test` 100% aprovada.
 
 ---
 
-## Milestone 13 — Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/`
+## Milestone 13 — Páginas Funil Dedicadas, Página 404 Interativa & Guia Interno B2B
 
-- [ ] **Issue 13.1 — Consolidar e validar a suíte completa de testes automatizados (Home + `/projetos/` nos 3 idiomas)**
-  - *Critério de pronto:* Todos os testes automatizados aprovados cobrindo consultas OOP, bloqueio NDA e ocultação nominal de empregadores, paridade 100% em três idiomas, fallback, modo funil, LGPD, ausência de estilos inline, piso tipográfico e integridade de links.
-- [ ] **Issue 13.2 — Homologar todas as 6 rotas e fluxos interativos em navegador nas 5 resoluções**
-  - *Critério de pronto:* Verificação completa em desktop, tablet e celular na Home (`/`, `/en/`, `/es/`), em `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`), nos links de campanha `?foco=...`, no diagnóstico de WhatsApp e no banner LGPD, sem erros de console, falhas de rede ou estouro horizontal.
-- [ ] **Issue 13.3 — Gerar o pacote final `00_Dist/` somente após comando explícito do usuário**
-  - *Critério de pronto:* Execução autorizada gerando as versões estáticas otimizadas da Home e de `/projetos/` em Português, Inglês e Espanhol com regras de segurança prontas para publicação na hospedagem.
+- [x] **Issue 13.1 — Arquitetar e construir as Páginas Funil dedicadas (*Single-CTA*) para divulgação e campanhas (`PT-BR First`)**
+  - *Critério de pronto:* Páginas funil enxutas e focadas em conversão direta (sem distrações de navegação) compartilhando tokens `.glass`, escala tipográfica ergonômica, micro-interações GPU, consentimento LGPD e telemetria GA4/Clarity, destacando a oferta da campanha (`?foco=...`), provas sociais autorizadas e o Diagnóstico Rápido em 3 Cliques logo nas primeiras dobras.
+- [x] **Issue 13.2 — Integrar rotas de Página Funil ao pré-renderizador estático (`PT`/`EN`/`ES`), traduções 100% em paridade, `devServer.mjs`, `build.mjs` e testes automatizados**
+  - *Critério de pronto:* Todas as rotas das páginas funil pré-renderizadas em `PT`, `EN` e `ES` com `hreflang`, `canonical`, Open Graph, JSON-LD, zero CSS inline, fallback `pt-BR` e cobertura na suíte automatizada (`npm test`), mantendo `00_Dist/` bloqueado até a Milestone 14.
+- [x] **Issue 13.3 — Substituir o vídeo legado de 404 por Página 404 Interativa em Canvas 2D + CSS GPU (`PT`/`EN`/`ES` e `.htaccess`)**
+  - *Critério de pronto:* Nova `src/404.html` com campo gravitacional de partículas formando o `404` interativo ao mouse/toque, detecção automática de idioma pela rota acessada (`PT`, `EN` ou `ES`), suporte integral a `prefers-reduced-motion: reduce`, atalhos de recuperação (`/`, `/projetos/`, `/comecar/` e WhatsApp), `ErrorDocument 404 /404.html` no `.htaccess` e cobertura completa em `npm test`.
+- [ ] **Issue 13.4 — Preparar o guia interno de prospecção B2B (`00_DevInfo/B2B-OUTREACH-FUNNEL.md`)**
+  - *Critério de pronto:* Guia interno em `00_DevInfo/` associando cada oferta rápida a um perfil de empresa (ICP), sinais observáveis públicos, abordagens curtas (WhatsApp/LinkedIn/E-mail), porta institucional via Home (`/`), páginas funil (`/comecar/?foco=...`) e catálogo (`/projetos/?foco=...`).
+
+### Meta comercial — pós-publicação (acompanhamento próprio)
+
+- [ ] **Issue 13.5 — Enviar 60 abordagens B2B, realizar 10 reuniões de diagnóstico e fechar 2 a 3 contratos de serviço rápido com entrada de 50% recebida à vista**
+  - *Critério de pronto:* Controle interno registrando empresa, oferta, etapa e próximo contato (abordagem enviada, reunião realizada, contrato assinado e entrada recebida). A campanha usa os links publicados e corre em paralelo, sem bloquear a Milestone 14.
+
+---
+
+## Milestone 14 — Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/`
+
+- [x] **Issue 14.1 — Consolidar e validar a suíte completa de testes automatizados (Home + `/projetos/` + Páginas Funil nos 3 idiomas)**
+  - *Critério de pronto:* Todos os testes automatizados aprovados cobrindo consultas OOP, bloqueio NDA e ocultação nominal de empregadores, paridade 100% em três idiomas, fallback, páginas funil, modo `?foco=`, LGPD, ausência de estilos inline, piso tipográfico e integridade de links.
+- [ ] **Issue 14.2 — Homologar todas as rotas e fluxos interativos em navegador nas 5 resoluções**
+  - *Critério de pronto:* Verificação completa em desktop, tablet e celular na Home (`/`, `/en/`, `/es/`), em `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`), nas Páginas Funil de divulgação, nos links `?foco=...`, no diagnóstico de WhatsApp e no banner LGPD, sem erros de console, falhas de rede ou estouro horizontal.
+- [x] **Issue 14.3 — Gerar o pacote final `00_Dist/` somente após comando explícito do usuário**
+  - *Critério de pronto:* Execução autorizada gerando as versões estáticas otimizadas da Home, de `/projetos/` e das Páginas Funil em Português, Inglês e Espanhol com regras de segurança prontas para publicação na hospedagem.

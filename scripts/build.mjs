@@ -18,15 +18,19 @@ import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
 import {
   SUPPORTED_LOCALES,
   loadAllDictionaries,
+  prerenderFunnelHtml,
   prerenderHomeHtml,
+  prerenderNotFoundHtml,
   prerenderProjectsHtml,
 } from './lib/i18nPrerender.mjs';
+import { buildRobotsTxt, buildSitemapXml } from './lib/seoFilesGenerator.mjs';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SOURCE_DIR = path.join(PROJECT_ROOT, 'src');
 const DIST_ROOT_DIR = path.join(PROJECT_ROOT, '00_Dist');
 const DIST_TARGET_DIR = path.join(DIST_ROOT_DIR, 'projetos');
+const DIST_FUNNEL_DIR = path.join(DIST_ROOT_DIR, 'comecar');
 
 const FORBIDDEN_FILE_PATTERNS = [
   /^\.env/i,
@@ -177,9 +181,10 @@ function minifySvgContent(svgSource) {
  */
 function buildHardenedHtaccessContent() {
   return [
-    '# Dula.One - Hardening de Seguranca e Performance (/projetos)',
+    '# Dula.One - Hardening de Seguranca e Performance',
     'Options -Indexes -ExecCGI',
     'DirectoryIndex index.html',
+    'ErrorDocument 404 /404.html',
     '',
     '<FilesMatch "\\.(php|phtml|phar|cgi|pl|py|sh|env|sql|sqlite|md|log)$">',
     '  Require all denied',
@@ -198,8 +203,13 @@ function buildHardenedHtaccessContent() {
     '  ExpiresByType text/css "access plus 1 month"',
     '  ExpiresByType application/javascript "access plus 1 month"',
     '  ExpiresByType image/webp "access plus 1 year"',
+    '  ExpiresByType image/jpeg "access plus 1 year"',
     '  ExpiresByType image/avif "access plus 1 year"',
     '  ExpiresByType image/svg+xml "access plus 1 year"',
+    '</IfModule>',
+    '',
+    '<IfModule mod_deflate.c>',
+    '  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml image/svg+xml',
     '</IfModule>',
     '',
   ].join('\n');
@@ -224,7 +234,10 @@ async function copyAndOptimizeDirectory(currentSourceDir, currentTargetDir) {
     }
     if (
       currentSourceDir === SOURCE_DIR &&
-      (entry.name === 'index.html' || entry.name === 'home.html')
+      (entry.name === 'index.html' ||
+        entry.name === 'home.html' ||
+        entry.name === 'funnel.html' ||
+        entry.name === '404.html')
     ) {
       continue;
     }
@@ -321,17 +334,21 @@ async function runBuildPipeline() {
     return;
   }
 
-  const [homeFiles, projectFiles] = await Promise.all([
+  const [homeFiles, funnelFiles, projectFiles] = await Promise.all([
     copyAndOptimizeDirectory(SOURCE_DIR, DIST_ROOT_DIR),
+    copyAndOptimizeDirectory(SOURCE_DIR, DIST_FUNNEL_DIR),
     copyAndOptimizeDirectory(SOURCE_DIR, DIST_TARGET_DIR),
   ]);
 
-  // Gera as rotas estaticas pre-renderizadas da Home (`/`, `/en/`, `/es/`) e Projetos (`/projetos/`, `/projetos/en/`, `/projetos/es/`)
-  const [homeTemplateHtml, projectsTemplateHtml, dictionaries] = await Promise.all([
-    readFile(path.join(SOURCE_DIR, 'home.html'), 'utf8'),
-    readFile(path.join(SOURCE_DIR, 'index.html'), 'utf8'),
-    loadAllDictionaries(PROJECT_ROOT),
-  ]);
+  // Gera as rotas estaticas pre-renderizadas da Home (`/`, `/en/`, `/es/`), Funil (`/comecar/`, `/comecar/en/`, `/comecar/es/`), Projetos (`/projetos/`, `/projetos/en/`, `/projetos/es/`) e `/404.html`
+  const [homeTemplateHtml, funnelTemplateHtml, projectsTemplateHtml, notFoundTemplateHtml, dictionaries] =
+    await Promise.all([
+      readFile(path.join(SOURCE_DIR, 'home.html'), 'utf8'),
+      readFile(path.join(SOURCE_DIR, 'funnel.html'), 'utf8'),
+      readFile(path.join(SOURCE_DIR, 'index.html'), 'utf8'),
+      readFile(path.join(SOURCE_DIR, '404.html'), 'utf8'),
+      loadAllDictionaries(PROJECT_ROOT),
+    ]);
   const brandRepository = new BrandRepository();
   const quickWinsRepository = new QuickWinsRepository();
   const servicesRepository = new ServicesRepository();
@@ -351,6 +368,19 @@ async function runBuildPipeline() {
     await writeFile(path.join(homeOutDir, 'index.html'), minifyHtmlContent(renderedHome), 'utf8');
     prerenderedPages += 1;
 
+    const renderedFunnel = prerenderFunnelHtml({
+      templateHtml: funnelTemplateHtml,
+      locale,
+      dictionary: dictionaries[locale],
+      fallbackDictionary: dictionaries['pt-BR'],
+      brandRepository,
+      quickWinsRepository,
+    });
+    const funnelOutDir = locale === 'pt-BR' ? DIST_FUNNEL_DIR : path.join(DIST_FUNNEL_DIR, locale);
+    await mkdir(funnelOutDir, { recursive: true });
+    await writeFile(path.join(funnelOutDir, 'index.html'), minifyHtmlContent(renderedFunnel), 'utf8');
+    prerenderedPages += 1;
+
     const renderedProjects = prerenderProjectsHtml({
       templateHtml: projectsTemplateHtml,
       locale,
@@ -367,14 +397,29 @@ async function runBuildPipeline() {
     prerenderedPages += 1;
   }
 
+  const renderedNotFound = prerenderNotFoundHtml({
+    templateHtml: notFoundTemplateHtml,
+    locale: 'pt-BR',
+    dictionary: dictionaries['pt-BR'],
+    fallbackDictionary: dictionaries['pt-BR'],
+    brandRepository,
+  });
+  await writeFile(path.join(DIST_ROOT_DIR, '404.html'), minifyHtmlContent(renderedNotFound), 'utf8');
+  prerenderedPages += 1;
+
   const htaccessContent = buildHardenedHtaccessContent();
+  const robotsTxtContent = buildRobotsTxt();
+  const sitemapXmlContent = buildSitemapXml();
   await Promise.all([
     writeFile(path.join(DIST_ROOT_DIR, '.htaccess'), htaccessContent, 'utf8'),
+    writeFile(path.join(DIST_FUNNEL_DIR, '.htaccess'), htaccessContent, 'utf8'),
     writeFile(path.join(DIST_TARGET_DIR, '.htaccess'), htaccessContent, 'utf8'),
+    writeFile(path.join(DIST_ROOT_DIR, 'robots.txt'), robotsTxtContent, 'utf8'),
+    writeFile(path.join(DIST_ROOT_DIR, 'sitemap.xml'), sitemapXmlContent, 'utf8'),
   ]);
 
   console.log(
-    `[build] Pacote pronto em 00_Dist (${homeFiles + projectFiles} arquivos estaticos + ${prerenderedPages} rotas i18n pre-renderizadas + .htaccess de seguranca).`
+    `[build] Pacote pronto em 00_Dist (${homeFiles + funnelFiles + projectFiles} arquivos estaticos + ${prerenderedPages} rotas i18n pre-renderizadas + robots.txt + sitemap.xml + .htaccess de seguranca).`
   );
 }
 

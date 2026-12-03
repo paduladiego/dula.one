@@ -198,9 +198,12 @@ export class CaseDialogController {
           this.i18nService.t('dialog.ctaExternalDefault') ||
           'Acessar Projeto Online ↗';
         externalLinkNode.hidden = false;
+        externalLinkNode.removeAttribute('aria-hidden');
       } else {
         externalLinkNode.removeAttribute('href');
+        externalLinkNode.textContent = '';
         externalLinkNode.hidden = true;
+        externalLinkNode.setAttribute('aria-hidden', 'true');
       }
     }
 

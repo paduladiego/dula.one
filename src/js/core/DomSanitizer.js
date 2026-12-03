@@ -10,7 +10,7 @@ const NEWDREAMS_EXACT_REGEX = /(NewDreams)/g;
 
 /**
  * Divide um texto bruto em segmentos distinguindo ocorrencias exatas de `NewDreams`
- * (preservando dominios em caixa baixa como `newdreams.studio` e `newdreams.xyz`).
+ * (preservando dominios em caixa baixa como `newdreams.studio`).
  *
  * @param {string | null | undefined} rawText Texto bruto de entrada.
  * @returns {Array<{ type: 'brand-newdreams' | 'text', value: string }>} Lista ordenada de tokens.

@@ -2,7 +2,7 @@
  * Repositorio estrutural de categorias, projetos realizados, metodo e stack da `Dula.One`.
  *
  * Responsabilidade: centralizar exclusivamente identificadores neutros de idioma,
- * classificacoes, flags de destaque, icones e URLs externas HTTPS dos 29 projetos
+ * classificacoes, flags de destaque, icones e URLs externas HTTPS dos projetos
  * sanitizados (NDA Zero-Leak e ocultacao nominal de empregadores previos),
  * compondo os campos textuais a partir do `I18nService`.
  */
@@ -106,6 +106,20 @@ const PORTFOLIO_PROJECTS_DATA = Object.freeze([
     isFeatured: false,
     icon: './assets/icons/ico-code-400.webp',
     externalUrl: null,
+  },
+  {
+    id: 'whatslink-me-generator',
+    category: 'systems-rpa',
+    isFeatured: false,
+    icon: './assets/icons/ico-phone-400.webp',
+    externalUrl: 'https://whatslink.me/',
+  },
+  {
+    id: 'fracta-media-processor',
+    category: 'systems-rpa',
+    isFeatured: false,
+    icon: './assets/icons/ico-autmo-400.webp',
+    externalUrl: 'https://apps.dula.one/fracta/',
   },
   {
     id: 'newdreams-studio-web',
@@ -226,6 +240,20 @@ const PORTFOLIO_PROJECTS_DATA = Object.freeze([
     icon: './assets/icons/ico-champion.webp',
     externalUrl: 'https://desire.earth',
   },
+  {
+    id: 'neone-pong-arcade',
+    category: '3d-ai-lab',
+    isFeatured: false,
+    icon: './assets/icons/ico-chip-400.webp',
+    externalUrl: 'https://apps.dula.one/pong/',
+  },
+  {
+    id: 'kizuna-2026-newdreams',
+    category: '3d-ai-lab',
+    isFeatured: false,
+    icon: './assets/icons/ico-cube-400.webp',
+    externalUrl: 'https://see.newdreams.studio/app/kizuna2026/',
+  },
 ]);
 
 const METHOD_STEPS_DATA = Object.freeze([
@@ -273,7 +301,7 @@ export class PortfolioRepository {
   }
 
   /**
-   * Retorna os metadados estruturais neutros dos 29 projetos do catalogo.
+   * Retorna os metadados estruturais neutros dos projetos do catalogo.
    *
    * @returns {typeof PORTFOLIO_PROJECTS_DATA} Lista congelada de projetos.
    */

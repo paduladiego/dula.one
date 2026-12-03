@@ -1,0 +1,205 @@
+/**
+ * Estilos dedicados da página 404 interativa (`src/404.html`).
+ *
+ * Responsabilidade: dar protagonismo máximo ao campo gravitacional `404` na dobra superior
+ * e ancorar o card de recuperação como uma barra horizontal compacta na base, preservando
+ * enquadramento rigoroso de `100svh` no desktop, piso de `0.875rem` e zero `transition: all`.
+ */
+
+.notfound-section {
+  min-height: 100svh;
+  height: 100svh;
+  max-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--header-height) + 0.5rem);
+  padding-bottom: 1.15rem;
+}
+
+.notfound-container {
+  height: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.notfound-canvas-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.notfound-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.notfound-fallback-code {
+  display: none;
+  font-family: var(--font-accent);
+  font-size: clamp(5.5rem, 18vw, 12.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-purple) 55%, var(--color-magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.notfound-canvas-wrap.is-reduced-motion .notfound-canvas {
+  display: none;
+}
+
+.notfound-canvas-wrap.is-reduced-motion .notfound-fallback-code {
+  display: inline-block;
+}
+
+.notfound-card {
+  width: 100%;
+  flex-shrink: 0;
+  padding: clamp(0.9rem, 1.5vw, 1.25rem) clamp(1.1rem, 2vw, 1.65rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.notfound-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  width: 100%;
+}
+
+.notfound-telemetry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-cyan-32t);
+  background: rgba(12, 11, 32, 0.72);
+  font-family: var(--font-accent);
+  font-size: 0.875rem;
+  color: var(--color-cyan);
+  max-width: 100%;
+}
+
+.notfound-telemetry code {
+  font-family: var(--font-accent);
+  font-size: 0.875rem;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+.notfound-hint {
+  margin: 0 0 0 auto;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--color-cyan);
+}
+
+.notfound-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  width: 100%;
+}
+
+.notfound-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.notfound-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.15rem;
+}
+
+@media (min-width: 960px) {
+  .notfound-actions {
+    flex-wrap: nowrap;
+  }
+
+  .notfound-actions .btn-primary,
+  .notfound-actions .btn-secondary {
+    flex: 1 1 0;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 959px) {
+  .notfound-section {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    min-height: 100svh;
+  }
+
+  .notfound-canvas-wrap {
+    height: clamp(220px, 40svh, 340px);
+    flex: 0 0 auto;
+  }
+
+  .notfound-hint {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .notfound-section {
+    padding-top: calc(var(--header-height) + 0.75rem);
+    padding-bottom: 1.25rem;
+  }
+
+  .notfound-actions .btn-primary,
+  .notfound-actions .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notfound-canvas {
+    display: none;
+  }
+
+  .notfound-fallback-code {
+    display: inline-block;
+  }
+
+  .notfound-hint {
+    display: none;
+  }
+}

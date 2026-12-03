@@ -122,5 +122,13 @@ test('Catalogo deve conter o case industrial anonimizado e os projetos publicos 
 
   assert.equal(byId.get('somos-oranges-web')?.externalUrl, 'https://somosoranges.com.br');
   assert.equal(byId.get('iinoc-ia-portal')?.externalUrl, 'https://iinoc.com');
+  assert.equal(byId.get('studio-alta-vista')?.externalUrl, 'https://studioaltavista.com.br');
   assert.equal(byId.get('newdreams-studio-web')?.externalUrl, 'https://newdreams.studio');
+  assert.equal(byId.get('neone-pong-arcade')?.externalUrl, 'https://apps.dula.one/pong/');
+  assert.equal(byId.get('whatslink-me-generator')?.externalUrl, 'https://whatslink.me/');
+  assert.equal(byId.get('fracta-media-processor')?.externalUrl, 'https://apps.dula.one/fracta/');
+  assert.equal(
+    byId.get('kizuna-2026-newdreams')?.externalUrl,
+    'https://see.newdreams.studio/app/kizuna2026/'
+  );
 });

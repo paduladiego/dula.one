@@ -17,9 +17,12 @@ import { ServicesRepository } from '../src/js/data/ServicesRepository.js';
 import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
 import {
   loadAllDictionaries,
+  prerenderFunnelHtml,
   prerenderHomeHtml,
+  prerenderNotFoundHtml,
   prerenderProjectsHtml,
 } from './lib/i18nPrerender.mjs';
+import { buildRobotsTxt, buildSitemapXml } from './lib/seoFilesGenerator.mjs';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
@@ -56,7 +59,23 @@ function resolveRequestTarget(rawUrl) {
   const pathname = decodeURIComponent(parsed.pathname);
   const querySuffix = parsed.search || '';
 
-  if (pathname === '/en' || pathname === '/es' || pathname === '/projetos' || pathname === '/projetos/en' || pathname === '/projetos/es') {
+  if (pathname === '/robots.txt') {
+    return { seoAsset: 'robots' };
+  }
+  if (pathname === '/sitemap.xml') {
+    return { seoAsset: 'sitemap' };
+  }
+
+  if (
+    pathname === '/en' ||
+    pathname === '/es' ||
+    pathname === '/comecar' ||
+    pathname === '/comecar/en' ||
+    pathname === '/comecar/es' ||
+    pathname === '/projetos' ||
+    pathname === '/projetos/en' ||
+    pathname === '/projetos/es'
+  ) {
     return { redirectTo: `${pathname}/${querySuffix}` };
   }
 
@@ -70,6 +89,16 @@ function resolveRequestTarget(rawUrl) {
     return { pageKind: 'home', localeHtml: 'es' };
   }
 
+  if (pathname === '/comecar/' || pathname === '/comecar/index.html') {
+    return { pageKind: 'funnel', localeHtml: 'pt-BR' };
+  }
+  if (pathname === '/comecar/en/' || pathname === '/comecar/en/index.html') {
+    return { pageKind: 'funnel', localeHtml: 'en' };
+  }
+  if (pathname === '/comecar/es/' || pathname === '/comecar/es/index.html') {
+    return { pageKind: 'funnel', localeHtml: 'es' };
+  }
+
   if (pathname === '/projetos/' || pathname === '/projetos/index.html') {
     return { pageKind: 'projects', localeHtml: 'pt-BR' };
   }
@@ -81,7 +110,14 @@ function resolveRequestTarget(rawUrl) {
   }
 
   let relativeSubpath = '';
-  if (pathname.startsWith('/projetos/')) {
+  if (pathname.startsWith('/comecar/')) {
+    relativeSubpath = pathname.slice('/comecar/'.length);
+    if (relativeSubpath.startsWith('en/')) {
+      relativeSubpath = relativeSubpath.slice('en/'.length);
+    } else if (relativeSubpath.startsWith('es/')) {
+      relativeSubpath = relativeSubpath.slice('es/'.length);
+    }
+  } else if (pathname.startsWith('/projetos/')) {
     relativeSubpath = pathname.slice('/projetos/'.length);
     if (relativeSubpath.startsWith('en/')) {
       relativeSubpath = relativeSubpath.slice('en/'.length);
@@ -117,8 +153,25 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (resolved.seoAsset) {
+      const isSitemap = resolved.seoAsset === 'sitemap';
+      const payload = isSitemap ? buildSitemapXml() : buildRobotsTxt();
+      res.writeHead(200, {
+        'Content-Type': isSitemap ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8',
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+        'X-Content-Type-Options': 'nosniff',
+      });
+      res.end(payload, 'utf8');
+      return;
+    }
+
     if (resolved.localeHtml) {
-      const templateName = resolved.pageKind === 'home' ? 'home.html' : 'index.html';
+      const templateName =
+        resolved.pageKind === 'home'
+          ? 'home.html'
+          : resolved.pageKind === 'funnel'
+            ? 'funnel.html'
+            : 'index.html';
       const [templateHtml, dictionaries] = await Promise.all([
         readFile(path.join(SOURCE_DIR, templateName), 'utf8'),
         loadAllDictionaries(PROJECT_ROOT),
@@ -133,16 +186,25 @@ const server = http.createServer(async (req, res) => {
               fallbackDictionary: dictionaries['pt-BR'],
               brandRepository,
             })
-          : prerenderProjectsHtml({
-              templateHtml,
-              locale: resolved.localeHtml,
-              dictionary: dictionaries[resolved.localeHtml],
-              fallbackDictionary: dictionaries['pt-BR'],
-              brandRepository,
-              servicesRepository,
-              portfolioRepository,
-              quickWinsRepository,
-            });
+          : resolved.pageKind === 'funnel'
+            ? prerenderFunnelHtml({
+                templateHtml,
+                locale: resolved.localeHtml,
+                dictionary: dictionaries[resolved.localeHtml],
+                fallbackDictionary: dictionaries['pt-BR'],
+                brandRepository,
+                quickWinsRepository,
+              })
+            : prerenderProjectsHtml({
+                templateHtml,
+                locale: resolved.localeHtml,
+                dictionary: dictionaries[resolved.localeHtml],
+                fallbackDictionary: dictionaries['pt-BR'],
+                brandRepository,
+                servicesRepository,
+                portfolioRepository,
+                quickWinsRepository,
+              });
 
       res.writeHead(200, {
         'Content-Type': 'text/html; charset=utf-8',
@@ -154,15 +216,13 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (!resolved.filePath) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not found');
+      await sendInteractiveNotFound(req.url || '/', res);
       return;
     }
 
     const fileInfo = await stat(resolved.filePath);
     if (!fileInfo.isFile()) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not found');
+      await sendInteractiveNotFound(req.url || '/', res);
       return;
     }
 
@@ -175,16 +235,69 @@ const server = http.createServer(async (req, res) => {
     });
     res.end(payload);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not found');
+    await sendInteractiveNotFound(req.url || '/', res);
   }
 });
 
+/**
+ * Entrega a pagina 404 interativa (`src/404.html`) com status HTTP 404 para rotas inexistentes,
+ * detectando automaticamente o idioma (`pt-BR`, `en`, `es`) pelo caminho requisitado.
+ *
+ * @param {string} rawUrl URL requisitada.
+ * @param {import('node:http').ServerResponse} res Resposta HTTP.
+ * @returns {Promise<void>}
+ */
+async function sendInteractiveNotFound(rawUrl, res) {
+  try {
+    const parsed = new URL(rawUrl || '/', `http://127.0.0.1:${PORT}`);
+    const pathname = decodeURIComponent(parsed.pathname).toLowerCase();
+    const ext = path.extname(pathname);
+
+    if (ext && ext !== '.html' && ext !== '.htm') {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
+      return;
+    }
+
+    const locale = pathname.includes('/en/')
+      ? 'en'
+      : pathname.includes('/es/')
+        ? 'es'
+        : 'pt-BR';
+
+    const [templateHtml, dictionaries] = await Promise.all([
+      readFile(path.join(SOURCE_DIR, '404.html'), 'utf8'),
+      loadAllDictionaries(PROJECT_ROOT),
+    ]);
+
+    const rendered404 = prerenderNotFoundHtml({
+      templateHtml,
+      locale,
+      dictionary: dictionaries[locale],
+      fallbackDictionary: dictionaries['pt-BR'],
+      brandRepository,
+    });
+
+    res.writeHead(404, {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    res.end(rendered404, 'utf8');
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+  }
+}
+
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`[dev-server] Home PT-BR: http://127.0.0.1:${PORT}/`);
-  console.log(`[dev-server] Home EN:    http://127.0.0.1:${PORT}/en/`);
-  console.log(`[dev-server] Home ES:    http://127.0.0.1:${PORT}/es/`);
-  console.log(`[dev-server] Proj PT-BR: http://127.0.0.1:${PORT}/projetos/`);
-  console.log(`[dev-server] Proj EN:    http://127.0.0.1:${PORT}/projetos/en/`);
-  console.log(`[dev-server] Proj ES:    http://127.0.0.1:${PORT}/projetos/es/`);
+  console.log(`[dev-server] Home PT-BR:  http://127.0.0.1:${PORT}/`);
+  console.log(`[dev-server] Home EN:     http://127.0.0.1:${PORT}/en/`);
+  console.log(`[dev-server] Home ES:     http://127.0.0.1:${PORT}/es/`);
+  console.log(`[dev-server] Funil PT-BR: http://127.0.0.1:${PORT}/comecar/`);
+  console.log(`[dev-server] Funil EN:    http://127.0.0.1:${PORT}/comecar/en/`);
+  console.log(`[dev-server] Funil ES:    http://127.0.0.1:${PORT}/comecar/es/`);
+  console.log(`[dev-server] Proj PT-BR:  http://127.0.0.1:${PORT}/projetos/`);
+  console.log(`[dev-server] Proj EN:     http://127.0.0.1:${PORT}/projetos/en/`);
+  console.log(`[dev-server] Proj ES:     http://127.0.0.1:${PORT}/projetos/es/`);
 });

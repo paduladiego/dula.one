@@ -9,6 +9,11 @@
   box-sizing: border-box;
 }
 
+/* Garante que o atributo nativo [hidden] nunca seja anulado por classes display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: 16px;
   font-synthesis-weight: none;

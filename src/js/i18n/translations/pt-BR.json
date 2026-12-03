@@ -469,6 +469,38 @@
       "results": "Agilidade no atendimento comercial, redução de retrabalho na conferência de pedidos e autonomia operacional para a equipe.",
       "tags": ["Pedido Fácil", "Painel Admin", "Sistema Web", "UX Comercial"]
     },
+    "whatslink-me-generator": {
+      "title": "WhatsLink.me — Gerador de Links Diretos para WhatsApp",
+      "clientOrContext": "Dula.One · Produto Web Utilitário",
+      "year": "Produção",
+      "impactMetric": "Zero Cadastro · 100% Web",
+      "impactHighlight": "Geração instantânea de links wa.me formatados e codificados sem falhas",
+      "summary": "Ferramenta web estática desenvolvida pela Dula.One em HTML, CSS e JavaScript puro (ES6) para simplificar a criação de links diretos personalizados para WhatsApp (wa.me).",
+      "challenge": "Eliminar erros manuais de formatação de código de país, DDD e codificação de texto (urlencode) que quebram links comerciais em campanhas, bios e atendimentos.",
+      "solutionSteps": [
+        "Implementação de motor client-side leve em JavaScript ES6 puro com higienização automática de telefone e codificação segura de mensagens.",
+        "Interface objetiva e responsiva focada em produtividade imediata no navegador, sem cadastro nem rastreamento intrusivo."
+      ],
+      "results": "Utilitário público rápido e confiável para empreendedores e times comerciais criarem links de contato em segundos.",
+      "tags": ["HTML5 / CSS3", "JavaScript ES6", "WhatsApp wa.me", "Produto Digital", "UX Utilitário"],
+      "externalLabel": "Acessar whatslink.me"
+    },
+    "fracta-media-processor": {
+      "title": "Fracta — Processamento em Massa de Mídias 100% Offline",
+      "clientOrContext": "Dula.One · Software Desktop Multiplataforma",
+      "year": "2026",
+      "impactMetric": "100% Offline · Privacidade Local",
+      "impactHighlight": "Manipulação em lote de imagens e vídeos com FFmpeg embutido sem upload à nuvem",
+      "summary": "Aplicação desktop multiplataforma da Dula.One desenvolvida em Python com FFmpeg embutido para conversão, otimização e processamento em massa de imagens e vídeos localmente.",
+      "challenge": "Oferecer velocidade e controle profissional sobre grandes lotes de mídia sem depender de serviços online pagos, limites de envio ou exposição de arquivos em servidores de terceiros.",
+      "solutionSteps": [
+        "Arquitetura desktop em Python com interface gráfica (Tkinter) e processamento assíncrono em threads para manter a interface fluida em lotes extensos.",
+        "Integração de FFmpeg embutido com empacotamento multiplataforma (Windows, Linux e macOS) sob modelo gratuito para uso pessoal e licença comercial ética."
+      ],
+      "results": "Software proprietário publicado em apps.dula.one/fracta/ com foco em privacidade total, produtividade em lote e independência de nuvem.",
+      "tags": ["Python", "FFmpeg", "Tkinter", "Threads Assíncronas", "Desktop Multiplataforma"],
+      "externalLabel": "Conhecer Fracta"
+    },
     "newdreams-studio-web": {
       "title": "NewDreams Studio™ — Website & Experiência Imersiva",
       "clientOrContext": "NewDreams Studio™ (newdreams.studio)",
@@ -725,6 +757,38 @@
       "results": "Obras publicadas comercialmente com reconhecimento nacional de crítica e comunidade leitora.",
       "tags": ["Gestão Editorial", "Coordenação Criativa", "Publicação Amazon", "Prêmio Argos"],
       "externalLabel": "Conhecer Obras"
+    },
+    "neone-pong-arcade": {
+      "title": "NE.ON(E) PONG ARCADE — Experiência Web Interativa",
+      "clientOrContext": "Dula.One Lab · Web Game & Gamificação",
+      "year": "2026",
+      "impactMetric": "60 FPS · Web Nativo",
+      "impactHighlight": "Experiência arcade retrô-neon jogável direto no navegador sem instalação",
+      "summary": "Releitura interativa do clássico Pong com identidade visual neon da Dula.One, desenvolvida para navegador com controles responsivos e física em tempo real.",
+      "challenge": "Demonstrar a capacidade de engenharia front-end, fluidez gráfica e direção visual da Dula.One em uma experiência lúdica leve, acessível instantaneamente via web.",
+      "solutionSteps": [
+        "Implementação de loop de jogo em tempo real em HTML5/JavaScript nativo com física responsiva e renderização fluida.",
+        "Direção visual inspirada na estética cyber-neon da Dula.One, combinando alto contraste, feedback visual imediato e carregamento instantâneo."
+      ],
+      "results": "Vitrine prática e interativa de gamificação web e engenharia criativa publicada diretamente em apps.dula.one/pong/.",
+      "tags": ["HTML5", "JavaScript", "Web Game", "Gamificação", "UI Neon"],
+      "externalLabel": "Jogar Online"
+    },
+    "kizuna-2026-newdreams": {
+      "title": "Kizuna 2026 — Vídeos, Modelos 3D & Sistema de Totens",
+      "clientOrContext": "Aliança Systems + Arts · Dula.One & NewDreams Studio™",
+      "year": "2026",
+      "impactMetric": "3D + Vídeo + Totem Web",
+      "impactHighlight": "Integração de ativos 3D, produção audiovisual e aplicação interativa para totens",
+      "summary": "Projeto multidisciplinar desenvolvido em parceria com a NewDreams Studio™ unindo criação de vídeos, modelagem 3D e sistema web interativo voltado a totens.",
+      "challenge": "Conectar direção de arte, ativos tridimensionais, narrativa em vídeo e uma interface web estável preparada para exibição e interação contínua em totens.",
+      "solutionSteps": [
+        "Produção integrada de modelos 3D e peças audiovisuais alinhadas à identidade visual do projeto Kizuna 2026 junto à NewDreams Studio™.",
+        "Desenvolvimento e publicação do sistema web interativo para totens com operação fluida em tela dedicada."
+      ],
+      "results": "Entrega ponta a ponta do ecossistema Systems + Arts combinando arte 3D, audiovisual e engenharia web em produção.",
+      "tags": ["NewDreams Studio", "Modelagem 3D", "Produção de Vídeo", "Sistema de Totens", "Systems + Arts"],
+      "externalLabel": "Abrir App Kizuna 2026"
     }
   },
   "method": {
@@ -970,7 +1034,8 @@
       "alliance": {
         "eyebrow": "Aliança Criativa & Tecnológica · Systems + Arts",
         "textPrefix": "Quando o projeto exige direção visual, 3D e branding de estúdio junto à engenharia de software, operamos em aliança com ",
-        "textSuffix": " (newdreams.studio / newdreams.xyz).",
+        "textSuffix": ".",
+        "brandAria": "Visitar NewDreams Studio™ (abre em nova aba)",
         "ctaCatalog": "Explorar Catálogo de Serviços",
         "ctaQuickWins": "Orçamento Rápido (3 Cliques)"
       }
@@ -1093,5 +1158,136 @@
       "homePageName": "Dula.One — Engenharia, Tecnologia, Processos e Design em Sinergia",
       "organizationDescription": "Consultoria em Engenharia de Produção, Desenvolvimento Web, Automação RPA, UX/UI e PMO conduzida por Diego A. Padula."
     }
+  },
+  "funnelPage": {
+    "meta": {
+      "title": "Comece seu Projeto Rápido em 3 Cliques | Dula.One",
+      "description": "Diagnóstico direto sem burocracia para Página Express, Painel Administrativo, Automação RPA ou Saneamento de Cadastros. Veja provas reais e abra no WhatsApp.",
+      "ogTitle": "Diagnóstico Direto de Serviços Rápidos | Dula.One",
+      "ogDescription": "Escolha sua necessidade, veja entregas reais equivalentes e receba proposta sob medida pelo WhatsApp da Dula.One."
+    },
+    "header": {
+      "homeAria": "Dula.One — Voltar para a página inicial",
+      "ctaDiagnostic": "Montar Diagnóstico",
+      "ctaPortfolio": "Portfólio Completo"
+    },
+    "hero": {
+      "switcherAria": "Selecionar foco do serviço rápido",
+      "deliverablesHeading": "O que entra nesta entrega",
+      "noFixedPriceNote": "Escopo fechado, prazo curto e investimento sob medida definido na proposta após o diagnóstico rápido.",
+      "ctaProofs": "Ver Provas & Cases Reais",
+      "ctaPortfolioSecondary": "Explorar Catálogo Completo",
+      "statusAria": "Resumo de entregas relacionadas à oferta selecionada"
+    },
+    "trust": {
+      "regionAria": "Garantias e credenciais de entrega rápida da Dula.One",
+      "items": {
+        "experience": {
+          "value": "+22 anos",
+          "label": "Experiência em engenharia, software e operações"
+        },
+        "speed": {
+          "value": "3 cliques",
+          "label": "Para enviar seu diagnóstico estruturado ao especialista"
+        },
+        "scope": {
+          "value": "Escopo Fechado",
+          "label": "Proposta clara sem surpresas nem burocracia"
+        },
+        "ownership": {
+          "value": "100% Seu",
+          "label": "Domínio, código e operação sob seu controle"
+        }
+      }
+    },
+    "proofs": {
+      "eyebrow": "Provas Reais desta Frente",
+      "title": "Entregas Reais Relacionadas",
+      "subtitle": "Confira projetos em produção equivalentes ao foco escolhido e abra a ficha técnica completa antes de conversar.",
+      "cardDetailsBtn": "Ver Ficha Técnica",
+      "cardVisitDefault": "Visitar ↗",
+      "allianceNotePrefix": "Projetos que também exigem direção visual 3D e branding contam com apoio criativo de ",
+      "allianceNoteSuffix": ".",
+      "allianceBrandAria": "Visitar NewDreams Studio™ (abre em nova aba)"
+    },
+    "steps": {
+      "eyebrow": "Da Escolha ao Ar sem Atrito",
+      "title": "Como Funciona na Prática",
+      "subtitle": "Três etapas enxutas para transformar sua demanda pontual em solução ativa no menor prazo possível.",
+      "items": {
+        "diagnose": {
+          "number": "01",
+          "title": "Diagnóstico em 3 Cliques",
+          "description": "Você seleciona a frente ideal, indica a urgência e inicia a conversa já com o contexto estruturado no WhatsApp.",
+          "alt": "Ícone da etapa 01 Diagnóstico em 3 Cliques"
+        },
+        "scope": {
+          "number": "02",
+          "title": "Recorte & Proposta Clara",
+          "description": "Alinhamos exatamente o que entra no primeiro ciclo, prazo fechado e cronograma de entrega sem inflar o escopo.",
+          "alt": "Ícone da etapa 02 Recorte e Proposta Clara"
+        },
+        "deliver": {
+          "number": "03",
+          "title": "Execução & Go-Live",
+          "description": "Construímos, validamos com você e colocamos em operação pronta para gerar resultado e ser expandida depois.",
+          "alt": "Ícone da etapa 03 Execução e Go-Live"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "Dúvidas Frequentes",
+      "title": "Perguntas Diretas antes do Contato",
+      "subtitle": "Respostas objetivas sobre prazos, proposta, propriedade e próximos passos.",
+      "items": {
+        "timeline": {
+          "question": "Quanto tempo leva para colocar uma entrega rápida no ar?",
+          "answer": "Trabalhamos em recortes enxutos de implantação rápida: após o alinhamento inicial no diagnóstico, enviamos proposta com prazo fechado por escrito conforme a complexidade da sua necessidade."
+        },
+        "pricing": {
+          "question": "Por que os valores não ficam tabelados na página?",
+          "answer": "Cada operação tem volume de páginas, integrações ou cadastros distinto. Ao diagnosticar o cenário em três cliques, garantimos uma proposta justa pelo que você realmente precisa — sem pagar por recursos ociosos."
+        },
+        "materials": {
+          "question": "O que preciso ter pronto antes de chamar no WhatsApp?",
+          "answer": "Apenas a sua necessidade principal e o momento do negócio. Textos, links, referências visuais ou planilhas de exemplo são organizados juntos logo após o primeiro contato."
+        },
+        "ownership": {
+          "question": "Depois da entrega, tudo fica no meu domínio e sob meu controle?",
+          "answer": "Sim. Sites, painéis administrativos, automações e bases saneadas são entregues no ambiente, domínio ou repositório acordado com documentação objetiva de uso."
+        }
+      }
+    },
+    "ctaBanner": {
+      "eyebrow": "Pronto para Avançar?",
+      "title": "Tire sua demanda do papel com quem resolve ponta a ponta.",
+      "subtitle": "Envie seu diagnóstico pelo WhatsApp ou explore os 33 projetos completos do acervo Dula.One.",
+      "ctaPrimary": "Enviar Diagnóstico no WhatsApp",
+      "ctaSecondary": "Ver Portfólio Completo",
+      "waMessage": "Dula, Ajudae! Estou na página de entrada rápida e quero alinhar um projeto."
+    },
+    "seo": {
+      "pageName": "Comece seu Projeto Rápido — Dula.One",
+      "serviceName": "Diagnóstico & Serviços Rápidos Dula.One"
+    }
+  },
+  "notFound": {
+    "meta": {
+      "title": "404 — Sinal Fora de Órbita | Dula.One",
+      "description": "Esta página não foi encontrada em dula.one. Retorne para a Home, explore os projetos realizados ou inicie seu diagnóstico rápido em 3 cliques."
+    },
+    "langGroupAria": "Selecionar idioma da página 404",
+    "homeAria": "Dula.One — Voltar para a página inicial",
+    "eyebrow": "404 · Sinal Fora de Órbita",
+    "title": "Esta coordenada não foi encontrada.",
+    "telemetryPrefix": "> rota:",
+    "telemetryStatus": "status: 404",
+    "subtitle": "O endereço acessado pode ter mudado de rota ou não existe mais. Escolha um dos atalhos abaixo para continuar sua jornada na Dula.One.",
+    "interactiveHint": "Mova o cursor ou toque sobre o 404 para interagir com o campo gravitacional.",
+    "ctaHome": "Voltar para a Home",
+    "ctaProjects": "Ver Portfólio & Cases",
+    "ctaFunnel": "Diagnóstico em 3 Cliques",
+    "ctaWhatsApp": "Falar no WhatsApp",
+    "waMessage": "Dula, Ajudae! Acessei um link quebrado em dula.one e gostaria de falar com a equipe."
   }
 }

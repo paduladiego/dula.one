@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050617" />
+  <meta name="robots" content="noindex, follow" />
+
+  <title>404 — Sinal Fora de Órbita | Dula.One</title>
+  <meta
+    name="description"
+    content="Esta página não foi encontrada em dula.one. Retorne para a Home, explore os projetos realizados ou inicie seu diagnóstico rápido em 3 cliques."
+  />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dula.svg" />
+
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Orbitron:wght@600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href="/styles/notfound.css" />
+  <link rel="stylesheet" href="/styles/effects.css" />
+</head>
+<body data-page="not-found">
+  <a class="skip-link" href="#conteudo-principal" data-i18n="header.skipLink">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-bar glass">
+        <a
+          href="/"
+          class="brand-link"
+          data-notfound-home
+          aria-label="Dula.One — Voltar para a página inicial"
+          data-i18n-aria-label="notFound.homeAria"
+        >
+          <img
+            src="/assets/brand/logo-dula-one.svg"
+            alt="Dula.One"
+            data-i18n-alt="header.brandAlt"
+            class="brand-logo"
+            width="156"
+            height="43"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </a>
+
+        <nav
+          id="primary-navigation"
+          class="primary-nav"
+          aria-label="Navegação principal"
+          data-i18n-aria-label="home.header.navAria"
+        >
+          <a href="/" class="nav-link" data-notfound-home data-i18n="home.header.nav.home">Home</a>
+          <a href="/projetos/" class="nav-link" data-notfound-projects data-i18n="home.header.nav.projects">Projetos</a>
+          <a href="/projetos/#servicos-rapidos" class="nav-link" data-notfound-projects data-notfound-hash="#servicos-rapidos" data-i18n="footer.nav.quickWins">Serviços Rápidos</a>
+          <a href="/comecar/" class="btn-primary btn-compact nav-cta-mobile" data-notfound-funnel data-i18n="notFound.ctaFunnel">
+            Diagnóstico em 3 Cliques
+          </a>
+        </nav>
+
+        <div class="header-actions">
+          <div
+            class="lang-switcher"
+            role="group"
+            aria-label="Selecionar idioma da página 404"
+            data-i18n-aria-label="notFound.langGroupAria"
+          >
+            <button type="button" class="lang-switcher-link" data-notfound-lang="pt-BR" aria-current="true">PT</button>
+            <button type="button" class="lang-switcher-link" data-notfound-lang="en">EN</button>
+            <button type="button" class="lang-switcher-link" data-notfound-lang="es">ES</button>
+          </div>
+
+          <a href="/comecar/" class="btn-primary btn-compact header-cta-desktop" data-notfound-funnel data-i18n="notFound.ctaFunnel">
+            Diagnóstico em 3 Cliques
+          </a>
+
+          <button
+            type="button"
+            class="nav-toggle"
+            data-nav-toggle
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+            aria-label="Abrir ou fechar menu de navegação"
+            data-i18n-aria-label="header.menuToggleAria"
+          >
+            <svg class="nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <section class="notfound-section" aria-labelledby="notfound-heading">
+      <div class="container notfound-container">
+        <div class="notfound-canvas-wrap" data-notfound-stage>
+          <canvas class="notfound-canvas" data-notfound-canvas aria-hidden="true"></canvas>
+          <span class="notfound-fallback-code" aria-hidden="true">404</span>
+        </div>
+
+        <div class="notfound-card glass glass-interactive">
+          <div class="notfound-meta-row">
+            <span class="eyebrow" data-i18n="notFound.eyebrow">404 · Sinal Fora de Órbita</span>
+
+            <p class="notfound-telemetry">
+              <span data-i18n="notFound.telemetryPrefix">&gt; rota:</span>
+              <code data-notfound-path>/404</code>
+              <span>·</span>
+              <span data-i18n="notFound.telemetryStatus">status: 404</span>
+            </p>
+
+            <p class="notfound-hint" data-i18n="notFound.interactiveHint">
+              Mova o cursor ou toque sobre o 404 para interagir com o campo gravitacional.
+            </p>
+          </div>
+
+          <div class="notfound-copy-row">
+            <h1 id="notfound-heading" class="notfound-title gradient-text-hero" data-i18n="notFound.title">
+              Esta coordenada não foi encontrada.
+            </h1>
+
+            <p class="notfound-subtitle" data-i18n="notFound.subtitle">
+              O endereço acessado pode ter mudado de rota ou não existe mais. Escolha um dos atalhos abaixo para continuar sua jornada na Dula.One.
+            </p>
+          </div>
+
+          <div class="notfound-actions">
+            <a href="/" class="btn-primary btn-compact" data-notfound-home data-i18n="notFound.ctaHome">
+              Voltar para a Home
+            </a>
+            <a href="/projetos/" class="btn-secondary btn-compact" data-notfound-projects data-i18n="notFound.ctaProjects">
+              Ver Portfólio &amp; Cases
+            </a>
+            <a href="/comecar/" class="btn-secondary btn-compact" data-notfound-funnel data-i18n="notFound.ctaFunnel">
+              Diagnóstico em 3 Cliques
+            </a>
+            <a
+              href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Acessei%20um%20link%20quebrado%20em%20dula.one%20e%20gostaria%20de%20falar%20com%20a%20equipe."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary btn-compact"
+              data-i18n="notFound.ctaWhatsApp"
+              data-i18n-wa="notFound.waMessage"
+            >
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside
+    id="lgpd-consent-bar"
+    class="consent-bar glass"
+    role="region"
+    aria-label="Preferências de privacidade e cookies"
+    data-i18n-aria-label="consent.regionAria"
+    hidden
+  >
+    <p class="consent-bar-text" data-i18n="consent.text">
+      Utilizamos métricas analíticas essenciais para mensurar desempenho de carregamento e idiomas da página conforme a LGPD.
+      Você pode aceitar ou manter apenas o funcionamento essencial a qualquer momento.
+    </p>
+    <div class="consent-bar-actions">
+      <button type="button" class="btn-secondary btn-compact" data-consent-deny data-i18n="consent.denyBtn">
+        Apenas essenciais
+      </button>
+      <button type="button" class="btn-primary btn-compact" data-consent-accept data-i18n="consent.acceptBtn">
+        Aceitar métricas
+      </button>
+    </div>
+  </aside>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

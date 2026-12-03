@@ -17,8 +17,8 @@ const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
-test('Home e /projetos/ devem declarar width, height, decoding e preload critico para LCP e CLS zero', async () => {
-  for (const fileName of ['home.html', 'index.html']) {
+test('Home, Funil e /projetos/ devem declarar width, height, decoding e preload critico para LCP e CLS zero', async () => {
+  for (const fileName of ['home.html', 'funnel.html', 'index.html']) {
     const html = await readFile(path.join(SRC_DIR, fileName), 'utf8');
 
     assert.ok(

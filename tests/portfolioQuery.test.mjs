@@ -10,11 +10,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EventBus, APP_EVENTS } from '../src/js/core/EventBus.js';
+import { DomSanitizer } from '../src/js/core/DomSanitizer.js';
 import { BrandRepository } from '../src/js/data/BrandRepository.js';
 import { QuickWinsRepository } from '../src/js/data/QuickWinsRepository.js';
 import { ServicesRepository } from '../src/js/data/ServicesRepository.js';
 import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
 import { I18nService } from '../src/js/i18n/I18nService.js';
+import { CaseDialogController } from '../src/js/portfolio/CaseDialogController.js';
 import { PortfolioQueryService } from '../src/js/portfolio/PortfolioQueryService.js';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
@@ -136,5 +138,148 @@ test('EventBus, QuickWinsRepository e I18nService devem operar de forma determin
         `Projeto relacionado ${relatedId} inexistente no catalogo`
       );
     }
+  }
+});
+
+test('CaseDialogController deve ocultar link externo residual quando projeto nao possui URL e ativos removidos nao devem existir no HTML/CSS', async () => {
+  const [baseCss, componentsCss, homeHtml, indexHtml] = await Promise.all([
+    readFile(path.join(PROJECT_ROOT, 'src', 'styles', 'base.css'), 'utf8'),
+    readFile(path.join(PROJECT_ROOT, 'src', 'styles', 'components.css'), 'utf8'),
+    readFile(path.join(PROJECT_ROOT, 'src', 'home.html'), 'utf8'),
+    readFile(path.join(PROJECT_ROOT, 'src', 'index.html'), 'utf8'),
+  ]);
+
+  assert.match(baseCss, /\[hidden\]\s*\{\s*display:\s*none\s*!important;/);
+  for (const [label, content] of [
+    ['src/styles/components.css', componentsCss],
+    ['src/home.html', homeHtml],
+    ['src/index.html', indexHtml],
+  ]) {
+    assert.equal(content.includes('d-space.webp'), false, `Emblema d-space.webp ainda referenciado em ${label}`);
+    assert.equal(content.includes('bg-lines-400.webp'), false, `Ornamento bg-lines-400.webp ainda referenciado em ${label}`);
+  }
+
+  const counts = queryService.computeCategoryCounts(localizedProjects);
+  for (const catId of ['industrial', 'systems-rpa', 'web-ux', '3d-ai-lab']) {
+    const match = indexHtml.match(
+      new RegExp(`<button[^>]*data-quick-category="${catId}"[^>]*>[\\s\\S]*?<span[^>]*data-quick-count[^>]*>(\\d+)\\s+entregas?<\\/span>`)
+    );
+    assert.ok(match, `Contador inicial da categoria ${catId} ausente em src/index.html`);
+    assert.equal(
+      Number(match[1]),
+      counts[catId],
+      `Contador estatico de ${catId} em src/index.html divergente do catalogo`
+    );
+  }
+
+  class MockElement {
+    constructor(tagName, ownerDocument) {
+      this.tagName = tagName;
+      this.ownerDocument = ownerDocument;
+      this.attributes = new Map();
+      this.children = [];
+      this.className = '';
+      this.textContent = '';
+      this.hidden = false;
+      this.open = false;
+      this.scrollTop = 0;
+    }
+
+    setAttribute(name, value) {
+      this.attributes.set(name, String(value));
+    }
+
+    getAttribute(name) {
+      return this.attributes.get(name) ?? null;
+    }
+
+    removeAttribute(name) {
+      this.attributes.delete(name);
+    }
+
+    hasAttribute(name) {
+      return this.attributes.has(name);
+    }
+
+    set href(value) {
+      this.setAttribute('href', value);
+    }
+
+    get href() {
+      return this.getAttribute('href') || '';
+    }
+
+    appendChild(node) {
+      this.children.push(node);
+      return node;
+    }
+
+    append(...nodes) {
+      this.children.push(...nodes);
+    }
+
+    replaceChildren(...nodes) {
+      this.children = [...nodes];
+    }
+
+    showModal() {
+      this.open = true;
+    }
+  }
+
+  const mockDoc = {
+    activeElement: null,
+    createElement: (tag) => new MockElement(tag, mockDoc),
+    createTextNode: (text) => ({ nodeType: 3, textContent: String(text) }),
+  };
+
+  const slotNodes = new Map([
+    ['[data-dialog-category]', new MockElement('span', mockDoc)],
+    ['[data-dialog-title]', new MockElement('h2', mockDoc)],
+    ['[data-dialog-client]', new MockElement('p', mockDoc)],
+    ['[data-dialog-metric]', new MockElement('span', mockDoc)],
+    ['[data-dialog-challenge]', new MockElement('p', mockDoc)],
+    ['[data-dialog-steps]', new MockElement('ul', mockDoc)],
+    ['[data-dialog-results]', new MockElement('p', mockDoc)],
+    ['[data-dialog-tags]', new MockElement('div', mockDoc)],
+    ['[data-dialog-external]', new MockElement('a', mockDoc)],
+    ['[data-dialog-whatsapp]', new MockElement('a', mockDoc)],
+  ]);
+
+  const dialogMock = new MockElement('dialog', mockDoc);
+  dialogMock.querySelector = (selector) => slotNodes.get(selector) ?? null;
+
+  const previousHTMLElement = globalThis.HTMLElement;
+  const previousDocument = globalThis.document;
+  globalThis.HTMLElement = MockElement;
+  globalThis.document = mockDoc;
+
+  try {
+    const controller = new CaseDialogController({
+      dialogElement: dialogMock,
+      domSanitizer: new DomSanitizer(),
+      i18nService,
+      brandRepository,
+    });
+
+    const mvpProject = queryService.findProjectById(localizedProjects, 'mvp-it-corporate');
+    const aiProject = queryService.findProjectById(localizedProjects, 'ia-audiovisual-pipelines');
+    assert.ok(mvpProject && aiProject);
+
+    controller.openProjectModal(mvpProject);
+    const externalLink = slotNodes.get('[data-dialog-external]');
+    assert.equal(externalLink.hidden, false);
+    assert.equal(externalLink.href, 'https://mvpit.com.br/');
+    assert.equal(externalLink.textContent, 'Visitar mvpit.com.br');
+    assert.equal(externalLink.getAttribute('aria-hidden'), null);
+
+    controller.openProjectModal(aiProject);
+    assert.equal(externalLink.hidden, true);
+    assert.equal(externalLink.hasAttribute('href'), false);
+    assert.equal(externalLink.textContent, '');
+    assert.equal(externalLink.getAttribute('aria-hidden'), 'true');
+  } finally {
+    globalThis.HTMLElement = previousHTMLElement;
+    globalThis.document = previousDocument;
   }
 });

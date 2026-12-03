@@ -20,24 +20,46 @@ const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
-test('Folha effects.css deve estar vinculada na Home e em /projetos/ sem transition: all e com guard reduced-motion', async () => {
-  const [effectsCss, homeHtml, indexHtml] = await Promise.all([
+test('Folha effects.css deve estar vinculada na Home, no Funil, na 404 e em /projetos/ sem transition: all e com guard reduced-motion', async () => {
+  const [effectsCss, funnelCss, notFoundCss, homeHtml, funnelHtml, notFoundHtml, indexHtml] = await Promise.all([
     readFile(path.join(SRC_DIR, 'styles', 'effects.css'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'styles', 'funnel.css'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'styles', 'notfound.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'home.html'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'funnel.html'), 'utf8'),
+    readFile(path.join(SRC_DIR, '404.html'), 'utf8'),
     readFile(path.join(SRC_DIR, 'index.html'), 'utf8'),
   ]);
 
   assert.ok(homeHtml.includes('href="./styles/effects.css"'), 'src/home.html deve carregar ./styles/effects.css');
+  assert.ok(funnelHtml.includes('href="./styles/effects.css"'), 'src/funnel.html deve carregar ./styles/effects.css');
+  assert.ok(notFoundHtml.includes('href="/styles/effects.css"'), 'src/404.html deve carregar /styles/effects.css');
   assert.ok(indexHtml.includes('href="./styles/effects.css"'), 'src/index.html deve carregar ./styles/effects.css');
 
+  const effectsWithoutComments = effectsCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const funnelWithoutComments = funnelCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const notFoundWithoutComments = notFoundCss.replace(/\/\*[\s\S]*?\*\//g, '');
+
   assert.doesNotMatch(
-    effectsCss,
+    effectsWithoutComments,
     /transition\s*:\s*all\b/i,
     'src/styles/effects.css nao deve usar transition: all'
   );
+  assert.doesNotMatch(
+    funnelWithoutComments,
+    /transition\s*:\s*all\b/i,
+    'src/styles/funnel.css nao deve usar transition: all'
+  );
+  assert.doesNotMatch(
+    notFoundWithoutComments,
+    /transition\s*:\s*all\b/i,
+    'src/styles/notfound.css nao deve usar transition: all'
+  );
   assert.ok(
-    effectsCss.includes('prefers-reduced-motion: reduce'),
-    'src/styles/effects.css deve respeitar prefers-reduced-motion: reduce'
+    effectsCss.includes('prefers-reduced-motion: reduce') &&
+      funnelCss.includes('prefers-reduced-motion: reduce') &&
+      notFoundCss.includes('prefers-reduced-motion: reduce'),
+    'src/styles/effects.css, funnel.css e notfound.css devem respeitar prefers-reduced-motion: reduce'
   );
   assert.ok(
     effectsCss.includes('.home-process-track::after'),
@@ -57,10 +79,20 @@ test('Controladores OOP de efeitos nao devem usar innerHTML e devem respeitar pr
   for (const relPath of [
     path.join('src', 'js', 'effects', 'MotionEffectsController.js'),
     path.join('src', 'js', 'effects', 'CosmicBackdropCanvas.js'),
+    path.join('src', 'js', 'effects', 'NotFoundSceneController.js'),
   ]) {
     const source = await readFile(path.join(PROJECT_ROOT, relPath), 'utf8');
     assert.doesNotMatch(source, /\.innerHTML\s*=/, `Uso proibido de innerHTML em ${relPath}`);
   }
+
+  const notFoundSource = await readFile(
+    path.join(PROJECT_ROOT, 'src', 'js', 'effects', 'NotFoundSceneController.js'),
+    'utf8'
+  );
+  assert.ok(
+    notFoundSource.includes('prefers-reduced-motion: reduce'),
+    'NotFoundSceneController deve respeitar prefers-reduced-motion: reduce'
+  );
 
   const motionSource = await readFile(
     path.join(PROJECT_ROOT, 'src', 'js', 'effects', 'MotionEffectsController.js'),

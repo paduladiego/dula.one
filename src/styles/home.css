@@ -254,6 +254,24 @@ body[data-page="home"] .section-subtitle {
   color: var(--color-text-muted);
 }
 
+.home-alliance-brand-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-cyan-44t);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease, filter 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-alliance-brand-link:hover {
+    text-decoration-color: var(--color-magenta);
+    filter: brightness(1.1);
+  }
+}
+
 .home-alliance-actions {
   display: flex;
   flex-wrap: wrap;

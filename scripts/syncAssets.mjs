@@ -1,10 +1,10 @@
 /**
  * Sincronizador deterministico de ativos visuais para `src/assets/`.
  *
- * Responsabilidade: copiar seletivamente apenas os SVGs e WebPs otimizados
- * utilizados em producao a partir do acervo bruto em `00_DevInfo/Assets/`,
- * padronizando nomes em `kebab-case` (US-EN) e evitando que arquivos editaveis
- * pesados (.cdr, .zip, .png brutos) entrem na arvore de codigo-fonte.
+ * Responsabilidade: copiar seletivamente apenas os SVGs, WebPs e JPG social
+ * (`og-dula-one.jpg`) otimizados utilizados em producao a partir do acervo bruto
+ * em `00_DevInfo/Assets/`, padronizando nomes em `kebab-case` (US-EN) e evitando
+ * que arquivos editaveis pesados (.cdr, .zip, .png brutos) entrem na arvore de codigo-fonte.
  */
 
 import { copyFile, mkdir, rm, stat } from 'node:fs/promises';
@@ -20,16 +20,15 @@ const TARGET_ASSETS_ROOT = path.join(PROJECT_ROOT, 'src', 'assets');
  * Manifesto imutavel de mapeamento entre origem em `00_DevInfo/Assets/` e destino em `src/assets/`.
  */
 const CURATED_ASSET_MANIFEST = Object.freeze([
-  // Identidade de marca (SVGs vetoriais)
+  // Identidade de marca (SVGs vetoriais + card social Open Graph)
   { source: 'Logos/svg/Logo-Dula-One3-negative.svg', target: 'brand/logo-dula-one.svg' },
   { source: 'Logos/svg/Logo-Dula-One.svg', target: 'brand/logo-dula-one-mono.svg' },
   { source: 'Logos/svg/Logo-RD-D-3.svg', target: 'brand/favicon-dula.svg' },
+  { source: 'Logos/og-dula-one.jpg', target: 'brand/og-dula-one.jpg' },
 
-  // Fundos espaciais e ornamentos (.webp oficiais do WordPress)
+  // Fundos espaciais oficiais do WordPress
   { source: 'assets/img/bg-hero-d.webp', target: 'backgrounds/bg-hero-d.webp' },
   { source: 'assets/img/bg-loop.webp', target: 'backgrounds/bg-loop.webp' },
-  { source: 'assets/img/bg_Lines_400.webp', target: 'backgrounds/bg-lines-400.webp' },
-  { source: 'assets/img/D-space.webp', target: 'backgrounds/d-space.webp' },
 
   // Icones dos 6 pilares de servicos
   { source: 'assets/img/ico-consult.webp', target: 'icons/ico-consult.webp' },

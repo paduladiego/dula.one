@@ -150,15 +150,19 @@ export class TelemetryService {
   }
 
   /**
-   * Identifica se o contexto ativo pertence a Home (`home`) ou a `/projetos/` (`projects`).
+   * Identifica se o contexto ativo pertence a Home (`home`), pagina funil (`funnel`), `not-found` ou `/projetos/` (`projects`).
    *
-   * @returns {'home' | 'projects'} Classificacao normalizada da pagina ativa.
+   * @returns {'home' | 'funnel' | 'not-found' | 'projects'} Classificacao normalizada da pagina ativa.
    */
   resolvePageKind() {
-    if (this.documentObj?.body?.dataset?.page === 'home') {
-      return 'home';
+    const pageType = this.documentObj?.body?.dataset?.page;
+    if (pageType === 'home' || pageType === 'funnel' || pageType === 'not-found') {
+      return pageType;
     }
     const pathname = String(this.windowObj?.location?.pathname || '/projetos/');
+    if (/^\/comecar(?:\/|$)/i.test(pathname)) {
+      return 'funnel';
+    }
     if (/^\/(?:(?:en|es)\/)?(?:index\.html)?$/i.test(pathname)) {
       return 'home';
     }

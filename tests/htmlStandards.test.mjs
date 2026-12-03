@@ -48,8 +48,8 @@ async function collectFilesByExtensions(baseDir, allowedExtensions) {
   return collected;
 }
 
-test('Documentos src/index.html e src/home.html devem estar 100% livres de atributos style inline', async () => {
-  for (const fileName of ['index.html', 'home.html']) {
+test('Documentos src/index.html, src/home.html, src/funnel.html e src/404.html devem estar 100% livres de atributos style inline', async () => {
+  for (const fileName of ['index.html', 'home.html', 'funnel.html', '404.html']) {
     const html = await readFile(path.join(SRC_DIR, fileName), 'utf8');
     const inlineStyleMatches = html.match(/\sstyle\s*=\s*["'][^"']*["']/gi) ?? [];
 
@@ -102,6 +102,7 @@ test('Marca parceira NewDreams deve usar grafia bicolor oficial (#00d4ff e #ff24
   for (const [fileName, minBadges] of [
     ['index.html', 4],
     ['home.html', 1],
+    ['funnel.html', 1],
   ]) {
     const htmlDoc = await readFile(path.join(SRC_DIR, fileName), 'utf8');
     const docBodyMatch = htmlDoc.match(/<body[\s\S]*?<\/body>/i);

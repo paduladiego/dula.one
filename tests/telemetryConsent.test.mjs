@@ -352,4 +352,16 @@ test('Issue 8.4: Telemetria deve cobrir Home (/), alternancia PT|EN|ES, pontes d
   assert.equal(waCtaEvents.length, 1, 'Botao exclusivo [data-diagnostic-whatsapp] nao deve duplicar whatsapp_cta_click');
   assert.equal(waCtaEvents[0][2].cta_key, 'home.hero.defaultWaMessage');
   assert.equal(waCtaEvents[0][2].source_section, 'inicio');
+
+  const funnelTelemetry = new TelemetryService({
+    ga4MeasurementId: brandConfig.telemetry.ga4MeasurementId,
+    clarityProjectId: brandConfig.telemetry.clarityProjectId,
+    consentManager,
+    i18nService,
+    eventBus,
+    documentObj: { body: { dataset: { page: 'funnel' } } },
+    windowObj: { location: { pathname: '/comecar/en/' } },
+    scheduleIdle: (cb) => cb(),
+  });
+  assert.equal(funnelTelemetry.resolvePageKind(), 'funnel');
 });

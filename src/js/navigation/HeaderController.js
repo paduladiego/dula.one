@@ -9,6 +9,79 @@
 import { APP_EVENTS } from '../core/EventBus.js';
 import { I18nService } from '../i18n/I18nService.js';
 
+const LOCALE_SCROLL_STORAGE_KEY = 'dula_locale_scroll_v1';
+const LOCALE_SCROLL_MAX_AGE_MS = 15000;
+
+/**
+ * Resolve o tipo de pagina atual (`home`, `funnel` ou `projects`) para isolar restauracoes entre paginas distintas.
+ *
+ * @param {Document | null | undefined} root Documento analisado.
+ * @returns {'home' | 'funnel' | 'projects'} Identificador da pagina.
+ */
+function resolvePageKind(root) {
+  const pageType = root?.body?.dataset?.page;
+  if (pageType === 'home' || pageType === 'funnel') {
+    return pageType;
+  }
+  return 'projects';
+}
+
+/**
+ * Le com seguranca o estado efemero de rolagem armazenado em `sessionStorage`.
+ *
+ * @param {Storage | null | undefined} storage Armazenamento de sessao.
+ * @returns {{ pageKind?: string, scrollY?: number, anchorId?: string | null, anchorOffset?: number, ts?: number } | null}
+ */
+function readScrollState(storage) {
+  if (!storage || typeof storage.getItem !== 'function') {
+    return null;
+  }
+
+  try {
+    const raw = storage.getItem(LOCALE_SCROLL_STORAGE_KEY);
+    if (!raw) {
+      return null;
+    }
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Aplica instantaneamente a posicao vertical salva usando a secao ancora ou `scrollY` absoluto.
+ *
+ * @param {{ scrollY?: number, anchorId?: string | null, anchorOffset?: number }} state Estado recuperado.
+ * @param {Document | null | undefined} root Documento alvo.
+ * @param {Window | null | undefined} windowObj Objeto window com `scrollTo`.
+ * @returns {boolean} `true` quando houve deslocamento valido aplicado.
+ */
+function applySavedScrollPosition(state, root, windowObj) {
+  if (!state || !windowObj || typeof windowObj.scrollTo !== 'function') {
+    return false;
+  }
+
+  const currentScrollY = Number(windowObj.scrollY) || 0;
+  let targetY = Math.max(0, Math.round(Number(state.scrollY) || 0));
+
+  if (state.anchorId && typeof root?.getElementById === 'function') {
+    const anchorEl = root.getElementById(state.anchorId);
+    if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
+      const rectTop = anchorEl.getBoundingClientRect().top;
+      const offset = Number(state.anchorOffset) || 0;
+      targetY = Math.max(0, Math.round(rectTop + currentScrollY + offset));
+    }
+  }
+
+  if (targetY <= 0) {
+    return false;
+  }
+
+  windowObj.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
+  return true;
+}
+
 /**
  * Resolve o identificador semantico da secao de origem de um clique para telemetria.
  *
@@ -32,6 +105,37 @@ function resolveSectionContext(element) {
  */
 export class HeaderController {
   /**
+   * Reposiciona o scroll antes da hidratacao assincrona dos dicionarios para evitar salto visual ao topo.
+   *
+   * @param {Document | null} [root=document] Documento alvo.
+   * @param {Window | null} [windowObj=window] Janela do navegador.
+   * @returns {boolean} `true` quando um estado recente compativel foi aplicado.
+   */
+  static prepositionLocaleScroll(
+    root = typeof document !== 'undefined' ? document : null,
+    windowObj = typeof window !== 'undefined' ? window : null
+  ) {
+    let storage = null;
+    try {
+      storage = windowObj?.sessionStorage ?? null;
+    } catch {
+      return false;
+    }
+
+    const state = readScrollState(storage);
+    if (!state) {
+      return false;
+    }
+
+    const age = Date.now() - Number(state.ts || 0);
+    if (age < 0 || age > LOCALE_SCROLL_MAX_AGE_MS || state.pageKind !== resolvePageKind(root)) {
+      return false;
+    }
+
+    return applySavedScrollPosition(state, root, windowObj);
+  }
+
+  /**
    * Inicializa o controlador com botoes, menu e servicos opcionais de idioma/eventos.
    *
    * @param {{
@@ -39,8 +143,10 @@ export class HeaderController {
    *   navMenu: HTMLElement | null,
    *   i18nService?: I18nService | null,
    *   eventBus?: import('../core/EventBus.js').EventBus | null,
-   *   root?: Document,
-   *   locationObj?: Location
+   *   root?: Document | null,
+   *   windowObj?: Window | null,
+   *   locationObj?: Location | null,
+   *   storage?: Storage | null
    * }} dependencies Elementos de controle da navegacao.
    */
   constructor({
@@ -48,16 +154,33 @@ export class HeaderController {
     navMenu,
     i18nService = null,
     eventBus = null,
-    root = document,
-    locationObj = window.location,
+    root = typeof document !== 'undefined' ? document : null,
+    windowObj = typeof window !== 'undefined' ? window : null,
+    locationObj = windowObj?.location || null,
+    storage = null,
   }) {
     this.toggleButton = toggleButton;
     this.navMenu = navMenu;
     this.i18nService = i18nService;
     this.eventBus = eventBus;
     this.root = root;
+    this.windowObj = windowObj;
     this.locationObj = locationObj;
+    this.storage = storage || this.resolveSessionStorage();
     this.activeFocusSlug = null;
+  }
+
+  /**
+   * Obtem com seguranca `sessionStorage` para estado efemero funcional (nao rastreador).
+   *
+   * @returns {Storage | null} Armazenamento disponivel ou `null`.
+   */
+  resolveSessionStorage() {
+    try {
+      return this.windowObj?.sessionStorage ?? null;
+    } catch {
+      return null;
+    }
   }
 
   /**
@@ -177,13 +300,87 @@ export class HeaderController {
   }
 
   /**
+   * Captura a secao ancora atual e a posicao vertical de rolagem antes da troca de rota por idioma.
+   *
+   * @returns {void}
+   */
+  captureScrollAnchorForLocaleSwitch() {
+    if (!this.storage || !this.windowObj) {
+      return;
+    }
+
+    const scrollY = Math.round(Number(this.windowObj.scrollY) || 0);
+    let anchorId = null;
+    let anchorOffset = 0;
+
+    if (typeof this.root?.querySelectorAll === 'function') {
+      for (const section of this.root.querySelectorAll('section[id]')) {
+        if (typeof section.getBoundingClientRect !== 'function' || !section.id) {
+          continue;
+        }
+        const elTop = Math.round(section.getBoundingClientRect().top + scrollY);
+        if (elTop <= scrollY + 120) {
+          anchorId = section.id;
+          anchorOffset = Math.round(scrollY - elTop);
+        }
+      }
+    }
+
+    const payload = {
+      pageKind: resolvePageKind(this.root),
+      scrollY,
+      anchorId,
+      anchorOffset,
+      ts: Date.now(),
+    };
+
+    try {
+      this.storage.setItem(LOCALE_SCROLL_STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // Silencioso quando o armazenamento estiver indisponivel
+    }
+  }
+
+  /**
+   * Restaura instantaneamente a posicao de visualizacao apos o carregamento do idioma alvo e limpa o estado.
+   *
+   * @returns {boolean} `true` quando um estado valido foi restaurado.
+   */
+  restoreScrollAfterLocaleSwitch() {
+    const state = readScrollState(this.storage);
+    if (!state) {
+      return false;
+    }
+
+    try {
+      this.storage?.removeItem?.(LOCALE_SCROLL_STORAGE_KEY);
+    } catch {
+      // Ignora erro de limpeza em armazenamentos restritos
+    }
+
+    const age = Date.now() - Number(state.ts || 0);
+    if (age < 0 || age > LOCALE_SCROLL_MAX_AGE_MS || state.pageKind !== resolvePageKind(this.root)) {
+      return false;
+    }
+
+    const applied = applySavedScrollPosition(state, this.root, this.windowObj);
+    if (applied && typeof this.windowObj?.requestAnimationFrame === 'function') {
+      this.windowObj.requestAnimationFrame(() => {
+        applySavedScrollPosition(state, this.root, this.windowObj);
+      });
+    }
+    return applied;
+  }
+
+  /**
    * Emite eventos desacoplados no `EventBus` ao alternar idioma (`PT | EN | ES`),
-   * cruzar da Home para `/projetos/` (`data-projects-link`) ou clicar em CTAs de WhatsApp.
+   * cruzar da Home para `/projetos/` (`data-projects-link`) ou clicar em CTAs de WhatsApp,
+   * preservando a posicao visual na troca de idioma.
    *
    * @returns {void}
    */
   initInteractionTracking() {
-    if (!this.eventBus || typeof this.root?.addEventListener !== 'function') {
+    if (typeof this.root?.addEventListener !== 'function') {
       return;
     }
 
@@ -195,7 +392,12 @@ export class HeaderController {
 
       const langLink = target.closest('[data-lang-switch]');
       if (langLink) {
-        this.eventBus.emit(APP_EVENTS.LOCALE_CHANGED, {
+        if (langLink.getAttribute('aria-current') === 'true') {
+          event.preventDefault?.();
+          return;
+        }
+        this.captureScrollAnchorForLocaleSwitch();
+        this.eventBus?.emit(APP_EVENTS.LOCALE_CHANGED, {
           locale: langLink.getAttribute('data-lang-switch') || '',
           fromLocale: this.i18nService?.getLocale() || 'pt-BR',
         });
@@ -203,7 +405,7 @@ export class HeaderController {
 
       const projectsBridge = target.closest('[data-projects-link]');
       if (projectsBridge) {
-        this.eventBus.emit(APP_EVENTS.PROJECTS_BRIDGE_CLICKED, {
+        this.eventBus?.emit(APP_EVENTS.PROJECTS_BRIDGE_CLICKED, {
           targetPath: projectsBridge.getAttribute('href') || '',
           sourceSection: resolveSectionContext(projectsBridge),
         });
@@ -211,7 +413,7 @@ export class HeaderController {
 
       const whatsappCta = target.closest('[data-i18n-wa]');
       if (whatsappCta && !whatsappCta.closest('[data-diagnostic-whatsapp]')) {
-        this.eventBus.emit(APP_EVENTS.CTA_WHATSAPP_CLICKED, {
+        this.eventBus?.emit(APP_EVENTS.CTA_WHATSAPP_CLICKED, {
           ctaKey: whatsappCta.getAttribute('data-i18n-wa') || '',
           sourceSection: resolveSectionContext(whatsappCta),
         });

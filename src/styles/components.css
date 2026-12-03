@@ -112,16 +112,8 @@
 
 .hero-showcase-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
-}
-
-.hero-emblem-img {
-  width: 76px;
-  height: 76px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 18px rgba(0, 242, 255, 0.45));
-  flex-shrink: 0;
 }
 
 .hero-showcase-title {
@@ -787,48 +779,9 @@
   overflow: hidden;
   padding: clamp(2rem, 4vw, 3.25rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
-}
-
-.cta-banner-visual {
-  position: relative;
-  width: clamp(190px, 18vw, 260px);
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  justify-self: end;
-}
-
-.cta-banner-visual::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("../assets/backgrounds/bg-lines-400.webp") right bottom / 96% auto no-repeat;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cta-emblem {
-  position: relative;
-  z-index: 1;
-  width: 72%;
-  height: auto;
-  transform: translate(-4%, -6%);
-  object-fit: contain;
-  filter: drop-shadow(0 0 26px rgba(0, 242, 255, 0.42));
-}
-
-@media (max-width: 960px) {
-  .cta-banner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cta-banner-visual {
-    display: none;
-  }
 }
 
 /* =========================================================================

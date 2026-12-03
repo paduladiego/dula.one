@@ -1,12 +1,13 @@
 /**
  * Motor compartilhado de pre-renderizacao estatica multi-idioma e SEO/GEO (`Dula.One`).
  *
- * Responsabilidade: transformar o template base `src/index.html` usando os
+ * Responsabilidade: transformar os templates `src/home.html` e `src/index.html` usando os
  * dicionarios JSON (`pt-BR`, `en`, `es`) e os repositorios estruturais para gerar
- * paginas completas em `/projetos/`, `/projetos/en/` e `/projetos/es/` com
- * funcionamento integral mesmo sem JavaScript, preservando a marca bicolor `NewDreams`,
- * zero CSS inline, tags `hreflang`, `canonical`, Open Graph localizado e JSON-LD
- * multi-entidade (`@graph`). Consumido igualmente pelo `devServer.mjs` e pelo `build.mjs`.
+ * paginas completas da Home (`/`, `/en/`, `/es/`) e de Projetos (`/projetos/`,
+ * `/projetos/en/`, `/projetos/es/`) com funcionamento integral mesmo sem JavaScript,
+ * preservando a marca bicolor `NewDreams`, zero CSS inline, tags `hreflang`, `canonical`,
+ * Open Graph localizado e JSON-LD multi-entidade (`@graph`). Consumido igualmente pelo
+ * `devServer.mjs` e pelo `build.mjs`.
  */
 
 import { readFile } from 'node:fs/promises';
@@ -96,6 +97,54 @@ export const HOME_LOCALE_META = Object.freeze({
     ogAlternateLocales: ['pt_BR', 'en_US'],
     assetPrefix: '../',
     projectsBase: '../projetos/es/',
+    relativeRoutes: Object.freeze({
+      'pt-BR': '../',
+      en: '../en/',
+      es: './',
+    }),
+  }),
+});
+
+export const FUNNEL_LOCALE_META = Object.freeze({
+  'pt-BR': Object.freeze({
+    locale: 'pt-BR',
+    routePath: '/comecar/',
+    canonicalUrl: 'https://dula.one/comecar/',
+    ogLocale: 'pt_BR',
+    ogAlternateLocales: ['en_US', 'es_ES'],
+    assetPrefix: './',
+    homeHref: '../',
+    projectsBase: '../projetos/',
+    relativeRoutes: Object.freeze({
+      'pt-BR': './',
+      en: './en/',
+      es: './es/',
+    }),
+  }),
+  en: Object.freeze({
+    locale: 'en',
+    routePath: '/comecar/en/',
+    canonicalUrl: 'https://dula.one/comecar/en/',
+    ogLocale: 'en_US',
+    ogAlternateLocales: ['pt_BR', 'es_ES'],
+    assetPrefix: '../',
+    homeHref: '../../en/',
+    projectsBase: '../../projetos/en/',
+    relativeRoutes: Object.freeze({
+      'pt-BR': '../',
+      en: './',
+      es: '../es/',
+    }),
+  }),
+  es: Object.freeze({
+    locale: 'es',
+    routePath: '/comecar/es/',
+    canonicalUrl: 'https://dula.one/comecar/es/',
+    ogLocale: 'es_ES',
+    ogAlternateLocales: ['pt_BR', 'en_US'],
+    assetPrefix: '../',
+    homeHref: '../../es/',
+    projectsBase: '../../projetos/es/',
     relativeRoutes: Object.freeze({
       'pt-BR': '../',
       en: '../en/',
@@ -583,6 +632,8 @@ function buildHomeStructuredDataGraph({
           resolveTranslation(dictionary, 'home.seo.homePageName', {}, fallbackDictionary) ||
           resolveTranslation(dictionary, 'home.meta.title', {}, fallbackDictionary) ||
           brandConfig.brandName,
+        description:
+          resolveTranslation(dictionary, 'home.meta.description', {}, fallbackDictionary) || '',
         isPartOf: {
           '@id': 'https://dula.one/#website',
         },
@@ -648,6 +699,10 @@ function applyHeadMetadataAndAssets(
   html = html.replace(
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/i,
     `<meta property="og:url" content="${localeMeta.canonicalUrl}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/i,
+    `<meta property="og:image:alt" content="${escapeHtml(ogTitle)}" />`
   );
 
   html = html.replace(
@@ -734,9 +789,39 @@ function applyLocalizedTagAttributes(
 
     if (localeMeta.projectsBase && /\sdata-projects-link(?:=|\s|>)/i.test(updatedTag)) {
       const currentHref = readTagAttribute(updatedTag, 'href');
-      if (currentHref && currentHref.startsWith('./projetos/')) {
-        const suffix = currentHref.slice('./projetos/'.length);
+      if (currentHref && (currentHref.startsWith('./projetos/') || currentHref.startsWith('../projetos/'))) {
+        const prefixLen = currentHref.startsWith('./projetos/')
+          ? './projetos/'.length
+          : '../projetos/'.length;
+        let suffix = currentHref.slice(prefixLen);
+        if (safeLocale === 'en') {
+          suffix = suffix.replace('?busca=dados', '?busca=data');
+        } else if (safeLocale === 'es') {
+          suffix = suffix.replace('?busca=dados', '?busca=datos');
+        }
         updatedTag = upsertTagAttribute(updatedTag, 'href', `${localeMeta.projectsBase}${suffix}`);
+      }
+    }
+
+    const homeCounterPath = readTagAttribute(updatedTag, 'data-home-counter');
+    if (homeCounterPath) {
+      const counterPrefix = resolveTranslation(
+        dictionary,
+        `home.${homeCounterPath}.prefix`,
+        {},
+        fallbackDictionary
+      );
+      const counterSuffix = resolveTranslation(
+        dictionary,
+        `home.${homeCounterPath}.suffix`,
+        {},
+        fallbackDictionary
+      );
+      if (counterPrefix !== null) {
+        updatedTag = upsertTagAttribute(updatedTag, 'data-counter-prefix', counterPrefix);
+      }
+      if (counterSuffix !== null) {
+        updatedTag = upsertTagAttribute(updatedTag, 'data-counter-suffix', counterSuffix);
       }
     }
 
@@ -921,6 +1006,263 @@ export function prerenderHomeHtml({
   html = applyLocalizedTagAttributes(html, {
     safeLocale,
     localeMeta,
+    dictionary,
+    fallbackDictionary,
+    brandRepository,
+  });
+
+  html = html.replace(
+    /(<span\b[^>]*\sdata-home-counter=(["'])([^"']+)\2[^>]*>)([\s\S]*?)(<\/span>)/gi,
+    (fullMatch, openTag, _quote, counterPath, _inner, closeTag) => {
+      const targetVal = readTagAttribute(openTag, 'data-counter-target') || '';
+      const prefix =
+        resolveTranslation(dictionary, `home.${counterPath}.prefix`, {}, fallbackDictionary) ?? '';
+      const suffix =
+        resolveTranslation(dictionary, `home.${counterPath}.suffix`, {}, fallbackDictionary) ?? '';
+      return `${openTag}${escapeHtml(`${prefix}${targetVal}${suffix}`)}${closeTag}`;
+    }
+  );
+
+  html = applyDataI18nInnerContent(html, dictionary, fallbackDictionary);
+
+  return html;
+}
+
+/**
+ * Monta o grafo JSON-LD (`WebSite`, `ProfessionalService`, `WebPage`) da Pagina Funil (`/comecar/`).
+ *
+ * @param {{
+ *   locale: 'pt-BR' | 'en' | 'es',
+ *   dictionary: Record<string, unknown>,
+ *   fallbackDictionary?: Record<string, unknown> | null,
+ *   brandConfig: ReturnType<import('../../src/js/data/BrandRepository.js').BrandRepository['getConfig']>,
+ *   quickWinOffers: Array<{ slug: string }>
+ * }} params Parametros semanticos da pagina funil.
+ * @returns {Record<string, unknown>} Objeto JSON-LD `@graph`.
+ */
+function buildFunnelStructuredDataGraph({
+  locale,
+  dictionary,
+  fallbackDictionary = null,
+  brandConfig,
+  quickWinOffers,
+}) {
+  const meta = FUNNEL_LOCALE_META[locale] || FUNNEL_LOCALE_META['pt-BR'];
+  const pageUrl = meta.canonicalUrl;
+
+  const serviceOfferings = (quickWinOffers || []).map((offer) => ({
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name:
+        resolveTranslation(dictionary, `quickWins.offers.${offer.slug}.title`, {}, fallbackDictionary) ||
+        offer.slug,
+      description:
+        resolveTranslation(dictionary, `quickWins.offers.${offer.slug}.summary`, {}, fallbackDictionary) ||
+        '',
+    },
+  }));
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://dula.one/#website',
+        url: brandConfig.homeUrl,
+        name:
+          resolveTranslation(dictionary, 'home.seo.websiteName', {}, fallbackDictionary) ||
+          brandConfig.brandName,
+        inLanguage: meta.locale,
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': 'https://dula.one/#organization',
+        name: brandConfig.brandName,
+        url: brandConfig.homeUrl,
+        mainEntityOfPage: pageUrl,
+        logo: 'https://dula.one/assets/brand/logo-dula-one.svg',
+        email: brandConfig.email,
+        telephone: '+55-11-94265-9089',
+        areaServed: ['BR', 'Worldwide'],
+        founder: {
+          '@type': 'Person',
+          name: 'Diego Agostinho Padula',
+          jobTitle:
+            resolveTranslation(dictionary, 'seo.founderJobTitle', {}, fallbackDictionary) ||
+            'Engenheiro de Produção & Especialista em Engenharia de Software',
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name:
+            resolveTranslation(dictionary, 'funnelPage.seo.serviceName', {}, fallbackDictionary) ||
+            'Diagnóstico & Serviços Rápidos Dula.One',
+          itemListElement: serviceOfferings,
+        },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name:
+          resolveTranslation(dictionary, 'funnelPage.seo.pageName', {}, fallbackDictionary) ||
+          resolveTranslation(dictionary, 'funnelPage.meta.title', {}, fallbackDictionary) ||
+          brandConfig.brandName,
+        description:
+          resolveTranslation(dictionary, 'funnelPage.meta.description', {}, fallbackDictionary) || '',
+        isPartOf: {
+          '@id': 'https://dula.one/#website',
+        },
+        about: {
+          '@id': 'https://dula.one/#organization',
+        },
+        inLanguage: meta.locale,
+      },
+    ],
+  };
+}
+
+/**
+ * Pre-renderiza `src/funnel.html` para `/comecar/`, `/comecar/en/` e `/comecar/es/`
+ * com SEO/GEO completo e fallback automatico para `pt-BR`.
+ *
+ * @param {{
+ *   templateHtml: string,
+ *   locale: 'pt-BR' | 'en' | 'es',
+ *   dictionary: Record<string, unknown>,
+ *   fallbackDictionary?: Record<string, unknown> | null,
+ *   brandRepository: import('../../src/js/data/BrandRepository.js').BrandRepository,
+ *   quickWinsRepository: import('../../src/js/data/QuickWinsRepository.js').QuickWinsRepository
+ * }} params Dependencias de pre-renderizacao da pagina funil.
+ * @returns {string} HTML completo da pagina funil.
+ */
+export function prerenderFunnelHtml({
+  templateHtml,
+  locale,
+  dictionary,
+  fallbackDictionary = null,
+  brandRepository,
+  quickWinsRepository,
+}) {
+  const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'pt-BR';
+  const localeMeta = FUNNEL_LOCALE_META[safeLocale];
+  const brandConfig = brandRepository.getConfig();
+  const quickWinOffers = quickWinsRepository.getOffers();
+
+  const metaTitle =
+    resolveTranslation(dictionary, 'funnelPage.meta.title', {}, fallbackDictionary) ||
+    brandConfig.brandName;
+  const metaDescription =
+    resolveTranslation(dictionary, 'funnelPage.meta.description', {}, fallbackDictionary) || '';
+  const ogTitle =
+    resolveTranslation(dictionary, 'funnelPage.meta.ogTitle', {}, fallbackDictionary) || metaTitle;
+  const ogDescription =
+    resolveTranslation(dictionary, 'funnelPage.meta.ogDescription', {}, fallbackDictionary) ||
+    metaDescription;
+
+  const structuredData = buildFunnelStructuredDataGraph({
+    locale: safeLocale,
+    dictionary,
+    fallbackDictionary,
+    brandConfig,
+    quickWinOffers,
+  });
+
+  let html = applyHeadMetadataAndAssets(templateHtml, {
+    localeMeta,
+    metaTitle,
+    metaDescription,
+    ogTitle,
+    ogDescription,
+    structuredData,
+  });
+
+  html = applyLocalizedTagAttributes(html, {
+    safeLocale,
+    localeMeta,
+    dictionary,
+    fallbackDictionary,
+    brandRepository,
+  });
+
+  html = applyDataI18nInnerContent(html, dictionary, fallbackDictionary);
+
+  return html;
+}
+
+const NOT_FOUND_ROUTE_MAP = Object.freeze({
+  'pt-BR': Object.freeze({ home: '/', projects: '/projetos/', funnel: '/comecar/' }),
+  en: Object.freeze({ home: '/en/', projects: '/projetos/en/', funnel: '/comecar/en/' }),
+  es: Object.freeze({ home: '/es/', projects: '/projetos/es/', funnel: '/comecar/es/' }),
+});
+
+/**
+ * Pre-renderiza `src/404.html` para `pt-BR`, `en` ou `es` com links de recuperacao localizados.
+ *
+ * @param {{
+ *   templateHtml: string,
+ *   locale: 'pt-BR' | 'en' | 'es',
+ *   dictionary: Record<string, unknown>,
+ *   fallbackDictionary?: Record<string, unknown> | null,
+ *   brandRepository: import('../../src/js/data/BrandRepository.js').BrandRepository
+ * }} params Dependencias de geracao da pagina 404.
+ * @returns {string} Documento HTML5 completo da pagina 404.
+ */
+export function prerenderNotFoundHtml({
+  templateHtml,
+  locale,
+  dictionary,
+  fallbackDictionary = null,
+  brandRepository,
+}) {
+  const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'pt-BR';
+  const brandConfig = brandRepository.getConfig();
+  const routes = NOT_FOUND_ROUTE_MAP[safeLocale] || NOT_FOUND_ROUTE_MAP['pt-BR'];
+
+  const metaTitle =
+    resolveTranslation(dictionary, 'notFound.meta.title', {}, fallbackDictionary) ||
+    brandConfig.brandName;
+  const metaDescription =
+    resolveTranslation(dictionary, 'notFound.meta.description', {}, fallbackDictionary) || '';
+
+  let html = templateHtml;
+  html = html.replace(/<html\s+lang=(["'])[^"']*\1>/i, `<html lang="${safeLocale}">`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(metaTitle)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/i,
+    `<meta name="description" content="${escapeHtml(metaDescription)}" />`
+  );
+
+  html = html.replace(/<[^>]+>/g, (tag) => {
+    let updated = tag;
+    const hashSuffix = readTagAttribute(updated, 'data-notfound-hash') || '';
+    if (/\sdata-notfound-home(?:=|\s|>)/i.test(updated)) {
+      updated = upsertTagAttribute(updated, 'href', `${routes.home}${hashSuffix}`);
+    }
+    if (/\sdata-notfound-projects(?:=|\s|>)/i.test(updated)) {
+      updated = upsertTagAttribute(updated, 'href', `${routes.projects}${hashSuffix}`);
+    }
+    if (/\sdata-notfound-funnel(?:=|\s|>)/i.test(updated)) {
+      updated = upsertTagAttribute(updated, 'href', `${routes.funnel}${hashSuffix}`);
+    }
+    const langBtn = readTagAttribute(updated, 'data-notfound-lang');
+    if (langBtn) {
+      if (langBtn === safeLocale) {
+        updated = upsertTagAttribute(updated, 'aria-current', 'true');
+      } else {
+        updated = removeTagAttribute(updated, 'aria-current');
+      }
+    }
+    return updated;
+  });
+
+  html = applyLocalizedTagAttributes(html, {
+    safeLocale,
+    localeMeta: {
+      locale: safeLocale,
+      relativeRoutes: { 'pt-BR': '/', en: '/en/', es: '/es/' },
+      assetPrefix: '/',
+    },
     dictionary,
     fallbackDictionary,
     brandRepository,

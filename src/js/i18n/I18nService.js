@@ -252,7 +252,15 @@ export class I18nService {
       return;
     }
     doc.documentElement.setAttribute('lang', this.locale);
-    const metaPrefix = doc.body?.dataset?.page === 'home' ? 'home.meta' : 'meta';
+    const pageType = doc.body?.dataset?.page;
+    const metaPrefix =
+      pageType === 'home'
+        ? 'home.meta'
+        : pageType === 'funnel'
+          ? 'funnelPage.meta'
+          : pageType === 'not-found'
+            ? 'notFound.meta'
+            : 'meta';
     const metaTitle = this.t(`${metaPrefix}.title`);
     if (metaTitle) {
       doc.title = metaTitle;

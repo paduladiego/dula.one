@@ -469,6 +469,38 @@
       "results": "Agilidad comercial, menos retrabajo en revisión de pedidos y total autonomía operativa.",
       "tags": ["Pedido Fácil", "Panel Admin", "Sistema Web", "UX Comercial"]
     },
+    "whatslink-me-generator": {
+      "title": "WhatsLink.me — Generador de Enlaces Directos de WhatsApp",
+      "clientOrContext": "Dula.One · Producto Web Utilitario",
+      "year": "Producción",
+      "impactMetric": "Sin Registro · 100% Web",
+      "impactHighlight": "Generación instantánea de enlaces wa.me formateados y codificados sin errores",
+      "summary": "Herramienta web estática desarrollada por Dula.One en HTML, CSS y JavaScript puro (ES6) para simplificar la creación de enlaces directos personalizados de WhatsApp (wa.me).",
+      "challenge": "Eliminar errores manuales en códigos de país, teléfonos y codificación de texto (urlencode) que rompen enlaces comerciales en campañas y perfiles.",
+      "solutionSteps": [
+        "Motor ligero del lado del cliente en JavaScript ES6 puro con saneamiento automático del número y codificación segura de mensajes.",
+        "Interfaz directa y responsiva pensada para productividad inmediata en el navegador, sin registro ni rastreo intrusivo."
+      ],
+      "results": "Utilidad pública rápida y confiable para que emprendedores y equipos comerciales creen enlaces de contacto en segundos.",
+      "tags": ["HTML5 / CSS3", "JavaScript ES6", "WhatsApp wa.me", "Producto Digital", "UX Utilitario"],
+      "externalLabel": "Abrir whatslink.me"
+    },
+    "fracta-media-processor": {
+      "title": "Fracta — Procesamiento Masivo de Medios 100% Offline",
+      "clientOrContext": "Dula.One · Software Desktop Multiplataforma",
+      "year": "2026",
+      "impactMetric": "100% Offline · Privacidad Local",
+      "impactHighlight": "Procesamiento por lotes de imágenes y videos con FFmpeg integrado sin subir a la nube",
+      "summary": "Aplicación de escritorio multiplataforma de Dula.One desarrollada en Python con FFmpeg integrado para conversión, optimización y procesamiento masivo local de imágenes y videos.",
+      "challenge": "Ofrecer velocidad y control profesional sobre grandes lotes multimedia sin depender de servicios en la nube, límites de carga ni exposición en servidores externos.",
+      "solutionSteps": [
+        "Arquitectura de escritorio en Python con interfaz gráfica (Tkinter) y procesamiento asíncrono en hilos manteniendo fluidez en lotes grandes.",
+        "Integración de FFmpeg embebido con empaquetado multiplataforma (Windows, Linux y macOS), gratuito para uso personal y con licencia comercial ética."
+      ],
+      "results": "Software propio publicado en apps.dula.one/fracta/ orientado a privacidad total, productividad por lotes e independencia de la nube.",
+      "tags": ["Python", "FFmpeg", "Tkinter", "Hilos Asíncronos", "Desktop Multiplataforma"],
+      "externalLabel": "Conocer Fracta"
+    },
     "newdreams-studio-web": {
       "title": "NewDreams Studio™ — Sitio Web y Experiencia Inmersiva",
       "clientOrContext": "NewDreams Studio™ (newdreams.studio)",
@@ -725,6 +757,38 @@
       "results": "Obras publicadas comercialmente con reconocimiento nacional de crítica y lectores.",
       "tags": ["Gestión Editorial", "Dirección Creativa", "Publicación Amazon", "Premio Argos"],
       "externalLabel": "Conocer Obras"
+    },
+    "neone-pong-arcade": {
+      "title": "NE.ON(E) PONG ARCADE — Experiencia Web Interactiva",
+      "clientOrContext": "Dula.One Lab · Juego Web y Gamificación",
+      "year": "2026",
+      "impactMetric": "60 FPS · Web Nativo",
+      "impactHighlight": "Experiencia arcade retro-neón jugable directo en el navegador sin instalación",
+      "summary": "Relectura interactiva del clásico Pong con la identidad visual neón de Dula.One, desarrollada para navegador con controles responsivos y física en tiempo real.",
+      "challenge": "Demostrar la capacidad de ingeniería front-end, fluidez gráfica y dirección visual de Dula.One en una experiencia lúdica ligera y accesible al instante en la web.",
+      "solutionSteps": [
+        "Implementación de bucle de juego en tiempo real en HTML5/JavaScript nativo con física responsiva y renderizado fluido.",
+        "Dirección visual inspirada en la estética ciber-neón de Dula.One, combinando alto contraste, respuesta visual inmediata y carga instantánea."
+      ],
+      "results": "Vitrina práctica e interactiva de gamificación web e ingeniería creativa publicada en vivo en apps.dula.one/pong/.",
+      "tags": ["HTML5", "JavaScript", "Juego Web", "Gamificación", "UI Neón"],
+      "externalLabel": "Jugar Online"
+    },
+    "kizuna-2026-newdreams": {
+      "title": "Kizuna 2026 — Videos, Modelos 3D y Sistema de Tótems",
+      "clientOrContext": "Alianza Systems + Arts · Dula.One y NewDreams Studio™",
+      "year": "2026",
+      "impactMetric": "3D + Video + Tótem Web",
+      "impactHighlight": "Integración de activos 3D, producción audiovisual y sistema web interactivo para tótems",
+      "summary": "Proyecto multidisciplinario desarrollado junto a NewDreams Studio™ uniendo creación de videos, modelado 3D y sistema web interactivo para tótems.",
+      "challenge": "Conectar dirección de arte, activos tridimensionales, narrativa en video y una interfaz web estable preparada para operación continua en tótems.",
+      "solutionSteps": [
+        "Producción integrada de modelos 3D y piezas audiovisuales alineadas a la identidad visual de Kizuna 2026 junto a NewDreams Studio™.",
+        "Desarrollo y publicación del sistema web interactivo para tótems con operación fluida en pantalla dedicada."
+      ],
+      "results": "Entrega integral del ecosistema Systems + Arts combinando arte 3D, producción audiovisual e ingeniería web en producción.",
+      "tags": ["NewDreams Studio", "Modelado 3D", "Producción de Video", "Sistema de Tótems", "Systems + Arts"],
+      "externalLabel": "Abrir App Kizuna 2026"
     }
   },
   "method": {
@@ -851,5 +915,379 @@
       "Gobernanza CAPEX y PMO Industrial",
       "Modelado 3D e Inteligencia Artificial Aplicada"
     ]
+  },
+  "home": {
+    "meta": {
+      "title": "Dula.One — Ingeniería, Tecnología, Procesos y Diseño en Sinergia",
+      "description": "Dula.One conecta ingeniería de producción, software, automatización RPA, UX/UI y estrategia digital para hacer realidad ideas con eficiencia y gobernanza."
+    },
+    "header": {
+      "navAria": "Navegación principal",
+      "homeAria": "Dula.One — Página de Inicio",
+      "nav": {
+        "home": "Inicio",
+        "forWho": "Para Todos",
+        "services": "Servicios",
+        "results": "Resultados",
+        "projects": "Proyectos"
+      },
+      "cta": "Construir el Futuro",
+      "ctaMessage": "Dula, Ajudae! Estoy en dula.one/es/ y quiero ser parte del futuro!"
+    },
+    "hero": {
+      "eyebrow": "Consultoría y Soluciones en Sinergia",
+      "titleLead": "Ingeniería, Tecnología y Diseño integrados para llevar",
+      "titleHighlight": "ideas a la realidad.",
+      "subtitle": "Dula.One conecta estrategia, operación y experiencia digital para desarrollar soluciones más inteligentes, eficientes y preparadas para el futuro.",
+      "ctaPrimary": "Hablar con Especialista",
+      "ctaSecondary": "Conocer Servicios",
+      "ctaQuickwinPrefix": "Necesito un sitio web para mi negocio",
+      "ctaQuickwinArrow": "→",
+      "defaultWaMessage": "Dula, Ajudae! Estoy en la página principal de dula.one/es/ y quiero conversar con un especialista."
+    },
+    "stats": {
+      "regionAria": "Indicadores de experiencia e impacto",
+      "years": {
+        "value": "22",
+        "prefix": "+",
+        "label": "Años de Experiencia"
+      },
+      "ideas": {
+        "value": "100",
+        "prefix": "+",
+        "label": "Ideas Implantadas"
+      },
+      "hours": {
+        "value": "80",
+        "prefix": "+",
+        "suffix": " h/mes",
+        "label": "Ahorradas en Mejoras"
+      },
+      "global": {
+        "title": "Atención Global",
+        "description": "Proyectos en todo Brasil y el exterior"
+      }
+    },
+    "forWho": {
+      "eyebrow": "Público y Segmentos",
+      "title": "PARA QUIÉN EXISTE DULA.ONE",
+      "subtitle": "Soluciones pensadas para operaciones que buscan claridad, eficiencia y tecnología aplicada a resultados reales.",
+      "items": {
+        "industry": {
+          "title": "INDUSTRIAS, FÁBRICAS Y OFICINAS",
+          "description": "Mayor eficiencia, control de procesos y datos confiables para tomar mejores decisiones.",
+          "alt": "Ícono representando industrias, fábricas y oficinas"
+        },
+        "digitalTransformation": {
+          "title": "EMPRESAS EN TRANSFORMACIÓN DIGITAL",
+          "description": "Integramos personas, procesos y tecnología para acelerar la evolución de tu negocio.",
+          "alt": "Ícono representando empresas en transformación digital"
+        },
+        "startups": {
+          "title": "NEGOCIOS DIGITALES Y STARTUPS",
+          "description": "Estrategia, UX/UI y tecnología para lanzar productos digitales con claridad e impacto.",
+          "alt": "Ícono representando negocios digitales y startups"
+        },
+        "professionals": {
+          "title": "ESTUDIOS Y PROFESIONALES",
+          "description": "Procesos organizados, automatización y sistemas que aportan tiempo, calidad y crecimiento.",
+          "alt": "Ícono representando estudios y profesionales"
+        },
+        "agencies": {
+          "title": "AGENCIAS Y ESTUDIOS CREATIVOS",
+          "description": "Respaldo técnico y estratégico para entregar más con procesos, tecnología y diseño de alto nivel.",
+          "alt": "Ícono representando agencias y estudios creativos"
+        }
+      }
+    },
+    "services": {
+      "eyebrow": "Capacidades Integradas",
+      "title": "SERVICIOS",
+      "subtitle": "Actuación multidisciplinaria desde el diagnóstico estratégico hasta la puesta en producción.",
+      "items": {
+        "processConsulting": {
+          "title": "CONSULTORÍA ESTRATÉGICA DE PROCESOS",
+          "description": "Diagnóstico, diseño de procesos, mejora continua y eficiencia operativa.",
+          "alt": "Ícono de consultoría estratégica de procesos"
+        },
+        "webSystems": {
+          "title": "DESARROLLO DE SISTEMAS Y WEB",
+          "description": "Soluciones web, plataformas personalizadas y sistemas a medida para tu negocio.",
+          "alt": "Ícono de desarrollo de sistemas y web"
+        },
+        "uxUi": {
+          "title": "DISEÑO UX/UI Y EXPERIENCIA DIGITAL",
+          "description": "Interfaces intuitivas, recorridos inteligentes y diseño orientado a resultados.",
+          "alt": "Ícono de diseño UX/UI y experiencia digital"
+        },
+        "automation": {
+          "title": "AUTOMATIZACIÓN Y TRANSFORMACIÓN DIGITAL",
+          "description": "Automatización de procesos, RPA, integraciones y datos trabajando para ti.",
+          "alt": "Ícono de automatización y transformación digital"
+        },
+        "pmoEngineering": {
+          "title": "PROYECTOS, PMO E INGENIERÍA",
+          "description": "Gestión de proyectos, CAPEX, obras, equipamiento e implantación de soluciones.",
+          "alt": "Ícono de proyectos, PMO e ingeniería"
+        }
+      },
+      "alliance": {
+        "eyebrow": "Alianza Creativa y Tecnológica · Systems + Arts",
+        "textPrefix": "Cuando el proyecto exige dirección visual, 3D y branding de estudio junto a ingeniería de software, operamos en alianza con ",
+        "textSuffix": ".",
+        "brandAria": "Visitar NewDreams Studio™ (se abre en una nueva pestaña)",
+        "ctaCatalog": "Explorar Catálogo de Servicios",
+        "ctaQuickWins": "Presupuesto Rápido (3 Clics)"
+      }
+    },
+    "howWeWork": {
+      "eyebrow": "Metodología Propia",
+      "title": "CÓMO TRABAJAMOS",
+      "subtitle": "Un flujo claro y colaborativo para transformar la complejidad en valor medible.",
+      "steps": {
+        "understand": {
+          "number": "01",
+          "title": "ENTENDER",
+          "description": "Nos sumergimos en tu negocio para comprender contexto, desafíos y objetivos reales.",
+          "alt": "Ícono de la etapa 01 Entender"
+        },
+        "plan": {
+          "number": "02",
+          "title": "PLANIFICAR",
+          "description": "Diseñamos la estrategia, priorizamos iniciativas y creamos un plan claro y ejecutable.",
+          "alt": "Ícono de la etapa 02 Planificar"
+        },
+        "develop": {
+          "number": "03",
+          "title": "DESARROLLAR",
+          "description": "Proyectamos, desarrollamos e integramos soluciones enfocadas en calidad y eficiencia.",
+          "alt": "Ícono de la etapa 03 Desarrollar"
+        },
+        "deliver": {
+          "number": "04",
+          "title": "ENTREGAR",
+          "description": "Desplegamos en producción con seguridad, capacitamos y acompañamos los resultados.",
+          "alt": "Ícono de la etapa 04 Entregar"
+        },
+        "evolve": {
+          "number": "05",
+          "title": "EVOLUCIONAR",
+          "description": "Medimos, aprendemos y evolucionamos continuamente para generar aún más valor.",
+          "alt": "Ícono de la etapa 05 Evolucionar"
+        }
+      }
+    },
+    "results": {
+      "eyebrow": "Impacto Comprobado",
+      "title": "EXPERIENCIA QUE GENERA RESULTADOS",
+      "subtitle": "Indicadores construidos en operaciones reales con foco en gobernanza, tiempo y retorno operativo.",
+      "items": {
+        "assets": {
+          "prefix": "R$ ",
+          "value": "800",
+          "suffix": "+ MILLONES",
+          "description": "en activos e inventarios gestionados con gobernanza y precisión.",
+          "alt": "Ícono de gestión de activos y servidores"
+        },
+        "inventoryTime": {
+          "prefix": "HASTA ",
+          "value": "88",
+          "suffix": "%",
+          "description": "de reducción en el tiempo de inventario con soluciones digitales.",
+          "alt": "Ícono de reducción de tiempo operativo"
+        },
+        "savedHours": {
+          "prefix": "+",
+          "value": "100",
+          "suffix": " HORAS/MES",
+          "description": "ahorradas cada mes mediante automatizaciones y optimización de procesos.",
+          "alt": "Ícono de ganancia de productividad en barras"
+        },
+        "control": {
+          "linePrimary": "+ CONTROL",
+          "lineSecondary": "- TRABAJO",
+          "description": "Datos confiables, procesos estandarizados y decisiones más rápidas y certeras.",
+          "alt": "Ícono de control, seguridad y gobernanza"
+        }
+      }
+    },
+    "idealProjects": {
+      "eyebrow": "Puntos de Partida",
+      "title": "PROYECTOS IDEALES PARA EMPEZAR JUNTOS",
+      "subtitle": "Elige un frente estratégico para explorar entregas reales e iniciar el diagnóstico en el catálogo.",
+      "items": {
+        "automation": {
+          "title": "Automatización de procesos y rutinas operativas",
+          "cta": "Ver alcance y casos →",
+          "alt": "Ícono de automatización de rutinas"
+        },
+        "dashboards": {
+          "title": "Dashboards y análisis inteligente de datos",
+          "cta": "Ver alcance y casos →",
+          "alt": "Ícono de dashboards y datos"
+        },
+        "websites": {
+          "title": "Sitios web, portales y plataformas a medida",
+          "cta": "Ver alcance y casos →",
+          "alt": "Ícono de sitios y plataformas"
+        },
+        "integrations": {
+          "title": "Sistemas e integraciones entre áreas",
+          "cta": "Ver alcance y casos →",
+          "alt": "Ícono de integración entre áreas"
+        },
+        "consulting": {
+          "title": "Consultoría en procesos y eficiencia operativa",
+          "cta": "Ver alcance y casos →",
+          "alt": "Ícono de consultoría de procesos"
+        }
+      },
+      "ctaPortfolio": "Portafolio Completo y Casos",
+      "ctaQuickDiagnostic": "Diagnóstico Rápido en 3 Clics"
+    },
+    "ctaBanner": {
+      "eyebrow": "Construyamos Juntos",
+      "title": "¿Listo para transformar tu negocio con inteligencia, diseño y tecnología?",
+      "subtitle": "Conversemos sobre tus desafíos y construyamos juntos la mejor solución.",
+      "ctaPrimary": "¡Hablar con Especialista!",
+      "ctaSecondary": "Ver Proyectos y Casos",
+      "waMessage": "Dula, Ajudae! Estoy en dula.one/es/ y quiero conversar sobre cómo transformar mi negocio."
+    },
+    "seo": {
+      "websiteName": "Dula.One",
+      "homePageName": "Dula.One — Ingeniería, Tecnología, Procesos y Diseño en Sinergia",
+      "organizationDescription": "Consultoría en Ingeniería de Producción, Desarrollo Web, Automatización RPA, UX/UI y PMO dirigida por Diego A. Padula."
+    }
+  },
+  "funnelPage": {
+    "meta": {
+      "title": "Inicia tu Proyecto Rápido en 3 Clics | Dula.One",
+      "description": "Diagnóstico directo sin fricción para Página Express, Panel Administrativo, Automatización RPA o Saneamiento de Datos. Revisa casos reales y abre en WhatsApp.",
+      "ogTitle": "Diagnóstico Directo de Servicios Rápidos | Dula.One",
+      "ogDescription": "Elige tu necesidad principal, revisa entregas reales equivalentes y recibe una propuesta a medida por WhatsApp de Dula.One."
+    },
+    "header": {
+      "homeAria": "Dula.One — Volver a la página inicial",
+      "ctaDiagnostic": "Armar Diagnóstico",
+      "ctaPortfolio": "Portafolio Completo"
+    },
+    "hero": {
+      "switcherAria": "Seleccionar enfoque de servicio rápido",
+      "deliverablesHeading": "Qué incluye esta entrega",
+      "noFixedPriceNote": "Alcance cerrado, plazo corto e inversión a medida definida en la propuesta tras el diagnóstico rápido.",
+      "ctaProofs": "Ver Casos y Pruebas Reales",
+      "ctaPortfolioSecondary": "Explorar Catálogo Completo",
+      "statusAria": "Resumen de entregas relacionadas con la oferta seleccionada"
+    },
+    "trust": {
+      "regionAria": "Garantías y credenciales de entrega rápida de Dula.One",
+      "items": {
+        "experience": {
+          "value": "+22 años",
+          "label": "Experiencia en ingeniería, software y operaciones"
+        },
+        "speed": {
+          "value": "3 clics",
+          "label": "Para enviar tu diagnóstico estructurado al especialista"
+        },
+        "scope": {
+          "value": "Alcance Cerrado",
+          "label": "Propuesta clara sin sorpresas ni burocracia"
+        },
+        "ownership": {
+          "value": "100% Tuyo",
+          "label": "Dominio, código y operación bajo tu control"
+        }
+      }
+    },
+    "proofs": {
+      "eyebrow": "Pruebas Reales de Este Frente",
+      "title": "Entregas Reales Relacionadas",
+      "subtitle": "Explora proyectos en producción equivalentes al enfoque elegido y abre su ficha técnica completa antes de conversar.",
+      "cardDetailsBtn": "Ver Ficha Técnica",
+      "cardVisitDefault": "Visitar ↗",
+      "allianceNotePrefix": "Los proyectos que también requieren dirección visual 3D y branding cuentan con nuestra alianza con ",
+      "allianceNoteSuffix": ".",
+      "allianceBrandAria": "Visitar NewDreams Studio™ (se abre en una nueva pestaña)"
+    },
+    "steps": {
+      "eyebrow": "Del Diagnóstico a Producción sin Fricción",
+      "title": "Cómo Funciona en la Práctica",
+      "subtitle": "Tres etapas ágiles para convertir una necesidad puntual en una solución activa en el menor tiempo posible.",
+      "items": {
+        "diagnose": {
+          "number": "01",
+          "title": "Diagnóstico en 3 Clics",
+          "description": "Eliges la frente ideal, indicas la urgencia y abres WhatsApp ya con el contexto ordenado.",
+          "alt": "Ícono de la etapa 01 Diagnóstico en 3 Clics"
+        },
+        "scope": {
+          "number": "02",
+          "title": "Alcance y Propuesta Clara",
+          "description": "Alineamos exactamente qué entra en el primer ciclo, plazo cerrado y cronograma sin inflar el alcance.",
+          "alt": "Ícono de la etapa 02 Alcance y Propuesta Clara"
+        },
+        "deliver": {
+          "number": "03",
+          "title": "Ejecución y Puesta en Marcha",
+          "description": "Construimos, validamos contigo y publicamos en producción lista para generar valor y escalar.",
+          "alt": "Ícono de la etapa 03 Ejecución y Puesta en Marcha"
+        }
+      }
+    },
+    "faq": {
+      "eyebrow": "Preguntas Frecuentes",
+      "title": "Respuestas Directas antes de Contactar",
+      "subtitle": "Aclaraciones concretas sobre plazos, propuesta, propiedad y arranque.",
+      "items": {
+        "timeline": {
+          "question": "¿Cuánto tarda en salir a producción una entrega rápida?",
+          "answer": "Trabajamos con recortes acotados de despliegue ágil: tras la alineación inicial del diagnóstico, enviamos propuesta por escrito con fecha cerrada según tu necesidad."
+        },
+        "pricing": {
+          "question": "¿Por qué no hay precios fijos publicados en pantalla?",
+          "answer": "Cada empresa tiene distinto volumen de páginas, reglas o registros. Con el diagnóstico en tres clics cotizamos exactamente lo que necesitas, sin pagar por funciones ociosas."
+        },
+        "materials": {
+          "question": "¿Qué necesito tener listo antes de escribir por WhatsApp?",
+          "answer": "Solo tu necesidad principal y el momento actual del negocio. Textos, referencias visuales o planillas de ejemplo se ordenan juntos tras el primer contacto."
+        },
+        "ownership": {
+          "question": "Tras la entrega, ¿todo queda en mi dominio y bajo mi control?",
+          "answer": "Sí. Sitios web, paneles administrativos, automatizaciones y bases depuradas se entregan en el dominio o entorno acordado con documentación clara."
+        }
+      }
+    },
+    "ctaBanner": {
+      "eyebrow": "¿Listo para Avanzar?",
+      "title": "Lleva tu iniciativa a producción con ejecución integral.",
+      "subtitle": "Envía tu diagnóstico por WhatsApp o explora los 33 proyectos del portafolio completo de Dula.One.",
+      "ctaPrimary": "Enviar Diagnóstico en WhatsApp",
+      "ctaSecondary": "Ver Portafolio Completo",
+      "waMessage": "Dula, Ajudae! Estoy en la página de inicio rápido y quiero alinear un proyecto."
+    },
+    "seo": {
+      "pageName": "Inicia tu Proyecto Rápido — Dula.One",
+      "serviceName": "Diagnóstico y Servicios Rápidos Dula.One"
+    }
+  },
+  "notFound": {
+    "meta": {
+      "title": "404 — Señal Fuera de Órbita | Dula.One",
+      "description": "No encontramos esta página en dula.one. Vuelve al inicio, explora los proyectos realizados o inicia tu diagnóstico rápido en 3 clics."
+    },
+    "langGroupAria": "Seleccionar idioma de la página 404",
+    "homeAria": "Dula.One — Volver a la página inicial",
+    "eyebrow": "404 · Señal Fuera de Órbita",
+    "title": "No encontramos esta coordenada.",
+    "telemetryPrefix": "> ruta:",
+    "telemetryStatus": "status: 404",
+    "subtitle": "Es posible que esta dirección haya cambiado de ruta o ya no exista. Elige uno de los accesos directos para continuar en Dula.One.",
+    "interactiveHint": "Mueve el cursor o toca sobre el 404 para interactuar con el campo gravitacional.",
+    "ctaHome": "Volver al Inicio",
+    "ctaProjects": "Ver Portafolio y Casos",
+    "ctaFunnel": "Diagnóstico en 3 Clics",
+    "ctaWhatsApp": "Hablar por WhatsApp",
+    "waMessage": "Dula, Ajudae! Abrí un enlace roto en dula.one y quisiera conversar con el equipo."
   }
 }
