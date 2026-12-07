@@ -13,14 +13,14 @@ const LOCALE_SCROLL_STORAGE_KEY = 'dula_locale_scroll_v1';
 const LOCALE_SCROLL_MAX_AGE_MS = 15000;
 
 /**
- * Resolve o tipo de pagina atual (`home`, `funnel` ou `projects`) para isolar restauracoes entre paginas distintas.
+ * Resolve o tipo de pagina atual (`home`, `funnel`, `visual` ou `projects`) para isolar restauracoes entre paginas distintas.
  *
  * @param {Document | null | undefined} root Documento analisado.
- * @returns {'home' | 'funnel' | 'projects'} Identificador da pagina.
+ * @returns {'home' | 'funnel' | 'visual' | 'projects'} Identificador da pagina.
  */
 function resolvePageKind(root) {
   const pageType = root?.body?.dataset?.page;
-  if (pageType === 'home' || pageType === 'funnel') {
+  if (pageType === 'home' || pageType === 'funnel' || pageType === 'visual') {
     return pageType;
   }
   return 'projects';
@@ -408,6 +408,14 @@ export class HeaderController {
         this.eventBus?.emit(APP_EVENTS.PROJECTS_BRIDGE_CLICKED, {
           targetPath: projectsBridge.getAttribute('href') || '',
           sourceSection: resolveSectionContext(projectsBridge),
+        });
+      }
+
+      const visualBridge = target.closest('[data-visual-link]');
+      if (visualBridge) {
+        this.eventBus?.emit(APP_EVENTS.VISUAL_BRIDGE_CLICKED, {
+          targetPath: visualBridge.getAttribute('href') || '',
+          sourceSection: resolveSectionContext(visualBridge),
         });
       }
 

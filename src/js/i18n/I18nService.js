@@ -96,7 +96,7 @@ export class I18nService {
   static async loadDictionary(locale = 'pt-BR') {
     const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'pt-BR';
     const dictionaryUrl = new URL(`./translations/${safeLocale}.json`, import.meta.url);
-    const response = await fetch(dictionaryUrl, { cache: 'no-cache' });
+    const response = await fetch(dictionaryUrl, { cache: 'default' });
     if (!response.ok) {
       throw new Error(`Falha ao carregar dicionario de idioma "${safeLocale}" (${response.status}).`);
     }
@@ -112,24 +112,23 @@ export class I18nService {
    */
   static async loadWithFallback(locale = 'pt-BR') {
     const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'pt-BR';
-    let fallbackDictionary = {};
-
-    try {
-      fallbackDictionary = await I18nService.loadDictionary('pt-BR');
-    } catch {
-      fallbackDictionary = {};
-    }
 
     if (safeLocale === 'pt-BR') {
-      return { dictionary: fallbackDictionary, fallbackDictionary };
+      try {
+        const fallbackDictionary = await I18nService.loadDictionary('pt-BR');
+        return { dictionary: fallbackDictionary, fallbackDictionary };
+      } catch {
+        return { dictionary: {}, fallbackDictionary: {} };
+      }
     }
 
-    try {
-      const dictionary = await I18nService.loadDictionary(safeLocale);
-      return { dictionary, fallbackDictionary };
-    } catch {
-      return { dictionary: {}, fallbackDictionary };
-    }
+    const [fallbackResult, localeResult] = await Promise.allSettled([
+      I18nService.loadDictionary('pt-BR'),
+      I18nService.loadDictionary(safeLocale),
+    ]);
+    const fallbackDictionary = fallbackResult.status === 'fulfilled' ? fallbackResult.value : {};
+    const dictionary = localeResult.status === 'fulfilled' ? localeResult.value : {};
+    return { dictionary, fallbackDictionary };
   }
 
   /**
@@ -258,9 +257,11 @@ export class I18nService {
         ? 'home.meta'
         : pageType === 'funnel'
           ? 'funnelPage.meta'
-          : pageType === 'not-found'
-            ? 'notFound.meta'
-            : 'meta';
+          : pageType === 'visual'
+            ? 'visualPage.meta'
+            : pageType === 'not-found'
+              ? 'notFound.meta'
+              : 'meta';
     const metaTitle = this.t(`${metaPrefix}.title`);
     if (metaTitle) {
       doc.title = metaTitle;

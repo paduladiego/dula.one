@@ -19,7 +19,8 @@
 | **Milestone 11** | Fechamento Final Multi-Idioma (`EN` e `ES`) sobre 100% do Site Concluído em `PT-BR` | Done | `2 / 2` |
 | **Milestone 12** | Expansão do Portfólio Público (Novos Projetos Autorizados & Links Oficiais em `PT`/`EN`/`ES`) | Done | `5 / 5` |
 | **Milestone 13** | Páginas Funil Dedicadas, Página 404 Interativa & Guia Interno B2B | In Progress | `3 / 4` entregas técnicas |
-| **Milestone 14** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | In Progress | `2 / 3` |
+| **Milestone 14** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | Done | `3 / 3` |
+| **Milestone 15** | Vitrine Visual (`/visual/`), Lente Dupla (`Engenharia \| Visual`) & Faixa Visual na Home | Done | `6 / 6` |
 
 ---
 
@@ -205,9 +206,35 @@
 
 ## Milestone 14 — Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/`
 
-- [x] **Issue 14.1 — Consolidar e validar a suíte completa de testes automatizados (Home + `/projetos/` + Páginas Funil nos 3 idiomas)**
-  - *Critério de pronto:* Todos os testes automatizados aprovados cobrindo consultas OOP, bloqueio NDA e ocultação nominal de empregadores, paridade 100% em três idiomas, fallback, páginas funil, modo `?foco=`, LGPD, ausência de estilos inline, piso tipográfico e integridade de links.
-- [ ] **Issue 14.2 — Homologar todas as rotas e fluxos interativos em navegador nas 5 resoluções**
-  - *Critério de pronto:* Verificação completa em desktop, tablet e celular na Home (`/`, `/en/`, `/es/`), em `/projetos/` (`/projetos/`, `/projetos/en/`, `/projetos/es/`), nas Páginas Funil de divulgação, nos links `?foco=...`, no diagnóstico de WhatsApp e no banner LGPD, sem erros de console, falhas de rede ou estouro horizontal.
-- [x] **Issue 14.3 — Gerar o pacote final `00_Dist/` somente após comando explícito do usuário**
-  - *Critério de pronto:* Execução autorizada gerando as versões estáticas otimizadas da Home, de `/projetos/` e das Páginas Funil em Português, Inglês e Espanhol com regras de segurança prontas para publicação na hospedagem.
+- [x] **Issue 14.1 — Consolidar e validar a suíte completa de testes automatizados (Home + `/projetos/` + `/visual/` + Páginas Funil + `404` nos 3 idiomas)**
+  - *Critério de pronto:* Suíte integral com `40 / 40` testes aprovados cobrindo consultas OOP, bloqueio NDA e ocultação nominal de empregadores, paridade 100% em três idiomas, fallback, páginas funil, `/visual/`, `404`, modo `?foco=`, LGPD (GA4/Clarity explícitos), ausência de estilos inline, piso tipográfico e integridade de links.
+- [x] **Issue 14.2 — Homologar todas as rotas e fluxos interativos em navegador e validar métricas de produção na Hostinger**
+  - *Critério de pronto:* Verificação completa em desktop e celular concluída e validada no ar em `https://dula.one/` (2026-12-06): **Google PageSpeed Insights Desktop `100/100/100/100` + `2/2` Navegação Agêntica**, **Mobile `99/100/100/100` + `2/2` (`TBT 0ms`, `CLS 0.000`, `LCP 1.5s`)**, e **Hostinger Speed Test / Chrome Lighthouse `96–100` Perf + `100` A11y / Boas Práticas / SEO**.
+- [x] **Issue 14.3 — Gerar e publicar o pacote final `00_Dist/` após comando explícito do usuário**
+  - *Critério de pronto:* Pacote de produção gerado em `00_Dist/` (`283` arquivos estáticos com poda seletiva de `assets/visual/` + `13` rotas pré-renderizadas + `robots.txt` + `sitemap.xml` + `.htaccess` endurecido com HSTS/cache/compressão) e publicado em produção na Hostinger.
+
+---
+
+## Milestone 15 — Vitrine Visual (`/visual/`), Lente Dupla (`Engenharia | Visual`) & Faixa Visual na Home
+
+- [x] **Issue 15.1 — Construir a Vitrine Visual (`/visual/`) em arquitetura 90% Visual-First (`VisualShowcaseRepository`, `VisualShowcaseView` e `VisualLightboxController`)**
+  - *Critério de pronto:* Nova página `src/visual.html` + `src/styles/visual.css` organizada em 3 palcos (Sites Imersivos com captura real vertical estilo cardápio do Somos Oranges, Vídeos & Animações com IA com fachada YouTube sob clique e Softwares/Webapps livres de NDA), Lightbox nativo `<dialog closedby="any">` com quadro rolável e zero CSS inline.
+- [x] **Issue 15.2 — Conectar o Seletor de Lente (`Engenharia | Visual`) entre `/projetos/` e `/visual/` e adicionar a Faixa Visual enxuta na Home (`/`)**
+  - *Critério de pronto:* Controle segmentado `.lens-switcher` presente no topo de `/projetos/` e `/visual/` e faixa `#vitrine-visual` com 3 previews clicáveis (`loading="lazy" decoding="async"`) integrada à Home preservando integralmente as 7 seções originais.
+- [x] **Issue 15.3 — Integrar `/visual/` ao motor de pré-renderização multi-idioma (`PT`/`EN`/`ES`), SEO/GEO (`12` rotas no `sitemap.xml`), `devServer.mjs`, `build.mjs` e `syncAssets.mjs`**
+  - *Critério de pronto:* Rotas `/visual/`, `/visual/en/` e `/visual/es/` atendidas ao vivo no servidor local e empacotadas em `00_Dist/visual/`, com 100% de paridade nos dicionários JSON, fallback `pt-BR` e sincronização das 9 peças em `00_DevInfo/Assets/Visual/` → `src/assets/visual/`.
+- [x] **Issue 15.4 — Estender a suíte automatizada (`npm test`) e telemetria LGPD para cobrir integralmente `/visual/`**
+  - *Critério de pronto:* Cobertura completa nas suítes de integridade, padrões HTML/NewDreams, NDA Zero-Leak, i18n, CWV, efeitos GPU, orçamento por rota CSS (`<= 75 KB`), WCAG 2.2 AA e eventos LGPD em `TelemetryService`.
+- [x] **Issue 15.5 — Galeria dinâmica multi-imagem automática (`visualManifestBuilder.mjs`), grade uniforme 2x2 no Palco 1, novos cases (`iinoc.com` + `Duszt iinocKids Manager`) e copywriting revisado nos 3 idiomas**
+  - *Critério de pronto:* Varredura recursiva de `src/assets/visual/` reconhecendo subpastas e prefixos em `.webp`/`.jpg`/`.png`/`.svg`, Lightbox interativo com navegação por setas/miniaturas/teclado e rolagem integral sem bordas laterais para capturas de página inteira, remoção temporária de AeroPost em `/visual/`, adição de `iinoc.com` (com aviso de fase alicerce) e `Duszt iinocKids Manager` (em `/visual/` e `/projetos/`), além de sincronização aditiva que preserva capturas do usuário.
+- [x] **Issue 15.6 — Homologar todas as capturas reais em `/visual/` nas 5 resoluções e regenerar `00_Dist/`**
+  - *Critério de pronto:* Execução de `npm run sync-assets`, `npm run build` e `npm test` concluída sem falhas (`40 / 40` testes aprovados), com as 11 peças reais homologadas (incluindo `NE.ON(E) Pong` e `WhatsLink` separados e `youtubeId: 'WXmMPx1fg5U'` ativo em `Kizuna 2026`), pacote publicado em `00_Dist/` e validado no ar.
+
+---
+
+## Backlog Opcional Pós-Lançamento (Não Bloqueante)
+
+Itens mapeados apenas como melhorias incrementais opcionais — não impedem operação nem evoluções futuras:
+- [ ] **Refatoração DRY/SSOT de utilitários internos (opcional):** Unificar as 6 pequenas duplicidades levantadas na auditoria técnica (`VISUAL_ITEM_IDS` entre `visualManifestBuilder.mjs` e `VisualShowcaseRepository.js`; helpers de `<dialog>` entre `CaseDialogController.js` e `VisualLightboxController.js`; mapas de rotas canônicas entre `i18nPrerender.mjs` e `seoFilesGenerator.mjs`; `VALID_STAGES` em `VisualShowcaseView.js` vs `VisualShowcaseRepository.getCategories()`; `upsertImgAttribute` vs `upsertTagAttribute`; e revisão de uso de `brand/logo-dula-one-mono.svg`).
+- [ ] **Arquivo `/llms.txt` na raiz (opcional):** Criação de resumo estruturado em texto plano para ampliar ainda mais a cobertura de GEO / indexação por modelos de IA.
+- [ ] **Acompanhamento comercial B2B (Issues `13.4` e `13.5`):** Guia interno `00_DevInfo/B2B-OUTREACH-FUNNEL.md` e meta pós-publicação de prospecção B2B utilizando as rotas já publicadas.

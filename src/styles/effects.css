@@ -83,23 +83,27 @@
     animation: dula-shiny-sweep 7s ease-in-out infinite;
   }
 
-  /* Entrada cinetica suave na Hero da Home e de Projetos sem ocultar opacity (zero atraso no LCP) */
+  /* Entrada cinetica suave na Hero da Home, Projetos e Vitrine Visual sem ocultar opacity (zero atraso no LCP) */
   body[data-page="home"] .hero-copy > *,
-  body[data-page="projects"] .projects-hero-stage > * {
+  body[data-page="projects"] .projects-hero-stage > *,
+  body[data-page="visual"] .visual-hero-stage > * {
     animation: dula-hero-settle 560ms var(--ease-out-strong) both;
   }
 
   body[data-page="home"] .hero-copy > *:nth-child(2),
-  body[data-page="projects"] .projects-hero-stage > *:nth-child(2) {
+  body[data-page="projects"] .projects-hero-stage > *:nth-child(2),
+  body[data-page="visual"] .visual-hero-stage > *:nth-child(2) {
     animation-delay: 45ms;
   }
 
   body[data-page="home"] .hero-copy > *:nth-child(3),
-  body[data-page="projects"] .projects-hero-stage > *:nth-child(3) {
+  body[data-page="projects"] .projects-hero-stage > *:nth-child(3),
+  body[data-page="visual"] .visual-hero-stage > *:nth-child(3) {
     animation-delay: 90ms;
   }
 
-  body[data-page="home"] .hero-copy > *:nth-child(4) {
+  body[data-page="home"] .hero-copy > *:nth-child(4),
+  body[data-page="visual"] .visual-hero-stage > *:nth-child(4) {
     animation-delay: 135ms;
   }
 
@@ -161,13 +165,14 @@
 }
 
 /* =========================================================================
-   Camada espacial 2.5D viva em 2 estagios (Home, /projetos/ e /comecar/)
+   Camada espacial 2.5D viva em 2 estagios (Home, /projetos/, /visual/ e /comecar/)
    - Estagio 1: deriva GPU continua da imagem Hero + paralaxe `--space-mx/my`
    - Estagio 2: canvas fixo pos-load atras das secoes e vidros `.glass`
    ========================================================================= */
 @media (prefers-reduced-motion: no-preference) {
   body[data-page="home"] .hero-section,
   body[data-page="projects"] .hero-section,
+  body[data-page="visual"] .hero-section,
   body[data-page="funnel"] .hero-section {
     position: relative;
     overflow: clip;
@@ -176,6 +181,7 @@
 
   body[data-page="home"] .hero-section::before,
   body[data-page="projects"] .hero-section::before,
+  body[data-page="visual"] .hero-section::before,
   body[data-page="funnel"] .hero-section::before {
     content: "";
     position: absolute;
@@ -192,6 +198,7 @@
 
   body[data-page="home"] .hero-section::after,
   body[data-page="projects"] .hero-section::after,
+  body[data-page="visual"] .hero-section::after,
   body[data-page="funnel"] .hero-section::after {
     content: "";
     position: absolute;
@@ -209,14 +216,17 @@
 
 body[data-page="home"] .hero-section > .container,
 body[data-page="projects"] .hero-section > .container,
+body[data-page="visual"] .hero-section > .container,
 body[data-page="funnel"] .hero-section > .container,
 body[data-page="home"] .page-section,
 body[data-page="projects"] .page-section,
+body[data-page="visual"] .page-section,
 body[data-page="funnel"] .page-section,
 body[data-page="projects"] .projects-metrics-band,
 body[data-page="funnel"] .funnel-trust-band,
 body[data-page="home"] .site-footer,
 body[data-page="projects"] .site-footer,
+body[data-page="visual"] .site-footer,
 body[data-page="funnel"] .site-footer {
   position: relative;
   z-index: 2;
@@ -328,16 +338,26 @@ body[data-page="funnel"] .site-footer {
   }
 }
 
+/* Evita repaints continuos em smartphones preservando o brilho cromatico estatico no titulo Hero */
+@media (max-width: 768px) {
+  .hero-title--home .hero-title-highlight,
+  .gradient-text-hero {
+    animation: none;
+  }
+}
+
 /* Desligamento integral para usuarios com preferencia de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   .hero-title--home .hero-title-highlight,
   .gradient-text-hero,
   body[data-page="home"] .hero-copy > *,
   body[data-page="projects"] .projects-hero-stage > *,
+  body[data-page="visual"] .visual-hero-stage > *,
   .home-process-track::after,
   .home-process-step .home-process-orb,
   body[data-page="home"] .hero-section::before,
   body[data-page="projects"] .hero-section::before,
+  body[data-page="visual"] .hero-section::before,
   body[data-page="funnel"] .hero-section::before {
     animation: none !important;
   }
@@ -350,6 +370,8 @@ body[data-page="funnel"] .site-footer {
   body[data-page="home"] .hero-section::after,
   body[data-page="projects"] .hero-section::before,
   body[data-page="projects"] .hero-section::after,
+  body[data-page="visual"] .hero-section::before,
+  body[data-page="visual"] .hero-section::after,
   body[data-page="funnel"] .hero-section::before,
   body[data-page="funnel"] .hero-section::after {
     display: none !important;

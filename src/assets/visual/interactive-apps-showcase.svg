@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title-arcade">
+  <title id="title-arcade">NE.ON(E) Pong Arcade Interactive Web Experience</title>
+  <defs>
+    <radialGradient id="arc-bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#15113d"/>
+      <stop offset="65%" stop-color="#07081c"/>
+      <stop offset="100%" stop-color="#040511"/>
+    </radialGradient>
+    <linearGradient id="arc-trail" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#00f2ff" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#00f2ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff00e5" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="arc-neon" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#arc-bg)"/>
+
+  <!-- Moldura da Arena -->
+  <rect x="96" y="88" width="1088" height="624" rx="26" fill="#06081a" fill-opacity="0.88" stroke="#00f2ff" stroke-opacity="0.38" stroke-width="2.5"/>
+
+  <!-- Grade Sutil da Arena -->
+  <g stroke="#673de6" stroke-opacity="0.16" stroke-width="1">
+    <line x1="96" y1="244" x2="1184" y2="244"/>
+    <line x1="96" y1="400" x2="1184" y2="400"/>
+    <line x1="96" y1="556" x2="1184" y2="556"/>
+    <line x1="368" y1="88" x2="368" y2="712"/>
+    <line x1="912" y1="88" x2="912" y2="712"/>
+  </g>
+
+  <!-- Linha Central Tracejada -->
+  <line x1="640" y1="112" x2="640" y2="688" stroke="#f7f7f7" stroke-opacity="0.28" stroke-width="4" stroke-dasharray="18 18"/>
+
+  <!-- Placar Geometrico Minimalista -->
+  <rect x="524" y="128" width="54" height="12" rx="6" fill="#00f2ff" fill-opacity="0.85"/>
+  <rect x="702" y="128" width="54" height="12" rx="6" fill="#ff00e5" fill-opacity="0.85"/>
+
+  <!-- Raquete Esquerda (Ciano) -->
+  <rect x="164" y="256" width="24" height="176" rx="12" fill="#00f2ff" fill-opacity="0.42" filter="url(#arc-neon)"/>
+  <rect x="164" y="256" width="24" height="176" rx="12" fill="#00f2ff"/>
+
+  <!-- Raquete Direita (Magenta) -->
+  <rect x="1092" y="368" width="24" height="176" rx="12" fill="#ff00e5" fill-opacity="0.42" filter="url(#arc-neon)"/>
+  <rect x="1092" y="368" width="24" height="176" rx="12" fill="#ff00e5"/>
+
+  <!-- Rastro da Esfera de Energia -->
+  <path d="M210 340 L768 446" stroke="url(#arc-trail)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M260 350 L768 446" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Esfera Neon Central -->
+  <circle cx="776" cy="448" r="46" fill="#ff00e5" fill-opacity="0.34" filter="url(#arc-neon)"/>
+  <circle cx="776" cy="448" r="22" fill="#ffffff" stroke="#00f2ff" stroke-width="4"/>
+
+  <!-- Barra de HUD Inferior -->
+  <rect x="460" y="644" width="360" height="36" rx="18" fill="#101334" stroke="#00f2ff" stroke-opacity="0.3"/>
+  <circle cx="496" cy="662" r="7" fill="#00f2ff"/>
+  <rect x="520" y="656" width="110" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.72"/>
+  <rect x="656" y="656" width="128" height="12" rx="6" fill="#ff00e5" fill-opacity="0.62"/>
+</svg>

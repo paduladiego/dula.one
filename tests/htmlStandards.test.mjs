@@ -48,8 +48,8 @@ async function collectFilesByExtensions(baseDir, allowedExtensions) {
   return collected;
 }
 
-test('Documentos src/index.html, src/home.html, src/funnel.html e src/404.html devem estar 100% livres de atributos style inline', async () => {
-  for (const fileName of ['index.html', 'home.html', 'funnel.html', '404.html']) {
+test('Documentos src/index.html, src/home.html, src/funnel.html, src/visual.html e src/404.html devem estar 100% livres de atributos style inline', async () => {
+  for (const fileName of ['index.html', 'home.html', 'funnel.html', 'visual.html', '404.html']) {
     const html = await readFile(path.join(SRC_DIR, fileName), 'utf8');
     const inlineStyleMatches = html.match(/\sstyle\s*=\s*["'][^"']*["']/gi) ?? [];
 
@@ -103,6 +103,7 @@ test('Marca parceira NewDreams deve usar grafia bicolor oficial (#00d4ff e #ff24
     ['index.html', 4],
     ['home.html', 1],
     ['funnel.html', 1],
+    ['visual.html', 1],
   ]) {
     const htmlDoc = await readFile(path.join(SRC_DIR, fileName), 'utf8');
     const docBodyMatch = htmlDoc.match(/<body[\s\S]*?<\/body>/i);
@@ -203,7 +204,7 @@ test('Marca oficial deve ser grafada estritamente como Dula.One (nunca Dula One)
   assert.equal(brandRepository.getConfig().brandName, 'Dula.One');
 
   const forbiddenBrandPattern = /\bDula(?:\s+|%20)One\b/i;
-  for (const fileName of ['index.html', 'home.html']) {
+  for (const fileName of ['index.html', 'home.html', 'funnel.html', 'visual.html', '404.html']) {
     const html = await readFile(path.join(SRC_DIR, fileName), 'utf8');
     assert.ok(html.includes('Dula.One'), `Grafia oficial Dula.One esperada em src/${fileName}`);
     assert.doesNotMatch(

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="whatslink-title whatslink-desc">
+  <title id="whatslink-title">WhatsLink — Gerador Instantâneo de Links para WhatsApp</title>
+  <desc id="whatslink-desc">Interface do aplicativo web WhatsLink em apps.dula.one/whatslink/ para gerar links personalizados do WhatsApp e QR Code em segundos.</desc>
+  <defs>
+    <linearGradient id="wl-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050617" />
+      <stop offset="55%" stop-color="#0a1026" />
+      <stop offset="100%" stop-color="#0d1b2a" />
+    </linearGradient>
+    <linearGradient id="wl-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2ff" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#wl-bg)" />
+
+  <rect x="88" y="64" width="1104" height="672" rx="22" fill="#090e21" stroke="#00f2ff" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="88" y="64" width="1104" height="56" rx="22" fill="#0f172a" />
+  <circle cx="128" cy="92" r="7" fill="#ff245c" />
+  <circle cx="154" cy="92" r="7" fill="#f59e0b" />
+  <circle cx="180" cy="92" r="7" fill="#10b981" />
+  <text x="640" y="97" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">apps.dula.one/whatslink/ — Gerador de Link &amp; QR WhatsApp</text>
+
+  <rect x="132" y="156" width="548" height="532" rx="18" fill="#0c142c" stroke="#1e293b" stroke-width="1.5" />
+  <text x="168" y="204" fill="#00f2ff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">CRIE SEU LINK EM SEGUNDOS</text>
+  <text x="168" y="240" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="800">WhatsLink · Dula.One</text>
+
+  <text x="168" y="294" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Número do WhatsApp (com DDD)</text>
+  <rect x="168" y="308" width="476" height="52" rx="12" fill="#050816" stroke="#00f2ff" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="192" y="340" fill="#f8fafc" font-family="monospace" font-size="16">+55 (11) 9 4265-9089</text>
+
+  <text x="168" y="396" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Mensagem pré-preenchida</text>
+  <rect x="168" y="410" width="476" height="128" rx="12" fill="#050816" stroke="#334155" stroke-width="1.5" />
+  <text x="192" y="446" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Olá! Vim pelo link inteligente e</text>
+  <text x="192" y="474" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">quero solicitar um orçamento rápido.</text>
+
+  <rect x="168" y="576" width="232" height="54" rx="27" fill="url(#wl-accent)" />
+  <text x="284" y="609" text-anchor="middle" fill="#050816" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Gerar &amp; Copiar Link</text>
+
+  <rect x="416" y="576" width="228" height="54" rx="27" fill="#0f172a" stroke="#00f2ff" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="530" y="609" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Testar no WhatsApp ↗</text>
+
+  <rect x="712" y="156" width="436" height="532" rx="18" fill="#0c142c" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.5" />
+  <text x="930" y="204" text-anchor="middle" fill="#10b981" font-family="system-ui, sans-serif" font-size="14" font-weight="700">PRONTO PARA COMPARTILHAR</text>
+
+  <rect x="810" y="236" width="240" height="240" rx="18" fill="#f8fafc" />
+  <g fill="#050816">
+    <rect x="836" y="262" width="54" height="54" rx="8" />
+    <rect x="846" y="272" width="34" height="34" rx="4" fill="#f8fafc" />
+    <rect x="854" y="280" width="18" height="18" rx="3" />
+
+    <rect x="970" y="262" width="54" height="54" rx="8" />
+    <rect x="980" y="272" width="34" height="34" rx="4" fill="#f8fafc" />
+    <rect x="988" y="280" width="18" height="18" rx="3" />
+
+    <rect x="836" y="396" width="54" height="54" rx="8" />
+    <rect x="846" y="406" width="34" height="34" rx="4" fill="#f8fafc" />
+    <rect x="854" y="414" width="18" height="18" rx="3" />
+
+    <rect x="908" y="270" width="16" height="16" rx="3" />
+    <rect x="936" y="286" width="16" height="16" rx="3" />
+    <rect x="908" y="308" width="16" height="28" rx="3" />
+    <rect x="936" y="328" width="28" height="16" rx="3" />
+    <rect x="844" y="336" width="32" height="16" rx="3" />
+    <rect x="892" y="352" width="20" height="20" rx="4" fill="#10b981" />
+    <rect x="974" y="336" width="22" height="32" rx="3" />
+    <rect x="916" y="396" width="24" height="24" rx="3" />
+    <rect x="952" y="388" width="20" height="20" rx="3" />
+    <rect x="986" y="404" width="32" height="32" rx="4" />
+    <rect x="916" y="432" width="54" height="16" rx="3" />
+  </g>
+
+  <rect x="748" y="508" width="364" height="52" rx="12" fill="#050816" stroke="#10b981" stroke-opacity="0.5" stroke-width="1.5" />
+  <text x="930" y="539" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="14">wa.me/5511942659089?text=...</text>
+
+  <text x="930" y="608" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14">Zero dependências • Processamento 100% no navegador</text>
+  <text x="930" y="634" text-anchor="middle" fill="#00f2ff" font-family="system-ui, sans-serif" font-size="14" font-weight="600">apps.dula.one/whatslink/</text>
+</svg>

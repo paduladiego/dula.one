@@ -1,0 +1,166 @@
+{
+  "items": {
+    "somos-oranges-menu": [
+      {
+        "src": "./assets/visual/somos-oranges-showcase.webp",
+        "width": 1921,
+        "height": 5001,
+        "isTallPage": true,
+        "isRealCapture": true
+      }
+    ],
+    "castelobruxo-iinocia": [
+      {
+        "src": "./assets/visual/castelobruxo-showcase-citadel.webp",
+        "width": 1672,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/castelobruxo-showcase-forest.webp",
+        "width": 1672,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/castelobruxo-showcase-fruits.webp",
+        "width": 1672,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/castelobruxo-showcase-lagoon.webp",
+        "width": 1672,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/castelobruxo-showcase.webp",
+        "width": 1672,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/castelobruxo-showcase-site.webp",
+        "width": 1921,
+        "height": 6546,
+        "isTallPage": true,
+        "isRealCapture": true
+      }
+    ],
+    "newdreams-gallery-web": [
+      {
+        "src": "./assets/visual/newdreams-showcase-portifolio-hero.webp",
+        "width": 1671,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/newdreams-showcase-site.webp",
+        "width": 1921,
+        "height": 7547,
+        "isTallPage": true,
+        "isRealCapture": true
+      }
+    ],
+    "iinoc-portal": [
+      {
+        "src": "./assets/visual/iinoc-showcase-site-duszt.webp",
+        "width": 1921,
+        "height": 4300,
+        "isTallPage": true,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/iinoc-showcase-site.webp",
+        "width": 1921,
+        "height": 3229,
+        "isTallPage": true,
+        "isRealCapture": true
+      }
+    ],
+    "iinockids-youtube-ai": [
+      {
+        "src": "./assets/visual/iinockids-ai-showcase.webp",
+        "width": 1672,
+        "height": 941,
+        "isTallPage": false,
+        "isRealCapture": true
+      }
+    ],
+    "kizuna-festival-japao": [
+      {
+        "src": "./assets/visual/kizuna2026-showcase-site-totem.webp",
+        "width": 1921,
+        "height": 1015,
+        "isTallPage": false,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/kizuna2026-showcase-site-totem-fukuoka.webp",
+        "width": 1921,
+        "height": 2321,
+        "isTallPage": true,
+        "isRealCapture": true
+      },
+      {
+        "src": "./assets/visual/kizuna2026-showcase-site-totem-okinawa.webp",
+        "width": 1921,
+        "height": 2321,
+        "isTallPage": true,
+        "isRealCapture": true
+      }
+    ],
+    "ia-audiovisual-direction": [
+      {
+        "src": "./assets/visual/ai-pipeline-showcase.webp",
+        "width": 1376,
+        "height": 768,
+        "isTallPage": false,
+        "isRealCapture": true
+      }
+    ],
+    "fracta-media-studio": [
+      {
+        "src": "./assets/visual/fracta-showcase-app.webp",
+        "width": 1317,
+        "height": 854,
+        "isTallPage": false,
+        "isRealCapture": true
+      }
+    ],
+    "iinockids-manager-app": [
+      {
+        "src": "./assets/visual/iinockids-manager-showcase.svg",
+        "width": 1280,
+        "height": 800,
+        "isTallPage": false,
+        "isRealCapture": false
+      }
+    ],
+    "neone-interactive-apps": [
+      {
+        "src": "./assets/visual/interactive-apps-showcase.svg",
+        "width": 1280,
+        "height": 800,
+        "isTallPage": false,
+        "isRealCapture": false
+      }
+    ],
+    "whatslink-app": [
+      {
+        "src": "./assets/visual/whatslink-app-showcase.webp",
+        "width": 1708,
+        "height": 898,
+        "isTallPage": false,
+        "isRealCapture": true
+      }
+    ]
+  }
+}

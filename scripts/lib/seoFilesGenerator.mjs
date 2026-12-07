@@ -1,8 +1,8 @@
 /**
  * Gerador compartilhado de `robots.txt` e `sitemap.xml` multi-idioma (`Dula.One`).
  *
- * Responsabilidade: manter como fonte unica de verdade as 9 rotas canonicas
- * (`Home`, `Projetos` e `Funil /comecar/` em `pt-BR`, `en` e `es`) com matriz
+ * Responsabilidade: manter como fonte unica de verdade as 12 rotas canonicas
+ * (`Home`, `Projetos`, `Vitrine Visual /visual/` e `Funil /comecar/` em `pt-BR`, `en` e `es`) com matriz
  * `xhtml:link hreflang` completa (`pt-BR`, `en`, `es`, `x-default`) para indexacao
  * no Google Search Console e consumo consistente por `build.mjs` e `devServer.mjs`.
  */
@@ -28,6 +28,16 @@ export const SEO_ROUTE_CLUSTERS = Object.freeze([
       'pt-BR': `${SITE_ORIGIN}/projetos/`,
       en: `${SITE_ORIGIN}/projetos/en/`,
       es: `${SITE_ORIGIN}/projetos/es/`,
+    }),
+  }),
+  Object.freeze({
+    key: 'visual',
+    changefreq: 'weekly',
+    priority: '0.9',
+    urls: Object.freeze({
+      'pt-BR': `${SITE_ORIGIN}/visual/`,
+      en: `${SITE_ORIGIN}/visual/en/`,
+      es: `${SITE_ORIGIN}/visual/es/`,
     }),
   }),
   Object.freeze({

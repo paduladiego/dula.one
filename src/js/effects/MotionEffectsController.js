@@ -12,6 +12,10 @@ const REVEAL_SELECTOR = [
   '.home-results-grid',
   '.home-process-track',
   '.home-alliance-strip',
+  '.home-visual-grid',
+  '.visual-sites-grid',
+  '.visual-cinema-grid',
+  '.visual-apps-grid',
   '.projects-metrics-band',
   '.projects-featured-grid',
   '.projects-workbench',
@@ -156,13 +160,24 @@ export class MotionEffectsController {
   initMagneticButtons() {
     const buttons = this.root.querySelectorAll(MAGNETIC_SELECTOR);
     for (const button of buttons) {
-      const onMove = (event) => {
-        const rect = button.getBoundingClientRect();
+      let cachedRect = null;
+      let magFrameId = null;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      const refreshRect = () => {
+        cachedRect = button.getBoundingClientRect();
+      };
+
+      const applyMagneticFrame = () => {
+        magFrameId = null;
+        const rect = cachedRect || button.getBoundingClientRect();
+        cachedRect = rect;
         if (!rect.width || !rect.height) {
           return;
         }
-        const relX = (event.clientX - rect.left) / rect.width - 0.5;
-        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+        const relX = (lastPointerX - rect.left) / rect.width - 0.5;
+        const relY = (lastPointerY - rect.top) / rect.height - 0.5;
         const magX = Math.max(-MAX_MAGNETIC_OFFSET_PX, Math.min(MAX_MAGNETIC_OFFSET_PX, relX * 8));
         const magY = Math.max(-MAX_MAGNETIC_OFFSET_PX, Math.min(MAX_MAGNETIC_OFFSET_PX, relY * 8));
         button.style.setProperty('--mag-x', `${magX.toFixed(1)}px`);
@@ -170,15 +185,39 @@ export class MotionEffectsController {
         button.setAttribute('data-magnetic-active', 'true');
       };
 
+      const onMove = (event) => {
+        lastPointerX = event.clientX;
+        lastPointerY = event.clientY;
+        if (magFrameId !== null) {
+          return;
+        }
+        if (typeof this.windowObj.requestAnimationFrame === 'function') {
+          magFrameId = this.windowObj.requestAnimationFrame(applyMagneticFrame);
+        } else {
+          applyMagneticFrame();
+        }
+      };
+
       const onLeave = () => {
+        if (magFrameId !== null && typeof this.windowObj.cancelAnimationFrame === 'function') {
+          this.windowObj.cancelAnimationFrame(magFrameId);
+          magFrameId = null;
+        }
+        cachedRect = null;
         button.removeAttribute('data-magnetic-active');
         button.style.setProperty('--mag-x', '0px');
         button.style.setProperty('--mag-y', '0px');
       };
 
+      button.addEventListener('pointerenter', refreshRect, { passive: true });
       button.addEventListener('pointermove', onMove, { passive: true });
       button.addEventListener('pointerleave', onLeave, { passive: true });
       this.cleanupCallbacks.push(() => {
+        if (magFrameId !== null && typeof this.windowObj.cancelAnimationFrame === 'function') {
+          this.windowObj.cancelAnimationFrame(magFrameId);
+          magFrameId = null;
+        }
+        button.removeEventListener('pointerenter', refreshRect);
         button.removeEventListener('pointermove', onMove);
         button.removeEventListener('pointerleave', onLeave);
       });
@@ -216,15 +255,18 @@ export class MotionEffectsController {
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
-    for (const target of targets) {
+    // Le todas as posicoes antes de gravar no DOM para evitar Forced Synchronous Layout
+    const targetTops = targets.map((target) => target.getBoundingClientRect().top);
+    const revealThreshold = viewportHeight * 0.95;
+
+    targets.forEach((target, index) => {
       target.setAttribute('data-reveal-target', 'true');
-      const rect = target.getBoundingClientRect();
-      if (rect.top < viewportHeight * 0.95) {
+      if (targetTops[index] < revealThreshold) {
         target.classList.add('is-revealed');
       } else {
         this.revealObserver.observe(target);
       }
-    }
+    });
   }
 
   /**

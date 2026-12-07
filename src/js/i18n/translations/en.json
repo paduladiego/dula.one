@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Services & Project Portfolio | Dula.One (dula.one)",
-    "description": "Explore Dula.One's 6 service pillars and 29 real projects across Industrial Engineering, SAP S/4HANA, Python/RPA & AI Automation, Web Systems, UX/UI, and 3D.",
+    "description": "Explore Dula.One's 6 service pillars and 34 real projects across Industrial Engineering, SAP S/4HANA, Python/RPA & AI Automation, Web Systems, UX/UI, and 3D.",
     "ogTitle": "Services & Project Portfolio | Dula.One",
     "ogDescription": "Industrial Engineering, Software, RPA/AI Automation, and Design integrated: R$ 2B+ in CAPEX governance, up to 88% faster inventory counts, and custom systems."
   },
@@ -18,11 +18,17 @@
       "featuredCases": "Impact Cases",
       "catalog": "Portfolio",
       "method": "Method",
-      "leadership": "Leadership"
+      "leadership": "Leadership",
+      "visual": "Visual"
     },
     "cta": "Request Diagnostic",
     "waMessage": "Hi Dula.One! I visited dula.one/projetos/en/ and would like to request an operational or digital diagnostic.",
-    "menuToggleAria": "Open navigation menu"
+    "menuToggleAria": "Open navigation menu",
+    "lens": {
+      "aria": "Switch portfolio perspective",
+      "engineering": "Engineering",
+      "visual": "Visual"
+    }
   },
   "hero": {
     "eyebrow": "Service Offerings & Proven Portfolio",
@@ -501,6 +507,21 @@
       "tags": ["Python", "FFmpeg", "Tkinter", "Async Threads", "Cross-Platform Desktop"],
       "externalLabel": "Explore Fracta"
     },
+    "iinockids-manager-app": {
+      "title": "Duszt iinocKids Manager — BNCC Curriculum & YouTube Production Suite",
+      "clientOrContext": "@dusztiinockids Ecosystem · Proprietary System",
+      "year": "2026",
+      "impactMetric": "BNCC Matrix to YouTube in 1 Flow",
+      "impactHighlight": "Local Python & SQLite desktop app with zero external dependencies orchestrating curriculum and media",
+      "summary": "Proprietary application built to plan and track the entire production pipeline of educational songs and animations aligned with Brazil's official BNCC (MEC) — from 1st Grade through High School Year 3 — from curriculum matrix to YouTube release.",
+      "challenge": "Unify hundreds of official BNCC curriculum skills, Markdown study scripts, music prompts, audio tracks, and final 3D video renders without fragile spreadsheets or cloud lock-in.",
+      "solutionSteps": [
+        "Structured organization by channel, school grade, subject, and BNCC bimester, with stage tracking (lyrics, music, video, publication) and 1-click copy for official YouTube titles, musical prompts, and lyrics.",
+        "Local Clean Architecture engine in Python and SQLite paired with a modern HTML/CSS/JS dedicated-window UI, automatically indexing Markdown plans (.md) and audio/video files (.mp3/.mp4)."
+      ],
+      "results": "Consistent educational publishing cadence with full end-to-end traceability from official MEC standards to published YouTube videos.",
+      "tags": ["Python", "SQLite", "Clean Architecture", "Zero Dependencies", "BNCC & YouTube"]
+    },
     "newdreams-studio-web": {
       "title": "NewDreams Studio™ — Website & Immersive Experience",
       "clientOrContext": "NewDreams Studio™ (newdreams.studio)",
@@ -752,7 +773,7 @@
       "challenge": "Coordinate authors, illustrators, editorial schedules, and print standards across multi-contributor literary releases.",
       "solutionSteps": [
         "Creative coordination and editorial management of Shiroma: Phoenix Terra (nominated for Brazil's traditional Argos speculative fiction award).",
-        "Production and release of Revista Universo GalAxis Annual in print and digital editions."
+        "Production and release of Universo GalAxis Annual Magazine in print and digital editions."
       ],
       "results": "Commercially published editions earning national critical recognition and reader engagement.",
       "tags": ["Editorial PMO", "Creative Direction", "Amazon Publishing", "Argos Award"],
@@ -824,6 +845,11 @@
       "dev-rpa": "Software & Automation",
       "ai-data": "AI & Data Science",
       "design-3d": "UX/UI, Design & 3D"
+    },
+    "stackItems": {
+      "pdmTaxonomy": "PDM / Taxonomy",
+      "generativeAi": "Generative AI",
+      "computerVision": "Computer Vision"
     }
   },
   "leadership": {
@@ -883,11 +909,12 @@
     "waMessage": "Hi Dula.One! I am on your website and need assistance.",
     "legal": "Dula.One 2026 · Tax ID (CNPJ) 67.981.718/0001-87 © All rights reserved.",
     "privacyBtn": "Privacy & Cookies (LGPD)",
-    "coverage": "National & Worldwide Delivery · Engineering, Software & Design"
+    "coverage": "National & Worldwide Delivery · Engineering, Software & Design",
+    "visualShowcase": "Visual Showcase"
   },
   "consent": {
     "regionAria": "Privacy and cookie preferences",
-    "text": "We use essential analytics metrics to measure loading performance and language usage in compliance with LGPD. You may accept or keep essential-only operation at any time.",
+    "text": "We use Google Analytics (GA4) and Microsoft Clarity to measure visits, performance, and improve browsing only with your consent (LGPD). You may accept or keep essential-only operation at any time.",
     "denyBtn": "Essential only",
     "acceptBtn": "Accept metrics"
   },
@@ -929,10 +956,11 @@
         "forWho": "Who It's For",
         "services": "Services",
         "results": "Results",
-        "projects": "Projects"
+        "projects": "Projects",
+        "visual": "Visual"
       },
       "cta": "Join the Future",
-      "ctaMessage": "Dula, Ajudae! I am on dula.one/en/ and want to build the future together!"
+      "ctaMessage": "Hi Dula.One! I am on dula.one/en/ and want to build the future together!"
     },
     "hero": {
       "eyebrow": "Synergy Consulting & Solutions",
@@ -943,7 +971,7 @@
       "ctaSecondary": "Explore Services",
       "ctaQuickwinPrefix": "I need a website for my business",
       "ctaQuickwinArrow": "→",
-      "defaultWaMessage": "Dula, Ajudae! I am on the Home page of dula.one/en/ and would like to talk with a specialist."
+      "defaultWaMessage": "Hi Dula.One! I am on the Home page of dula.one/en/ and would like to talk with a specialist."
     },
     "stats": {
       "regionAria": "Experience and impact metrics",
@@ -1151,12 +1179,35 @@
       "subtitle": "Let's discuss your operational challenges and engineer the best solution together.",
       "ctaPrimary": "Talk to a Specialist!",
       "ctaSecondary": "View Projects & Cases",
-      "waMessage": "Dula, Ajudae! I am on dula.one/en/ and want to talk about transforming my business."
+      "waMessage": "Hi Dula.One! I am on dula.one/en/ and want to talk about transforming my business."
     },
     "seo": {
       "websiteName": "Dula.One",
       "homePageName": "Dula.One — Engineering, Technology, Processes, and Design in Synergy",
       "organizationDescription": "Industrial Production Engineering, Web Development, RPA Automation, UX/UI, and PMO Consulting led by Diego A. Padula."
+    },
+    "visualBand": {
+      "eyebrow": "Visual Showcase",
+      "title": "WHAT TEXT ALONE CANNOT EXPLAIN",
+      "subtitle": "See authorial immersive websites, AI animations, and software interfaces first-hand in our visual showcase.",
+      "ctaAll": "Explore Full Visual Showcase →",
+      "items": {
+        "websites": {
+          "title": "Immersive & Authorial Websites",
+          "cta": "View in Visual Showcase →",
+          "alt": "Preview of the Somos Oranges website on the Dula.One visual showcase"
+        },
+        "aiVideo": {
+          "title": "AI Videos & Motion Animation",
+          "cta": "View in Visual Showcase →",
+          "alt": "Preview of AI video direction and animation work on Dula.One visual showcase"
+        },
+        "software": {
+          "title": "Software Products & Interfaces",
+          "cta": "View in Visual Showcase →",
+          "alt": "Preview of modern software and web apps on Dula.One visual showcase"
+        }
+      }
     }
   },
   "funnelPage": {
@@ -1208,7 +1259,8 @@
       "cardVisitDefault": "Visit ↗",
       "allianceNotePrefix": "Initiatives that also call for 3D art direction and branding rely on our alliance with ",
       "allianceNoteSuffix": ".",
-      "allianceBrandAria": "Visit NewDreams Studio™ (opens in a new tab)"
+      "allianceBrandAria": "Visit NewDreams Studio™ (opens in a new tab)",
+      "defaultStatus": "Showing real case proofs selected for the current focus."
     },
     "steps": {
       "eyebrow": "From Brief to Production Without Friction",
@@ -1261,10 +1313,10 @@
     "ctaBanner": {
       "eyebrow": "Ready to Move Forward?",
       "title": "Bring your initiative to production with end-to-end execution.",
-      "subtitle": "Send your diagnostic via WhatsApp or explore all 33 real projects across the Dula.One portfolio.",
+      "subtitle": "Send your diagnostic via WhatsApp or explore all 34 real projects across the Dula.One portfolio.",
       "ctaPrimary": "Open Diagnostic on WhatsApp",
       "ctaSecondary": "View Full Portfolio",
-      "waMessage": "Dula, Ajudae! I am on the quick-start page and would like to align a project."
+      "waMessage": "Hi Dula.One! I am on the quick-start page and would like to align a project."
     },
     "seo": {
       "pageName": "Start Your Quick-Win Project — Dula.One",
@@ -1288,6 +1340,194 @@
     "ctaProjects": "View Portfolio & Cases",
     "ctaFunnel": "3-Click Diagnostic",
     "ctaWhatsApp": "Message on WhatsApp",
-    "waMessage": "Dula, Ajudae! I hit a broken link on dula.one and would like to talk with your team."
+    "waMessage": "Hi Dula.One! I hit a broken link on dula.one and would like to talk with your team."
+  },
+  "visualPage": {
+    "meta": {
+      "title": "Visual Showcase · Immersive Sites, AI Videos & Software | Dula.One",
+      "description": "Experience Dula.One visually: distinctive immersive websites, AI video production and direction, custom software interfaces, and Systems + Arts craft.",
+      "ogTitle": "Visual Showcase · Immersive Sites, AI Videos & Software | Dula.One",
+      "ogDescription": "Unconventional websites, AI motion storytelling, and software product screens designed to convince at first glance."
+    },
+    "seo": {
+      "pageName": "Dula.One Visual Showcase — Immersive Sites, AI Videos, and Software",
+      "collectionName": "Dula.One Systems + Arts Visual Showcase"
+    },
+    "header": {
+      "navAria": "Visual showcase navigation",
+      "nav": {
+        "home": "Home",
+        "immersive": "Immersive Sites",
+        "videos": "AI & Video",
+        "software": "Software",
+        "engineering": "Engineering"
+      },
+      "cta": "Start Your Project",
+      "waMessage": "Hi Dula.One! I am browsing the visual showcase on dula.one/visual/en/ and want to discuss a project."
+    },
+    "hero": {
+      "titlePrefix": "Authorial websites, AI animations, and software that ",
+      "titleHighlight": "convince at first glance.",
+      "lead": "Less technical jargon, more visual proof: browse unconventional web experiences, AI-directed video, and real product interfaces.",
+      "ctaPrimary": "Discuss a Visual Project",
+      "waMessage": "Hi Dula.One! I viewed the visual showcase at dula.one/visual/en/ and want a high-impact visual project.",
+      "filterAria": "Filter visual showcase by format",
+      "statusAll": "Showing all {count} visual showcase items.",
+      "statusFiltered": "Showing {count} items in {category}."
+    },
+    "categories": {
+      "all": "All",
+      "immersive-web": "Immersive Sites",
+      "ai-video": "AI & Video",
+      "software-ui": "Software & Apps"
+    },
+    "stages": {
+      "immersiveWeb": {
+        "title": "Distinctive & Immersive Websites",
+        "subtitle": "Authorial digital spaces — from menu-like visual clarity to interactive storytelling and 3D galleries."
+      },
+      "aiVideo": {
+        "title": "AI Animation, Direction & Video Production",
+        "subtitle": "Art direction, character consistency, and scalable AI video pipelines for channels, festivals, and brands."
+      },
+      "softwareUi": {
+        "title": "Software Products, Tools & Interfaces",
+        "subtitle": "Web applications, SaaS dashboards, and interactive micro-products built with clean UX — strictly NDA-safe."
+      }
+    },
+    "dialog": {
+      "closeAria": "Close visual showcase inspection",
+      "visualAngleLabel": "Art Direction & Experience",
+      "engineeringAngleLabel": "Engineering & Delivery",
+      "ctaLive": "Open Live Project ↗",
+      "ctaWhatsapp": "Build Something Like This",
+      "waTemplate": "Hello! I saw \"{title}\" in the visual showcase at dula.one/visual/en/ and would like to discuss a similar project.",
+      "playVideoBtn": "Play Video",
+      "tallHint": "Scroll inside the frame to inspect the full page layout without cropping.",
+      "prevPhotoAria": "Previous gallery image",
+      "nextPhotoAria": "Next gallery image",
+      "galleryCounter": "{current} / {total}",
+      "galleryThumbAria": "View image {index} of {total}"
+    },
+    "card": {
+      "photosCount": "{count} photos"
+    },
+    "bridge": {
+      "title": "Want the metrics, workflows, and engineering architecture behind these deliveries?",
+      "subtitle": "Switch to the Engineering perspective with BPMN, SAP S/4HANA, Python/RPA, and CAPEX dossiers — or message us directly on WhatsApp.",
+      "ctaEngineering": "Switch to Engineering View (34 Cases)",
+      "ctaWhatsapp": "Start a Project on WhatsApp",
+      "waMessage": "Hi Dula.One! I visited the visual showcase on dula.one and want to discuss a project."
+    },
+    "items": {
+      "somos-oranges-menu": {
+        "title": "Somos Oranges",
+        "formatLabel": "Live Menu-Style Site · Capture",
+        "summary": "A website designed like an instant visual menu — brand personality, services, and inquiry CTA win visitors over before long copy.",
+        "visualAngle": "Warm citrus art direction, scannable service cards, and continuous visual pacing inspired by a tactile signature menu.",
+        "engineeringAngle": "Lean responsive web build engineered for mobile speed and direct conversion.",
+        "externalLabel": "Visit somosoranges.com.br ↗",
+        "imageAlt": "Real full-page capture of the authorial Somos Oranges menu-style website"
+      },
+      "castelobruxo-iinocia": {
+        "title": "Castelobruxo · 100% Free Fanfic by iinoc.com",
+        "formatLabel": "Literary Immersion · In Progress",
+        "statusBadge": "Website Under Construction",
+        "summary": "A 100% free fanfic published by iinoc.com, where Dula.One leads project management, immersive website creation, AI support content, and artistic concept direction across multidisciplinary teams.",
+        "visualAngle": "Brazilian fantasy worldbuilding, deep literary immersion, custom visual concepts, and real work-in-progress screens from the upcoming web experience.",
+        "engineeringLabel": "Multidisciplinary PMO & AI",
+        "engineeringAngle": "Coordinating multidisciplinary teams across writing, visual art, generative AI, and front-end engineering to deliver cohesive interactive worlds.",
+        "externalLabel": "Visit iinoc.com ↗",
+        "imageAlt": "Visual concept art and live work-in-progress preview for the free Castelobruxo fanfic on iinoc.com"
+      },
+      "newdreams-gallery-web": {
+        "title": "NewDreams Studio™ Gallery",
+        "formatLabel": "3D Portfolio · Under Construction",
+        "statusBadge": "3D Gallery Under Construction",
+        "summary": "Alongside the custom-built exclusive website at newdreams.studio, NewDreams and Dula.One are crafting an immersive interactive 3D portfolio gallery where massive digital screens showcase studio projects.",
+        "visualAngle": "Interactive spatial exhibition gallery with giant project screens, signature cyan and magenta lighting, and bespoke web art direction.",
+        "engineeringLabel": "Interactive 3D & Bespoke Web",
+        "engineeringAngle": "Built from scratch with zero generic templates, uniting real-time interactive gallery screens under construction and custom high-speed engineering on newdreams.studio.",
+        "externalLabel": "Visit NewDreams Studio ↗",
+        "imageAlt": "Interactive 3D exhibition gallery preview and custom NewDreams Studio flagship website"
+      },
+      "iinoc-portal": {
+        "title": "iinoc.com · Literature & Easter Eggs",
+        "formatLabel": "Literary Portal · Under Construction",
+        "statusBadge": "In Development · Foundation Phase",
+        "summary": "Official hub for Duszt iinoc's original literary works. Dula.One is engineering a dynamic, playful site filled with repeated-click mechanics, hidden easter eggs, and signature layouts — currently building the core foundation ahead of final design polish.",
+        "visualAngle": "Every layout channels Duszt iinoc's distinctive voice and literary personality, inviting readers to poke, click, and hunt for surprises.",
+        "engineeringLabel": "Interactive Foundation",
+        "engineeringAngle": "Staged architecture under active development: interactive state, repeated-click triggers, and easter-egg systems are solidified first before applying the final visual coat.",
+        "externalLabel": "Explore iinoc.com ↗",
+        "imageAlt": "Early interactive foundation screens for the iinoc.com literary portal under development by Dula.One"
+      },
+      "iinockids-youtube-ai": {
+        "title": "Duszt iinoc Kids (BNCC, Music & 3D Animation)",
+        "formatLabel": "BNCC (MEC) · YouTube & AI",
+        "summary": "Educational project turning official Brazilian BNCC (MEC) curriculum skills into original educational songs and 3D generative-AI animations, uniting pedagogical rigor, continuous creative direction, and character consistency on YouTube.",
+        "visualLabel": "Pedagogy, Music & Visuals",
+        "visualAngle": "Structured BNCC (MEC) curriculum analysis translated into engaging musical compositions and vibrant 3D animations with volumetric lighting and narrative pacing calibrated for children's learning and retention.",
+        "engineeringLabel": "Engineering & Management",
+        "engineeringAngle": "Standardized pipeline spanning pedagogical scripting, music production, visual prompting, and cast consistency to guarantee scale, aesthetic continuity, and regular publishing cadence.",
+        "externalLabel": "Open YouTube Channel ↗",
+        "imageAlt": "BNCC-aligned 3D generative-AI educational animation frame for Duszt iinoc Kids"
+      },
+      "kizuna-festival-japao": {
+        "title": "Kizuna 2026 · Japan Festival",
+        "formatLabel": "Creative PMO, AI & Plushie",
+        "summary": "End-to-end creative direction and project management for the Japan Festival: Kizuna 2026 web showcase, interactive kiosk screens, generative AI animations, and Kizuna Plushie mascot coordination.",
+        "visualAngle": "Atmospheric neon festival aesthetic connecting collectible character merchandise, AI animation frames, and live event screens.",
+        "engineeringLabel": "Creative PMO & Kiosks",
+        "engineeringAngle": "Synchronized execution across responsive web apps, digital kiosk displays, AI motion deliverables, and physical mascot production.",
+        "externalLabel": "Open Kizuna 2026 App ↗",
+        "imageAlt": "Kizuna 2026 web showcase and event visuals for the Japan Festival"
+      },
+      "ia-audiovisual-direction": {
+        "title": "AI Audiovisual Pipelines",
+        "formatLabel": "Scalable AI Motion Direction",
+        "summary": "Proprietary workflow blending generative AI imagery and video with traditional motion craft for studio-speed campaigns with consistent framing.",
+        "visualAngle": "Color consistency, cinematic framing, and seamless progression from storyboard concept to final render.",
+        "engineeringAngle": "Versioned creative pipeline with reference libraries, continuity governance, and multi-format delivery.",
+        "imageAlt": "Dark motion design studio monitors displaying a multi-frame AI audiovisual pipeline"
+      },
+      "fracta-media-studio": {
+        "title": "Fracta",
+        "formatLabel": "Desktop Software · Local Privacy",
+        "summary": "Proprietary app engineered by Dula.One with embedded FFmpeg to convert, optimize, and batch-process images and videos 100% offline.",
+        "visualAngle": "Precision dark-mode workspace with clean controls, instant feedback, and zero interface clutter.",
+        "engineeringAngle": "Python engine with threaded batch processing, cross-platform packaging, and full local privacy without cloud uploads.",
+        "externalLabel": "Open Fracta Online ↗",
+        "imageAlt": "Dark-mode user interface showcase for the Fracta media processor"
+      },
+      "iinockids-manager-app": {
+        "title": "Duszt iinocKids Manager",
+        "formatLabel": "Local System · Python & SQLite",
+        "summary": "Proprietary application designed to plan and control the complete production of BNCC-aligned educational songs and animations — from Grade 1 through High School Year 3 — from curriculum matrix to YouTube release.",
+        "visualLabel": "Workflow & Productivity",
+        "visualAngle": "Organization by channel, grade level, subject, and BNCC bimester, progress tracking (lyrics, music, video, publishing), and 1-click copy for official titles, music prompts, and YouTube-ready lyrics.",
+        "engineeringLabel": "Architecture & Engineering",
+        "engineeringAngle": "Local system in Python, SQLite, and modern HTML/CSS/JS with zero external dependencies, Clean Architecture, and automatic synchronization of Markdown study plans (.md) and media (.mp3/.mp4) in a dedicated window.",
+        "imageAlt": "Duszt iinocKids Manager local app dashboard for BNCC matrix and YouTube production tracking"
+      },
+      "neone-interactive-apps": {
+        "title": "NE.ON(E) Pong",
+        "formatLabel": "Web Arcade · Canvas 2D",
+        "summary": "Real-time arcade experience built by Dula.One in pure Canvas 2D, showcasing instant pointer response, fluid physics, and minimalist neon aesthetics with zero external libraries.",
+        "visualAngle": "High-contrast cyan and magenta neon craft, immediate collision feedback, and distraction-free gameplay right in the browser.",
+        "engineeringAngle": "Zero-dependency vanilla architecture shipping stable 60 FPS motion and near-zero load latency.",
+        "externalLabel": "Play NE.ON(E) Pong ↗",
+        "imageAlt": "Neon retro-futuristic web arcade arena visual for NE.ON(E) Pong"
+      },
+      "whatslink-app": {
+        "title": "WhatsLink",
+        "formatLabel": "Web Utility · WhatsApp",
+        "summary": "Frictionless web utility crafted by Dula.One to generate custom WhatsApp links and ready-to-share QR codes for campaigns, bios, and sales workflows in seconds.",
+        "visualAngle": "Clean single-screen dark workspace with live formatted link preview, 1-click copy, and crisp QR code output.",
+        "engineeringAngle": "100% client-side processing with zero backend, zero trackers, and instant loading on mobile and desktop.",
+        "externalLabel": "Open WhatsLink ↗",
+        "imageAlt": "WhatsLink instant WhatsApp link and QR code generator interface at apps.dula.one/whatslink/"
+      }
+    }
   }
 }

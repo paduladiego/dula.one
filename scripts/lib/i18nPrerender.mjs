@@ -24,6 +24,7 @@ export const LOCALE_META = Object.freeze({
     ogAlternateLocales: ['en_US', 'es_ES'],
     assetPrefix: './',
     homeHref: '../',
+    visualBase: '../visual/',
     relativeRoutes: Object.freeze({
       'pt-BR': './',
       en: './en/',
@@ -38,6 +39,7 @@ export const LOCALE_META = Object.freeze({
     ogAlternateLocales: ['pt_BR', 'es_ES'],
     assetPrefix: '../',
     homeHref: '../../en/',
+    visualBase: '../../visual/en/',
     relativeRoutes: Object.freeze({
       'pt-BR': '../',
       en: './',
@@ -52,6 +54,7 @@ export const LOCALE_META = Object.freeze({
     ogAlternateLocales: ['pt_BR', 'en_US'],
     assetPrefix: '../',
     homeHref: '../../es/',
+    visualBase: '../../visual/es/',
     relativeRoutes: Object.freeze({
       'pt-BR': '../',
       en: '../en/',
@@ -69,6 +72,7 @@ export const HOME_LOCALE_META = Object.freeze({
     ogAlternateLocales: ['en_US', 'es_ES'],
     assetPrefix: './',
     projectsBase: './projetos/',
+    visualBase: './visual/',
     relativeRoutes: Object.freeze({
       'pt-BR': './',
       en: './en/',
@@ -83,6 +87,7 @@ export const HOME_LOCALE_META = Object.freeze({
     ogAlternateLocales: ['pt_BR', 'es_ES'],
     assetPrefix: '../',
     projectsBase: '../projetos/en/',
+    visualBase: '../visual/en/',
     relativeRoutes: Object.freeze({
       'pt-BR': '../',
       en: './',
@@ -97,6 +102,7 @@ export const HOME_LOCALE_META = Object.freeze({
     ogAlternateLocales: ['pt_BR', 'en_US'],
     assetPrefix: '../',
     projectsBase: '../projetos/es/',
+    visualBase: '../visual/es/',
     relativeRoutes: Object.freeze({
       'pt-BR': '../',
       en: '../en/',
@@ -115,6 +121,7 @@ export const FUNNEL_LOCALE_META = Object.freeze({
     assetPrefix: './',
     homeHref: '../',
     projectsBase: '../projetos/',
+    visualBase: '../visual/',
     relativeRoutes: Object.freeze({
       'pt-BR': './',
       en: './en/',
@@ -130,6 +137,7 @@ export const FUNNEL_LOCALE_META = Object.freeze({
     assetPrefix: '../',
     homeHref: '../../en/',
     projectsBase: '../../projetos/en/',
+    visualBase: '../../visual/en/',
     relativeRoutes: Object.freeze({
       'pt-BR': '../',
       en: './',
@@ -140,6 +148,55 @@ export const FUNNEL_LOCALE_META = Object.freeze({
     locale: 'es',
     routePath: '/comecar/es/',
     canonicalUrl: 'https://dula.one/comecar/es/',
+    ogLocale: 'es_ES',
+    ogAlternateLocales: ['pt_BR', 'en_US'],
+    assetPrefix: '../',
+    homeHref: '../../es/',
+    projectsBase: '../../projetos/es/',
+    visualBase: '../../visual/es/',
+    relativeRoutes: Object.freeze({
+      'pt-BR': '../',
+      en: '../en/',
+      es: './',
+    }),
+  }),
+});
+
+export const VISUAL_LOCALE_META = Object.freeze({
+  'pt-BR': Object.freeze({
+    locale: 'pt-BR',
+    routePath: '/visual/',
+    canonicalUrl: 'https://dula.one/visual/',
+    ogLocale: 'pt_BR',
+    ogAlternateLocales: ['en_US', 'es_ES'],
+    assetPrefix: './',
+    homeHref: '../',
+    projectsBase: '../projetos/',
+    relativeRoutes: Object.freeze({
+      'pt-BR': './',
+      en: './en/',
+      es: './es/',
+    }),
+  }),
+  en: Object.freeze({
+    locale: 'en',
+    routePath: '/visual/en/',
+    canonicalUrl: 'https://dula.one/visual/en/',
+    ogLocale: 'en_US',
+    ogAlternateLocales: ['pt_BR', 'es_ES'],
+    assetPrefix: '../',
+    homeHref: '../../en/',
+    projectsBase: '../../projetos/en/',
+    relativeRoutes: Object.freeze({
+      'pt-BR': '../',
+      en: './',
+      es: '../es/',
+    }),
+  }),
+  es: Object.freeze({
+    locale: 'es',
+    routePath: '/visual/es/',
+    canonicalUrl: 'https://dula.one/visual/es/',
     ogLocale: 'es_ES',
     ogAlternateLocales: ['pt_BR', 'en_US'],
     assetPrefix: '../',
@@ -388,7 +445,7 @@ export function buildStructuredDataGraph({
         name: brandConfig.brandName,
         url: brandConfig.homeUrl,
         mainEntityOfPage: pageUrl,
-        logo: 'https://dula.one/projetos/assets/brand/logo-dula-one.svg',
+        logo: 'https://dula.one/assets/brand/logo-dula-one.svg',
         email: brandConfig.email,
         telephone: '+55-11-94265-9089',
         founder: {
@@ -704,6 +761,14 @@ function applyHeadMetadataAndAssets(
     /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/>/i,
     `<meta property="og:image:alt" content="${escapeHtml(ogTitle)}" />`
   );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/i,
+    `<meta name="twitter:title" content="${escapeHtml(ogTitle)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/i,
+    `<meta name="twitter:description" content="${escapeHtml(ogDescription)}" />`
+  );
 
   html = html.replace(
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
@@ -800,6 +865,17 @@ function applyLocalizedTagAttributes(
           suffix = suffix.replace('?busca=dados', '?busca=datos');
         }
         updatedTag = upsertTagAttribute(updatedTag, 'href', `${localeMeta.projectsBase}${suffix}`);
+      }
+    }
+
+    if (localeMeta.visualBase && /\sdata-visual-link(?:=|\s|>)/i.test(updatedTag)) {
+      const currentHref = readTagAttribute(updatedTag, 'href');
+      if (currentHref && (currentHref.startsWith('./visual/') || currentHref.startsWith('../visual/'))) {
+        const prefixLen = currentHref.startsWith('./visual/')
+          ? './visual/'.length
+          : '../visual/'.length;
+        const suffix = currentHref.slice(prefixLen).replaceAll('&amp;', '&');
+        updatedTag = upsertTagAttribute(updatedTag, 'href', `${localeMeta.visualBase}${suffix}`);
       }
     }
 
@@ -1186,6 +1262,248 @@ export function prerenderFunnelHtml({
   });
 
   html = applyDataI18nInnerContent(html, dictionary, fallbackDictionary);
+
+  return html;
+}
+
+/**
+ * Monta o grafo JSON-LD (`WebSite`, `Organization`, `CollectionPage`) da Vitrine Visual (`/visual/`).
+ *
+ * @param {{
+ *   locale: 'pt-BR' | 'en' | 'es',
+ *   dictionary: Record<string, unknown>,
+ *   fallbackDictionary?: Record<string, unknown> | null,
+ *   brandConfig: ReturnType<import('../../src/js/data/BrandRepository.js').BrandRepository['getConfig']>,
+ *   visualItems: Array<{ id: string }>
+ * }} params Parametros semanticos da pagina visual.
+ * @returns {Record<string, unknown>} Objeto JSON-LD `@graph`.
+ */
+function buildVisualStructuredDataGraph({
+  locale,
+  dictionary,
+  fallbackDictionary = null,
+  brandConfig,
+  visualItems,
+}) {
+  const meta = VISUAL_LOCALE_META[locale] || VISUAL_LOCALE_META['pt-BR'];
+  const pageUrl = meta.canonicalUrl;
+
+  const listItems = (visualItems || []).map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name:
+      resolveTranslation(dictionary, `visualPage.items.${item.id}.title`, {}, fallbackDictionary) ||
+      item.id,
+    description:
+      resolveTranslation(dictionary, `visualPage.items.${item.id}.summary`, {}, fallbackDictionary) ||
+      '',
+    url: `${pageUrl}?item=${encodeURIComponent(item.id)}`,
+  }));
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': 'https://dula.one/#website',
+        url: brandConfig.homeUrl,
+        name:
+          resolveTranslation(dictionary, 'home.seo.websiteName', {}, fallbackDictionary) ||
+          brandConfig.brandName,
+        inLanguage: meta.locale,
+      },
+      {
+        '@type': 'Organization',
+        '@id': 'https://dula.one/#organization',
+        name: brandConfig.brandName,
+        url: brandConfig.homeUrl,
+        logo: 'https://dula.one/assets/brand/logo-dula-one.svg',
+        email: brandConfig.email,
+        telephone: '+55-11-94265-9089',
+        founder: {
+          '@type': 'Person',
+          name: 'Diego Agostinho Padula',
+          jobTitle:
+            resolveTranslation(dictionary, 'seo.founderJobTitle', {}, fallbackDictionary) ||
+            'Engenheiro de Produção & Especialista em Engenharia de Software',
+        },
+      },
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name:
+          resolveTranslation(dictionary, 'visualPage.seo.pageName', {}, fallbackDictionary) ||
+          resolveTranslation(dictionary, 'visualPage.meta.title', {}, fallbackDictionary) ||
+          brandConfig.brandName,
+        description:
+          resolveTranslation(dictionary, 'visualPage.meta.description', {}, fallbackDictionary) || '',
+        isPartOf: {
+          '@id': 'https://dula.one/#website',
+        },
+        about: {
+          '@id': 'https://dula.one/#organization',
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          name:
+            resolveTranslation(dictionary, 'visualPage.seo.collectionName', {}, fallbackDictionary) ||
+            brandConfig.brandName,
+          numberOfItems: listItems.length,
+          itemListElement: listItems,
+        },
+        inLanguage: meta.locale,
+      },
+    ],
+  };
+}
+
+/**
+ * Injeta capas reais e contadores de galeria do manifesto visual nos cards de `src/visual.html`
+ * antes do ajuste de prefixos de idioma (`/visual/`, `/visual/en/`, `/visual/es/`).
+ *
+ * @param {string} templateHtml HTML base de `src/visual.html`.
+ * @param {{
+ *   visualManifest?: { items?: Record<string, Array<{ src: string, width: number, height: number, isTallPage: boolean }>> } | null,
+ *   dictionary: Record<string, unknown>,
+ *   fallbackDictionary?: Record<string, unknown> | null
+ * }} params Manifesto visual e dicionarios de traducao.
+ * @returns {string} HTML atualizado com capas, dimensoes e contadores.
+ */
+function applyVisualManifestToTemplate(templateHtml, { visualManifest, dictionary, fallbackDictionary }) {
+  const manifestItems = visualManifest?.items;
+  if (!manifestItems) {
+    return templateHtml;
+  }
+
+  let html = templateHtml.replace(/<img\b[^>]*data-visual-cover=["']([^"']+)["'][^>]*>/gi, (imgTag, itemId) => {
+    const photos = manifestItems[itemId];
+    if (!Array.isArray(photos) || photos.length === 0) {
+      return imgTag;
+    }
+
+    const cover = photos[0];
+    let updatedTag = imgTag;
+    updatedTag = upsertTagAttribute(updatedTag, 'src', cover.src);
+    updatedTag = upsertTagAttribute(updatedTag, 'width', String(Number(cover.width) || 1280));
+    updatedTag = upsertTagAttribute(updatedTag, 'height', String(Number(cover.height) || 800));
+
+    const existingClass = readTagAttribute(updatedTag, 'class') || 'visual-card-img';
+    const classSet = new Set(existingClass.split(/\s+/).filter(Boolean));
+    if (cover.isTallPage) {
+      classSet.add('visual-card-img--top');
+    } else {
+      classSet.delete('visual-card-img--top');
+    }
+    updatedTag = upsertTagAttribute(updatedTag, 'class', Array.from(classSet).join(' '));
+    return updatedTag;
+  });
+
+  html = html.replace(
+    /(<span\b[^>]*data-visual-count=["']([^"']+)["'][^>]*>)([\s\S]*?)(<\/span>)/gi,
+    (_fullMatch, openTag, itemId, _inner, closeTag) => {
+      const photos = manifestItems[itemId];
+      const count = Array.isArray(photos) ? photos.length : 0;
+      if (count <= 1) {
+        const hiddenOpen = /\shidden(?==|\s|>|\/)/i.test(openTag)
+          ? openTag
+          : openTag.replace(/\s*>$/, ' hidden>');
+        return `${hiddenOpen}${closeTag}`;
+      }
+      const cleanOpen = openTag.replace(/\s+hidden(?:=["'][^"']*["'])?(?=\s|>)/gi, '');
+      const text =
+        resolveTranslation(dictionary, 'visualPage.card.photosCount', { count }, fallbackDictionary) ||
+        `${count} fotos`;
+      return `${cleanOpen}${escapeHtml(text)}${closeTag}`;
+    }
+  );
+
+  return html;
+}
+
+/**
+ * Pre-renderiza `src/visual.html` para `/visual/`, `/visual/en/` e `/visual/es/`
+ * com SEO/GEO completo e fallback automatico para `pt-BR`.
+ *
+ * @param {{
+ *   templateHtml: string,
+ *   locale: 'pt-BR' | 'en' | 'es',
+ *   dictionary: Record<string, unknown>,
+ *   fallbackDictionary?: Record<string, unknown> | null,
+ *   brandRepository: import('../../src/js/data/BrandRepository.js').BrandRepository,
+ *   visualRepository: import('../../src/js/data/VisualShowcaseRepository.js').VisualShowcaseRepository,
+ *   visualManifest?: { items?: Record<string, Array<any>> } | null
+ * }} params Dependencias de pre-renderizacao da vitrine visual.
+ * @returns {string} HTML completo da vitrine visual.
+ */
+export function prerenderVisualHtml({
+  templateHtml,
+  locale,
+  dictionary,
+  fallbackDictionary = null,
+  brandRepository,
+  visualRepository,
+  visualManifest = null,
+}) {
+  const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'pt-BR';
+  const localeMeta = VISUAL_LOCALE_META[safeLocale];
+  const brandConfig = brandRepository.getConfig();
+  const visualItems = visualRepository.getItems();
+  const hydratedTemplate = applyVisualManifestToTemplate(templateHtml, {
+    visualManifest,
+    dictionary,
+    fallbackDictionary,
+  });
+
+  const metaTitle =
+    resolveTranslation(dictionary, 'visualPage.meta.title', {}, fallbackDictionary) ||
+    brandConfig.brandName;
+  const metaDescription =
+    resolveTranslation(dictionary, 'visualPage.meta.description', {}, fallbackDictionary) || '';
+  const ogTitle =
+    resolveTranslation(dictionary, 'visualPage.meta.ogTitle', {}, fallbackDictionary) || metaTitle;
+  const ogDescription =
+    resolveTranslation(dictionary, 'visualPage.meta.ogDescription', {}, fallbackDictionary) ||
+    metaDescription;
+
+  const structuredData = buildVisualStructuredDataGraph({
+    locale: safeLocale,
+    dictionary,
+    fallbackDictionary,
+    brandConfig,
+    visualItems,
+  });
+
+  let html = applyHeadMetadataAndAssets(hydratedTemplate, {
+    localeMeta,
+    metaTitle,
+    metaDescription,
+    ogTitle,
+    ogDescription,
+    structuredData,
+  });
+
+  html = applyLocalizedTagAttributes(html, {
+    safeLocale,
+    localeMeta,
+    dictionary,
+    fallbackDictionary,
+    brandRepository,
+  });
+
+  html = applyDataI18nInnerContent(html, dictionary, fallbackDictionary);
+
+  const visualStatusText =
+    resolveTranslation(
+      dictionary,
+      'visualPage.hero.statusAll',
+      { count: visualItems.length },
+      fallbackDictionary
+    ) || `Exibindo todas as ${visualItems.length} peças visuais.`;
+  html = html.replace(
+    /(<p\b[^>]*data-visual-status[^>]*>)[\s\S]*?(<\/p>)/i,
+    `$1${escapeHtml(visualStatusText)}$2`
+  );
 
   return html;
 }

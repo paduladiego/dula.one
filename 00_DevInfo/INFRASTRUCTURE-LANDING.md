@@ -1,7 +1,7 @@
-# Especificação Visual e Front-End — `dula.one/projetos` (`INFRASTRUCTURE-LANDING.md`)
+# Especificação Visual e Front-End — `dula.one` (`/` , `/comecar/`, `/visual/`, `/projetos/` e `404`) (`INFRASTRUCTURE-LANDING.md`)
 
-## 1. Paridade Visual com `https://dula.one` (WordPress em Produção)
-Este documento governa exclusivamente o escopo de interface, identidade visual, tipografia, movimento e Core Web Vitals da página `https://dula.one/projetos`, garantindo continuidade visual perfeita com o site WordPress publicado.
+## 1. Paridade Visual com `https://dula.one` e Padrão do Ecossistema em Produção
+Este documento governa exclusivamente o escopo de interface, identidade visual, tipografia, movimento e Core Web Vitals do ecossistema estático publicado em `https://dula.one/` (`Home /`, `Funil /comecar/`, `Vitrine Visual /visual/`, `Portfólio /projetos/` e `404.html`), preservando continuidade fiel com os design tokens originais da marca no WordPress/Elementor.
 
 ---
 
@@ -55,5 +55,15 @@ Baseadas nas skills `modern-web-guidance`, `emil-design-eng` e `mobile-native`:
    - Em `@media (prefers-reduced-motion: reduce)`, desativação integral de deslocamentos, contadores animados e parallax fixo (`background-attachment: scroll` também em telas móveis para evitar engasgos de GPU no iOS/Android).
 5. **Modal `<dialog>` de Ficha Técnica de Projeto:**
    - Utiliza `<dialog closedby="any">` nativo aberto via `.showModal()`, foco automático controlado com devolução ao botão acionador, fechamento declarativo por tecla `Escape` e clique no `::backdrop` (*light dismiss* com fallback `getBoundingClientRect()` para navegadores sem `closedBy`), animação discreta de entrada/saída via `@starting-style` + `transition-behavior: allow-discrete` + fallback `[data-closing]`, e contenção de rolagem de fundo sem layout shift via `dialog:modal { overscroll-behavior: contain; }` e `dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }`.
-6. **Core Web Vitals:**
-   - Asset de fundo do Hero (`<img>` dedicada) com `fetchpriority="high"`, dimensões explícitas (`width`/`height`) em todas as mídias (`CLS = 0`), `loading="lazy"` nas imagens abaixo da dobra e `content-visibility: auto` nas seções secundárias.
+6. **Core Web Vitals, Logotipo e Otimizações GPU/Mobile:**
+   - **Hero LCP & Logotipo:** Asset de fundo do Hero (`<img>` dedicada) mantém `fetchpriority="high"` exclusivo para LCP imediato, enquanto `.brand-logo` não declara `fetchpriority="high"` para não competir pela prioridade inicial e opera com altura definitiva de `38px` em desktop/tablet e `clamp(24px, 6.5vw, 28px)` em mobile (`<= 640px`).
+   - **Estabilidade Visual e Lazy Loading:** Dimensões explícitas (`width`/`height`) em todas as mídias (`CLS = 0`), `loading="lazy"` + `decoding="async"` em imagens abaixo da dobra e miniaturas do Lightbox em `/visual/`, além de `content-visibility: auto` aplicado em `#cases-ancora`, `#catalogo`, `#servicos-rapidos` e `.site-footer`.
+   - **Mobile & Compositor GPU (`<= 768px`):** Simplificação de `.glass:not(.header-bar)` (sem 4 filtros simultâneos em `backdrop-filter` nos cards de grade), desativação de `dula-shiny-sweep` em mobile, remoção de animação sobre `backdrop-filter` em `.case-dialog::backdrop`, botões magnéticos com `rAF` + cache de `getBoundingClientRect()`, e throttle (~30fps) + auto-pausa por `IntersectionObserver` no `CosmicBackdropCanvas`.
+
+---
+
+## 4. Baseline de Produção Validado (2026-12-06)
+Mediçōes oficiais realizadas diretamente sobre o pacote publicado em `https://dula.one/` na Hostinger:
+- **Google PageSpeed Insights — Desktop:** Desempenho **`100`** (`FCP 0.4s`, `LCP 0.4s`, `TBT 0ms`, `CLS 0`), Acessibilidade **`100`**, Boas Práticas **`100`**, SEO **`100`**, Navegação Agêntica **`2/2`**.
+- **Google PageSpeed Insights — Mobile:** Desempenho **`99`** (`FCP 1.5s`, `LCP 1.5s`, `TBT 0ms`, `CLS 0.000`), Acessibilidade **`100`**, Boas Práticas **`100`**, SEO **`100`**, Navegação Agêntica **`2/2`**.
+- **Hostinger Speed Test & Chrome Lighthouse:** Desempenho **`96–100`**, Acessibilidade **`100`**, Boas Práticas **`100`**, SEO **`100`**, Navegação Agêntica **`2/2`**.

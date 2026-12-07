@@ -18,10 +18,11 @@ const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
-const MAX_JS_RAW_BYTES = 180 * 1024;
-const MAX_JS_GZIP_BYTES = 48 * 1024;
-const MAX_CSS_RAW_BYTES = 100 * 1024;
-const MAX_CSS_GZIP_BYTES = 25 * 1024;
+// Teto agregado das 5 paginas em src/js/ (Home, /projetos/, /comecar/, /visual/ com galeria multi-imagem e 404)
+const MAX_JS_RAW_BYTES = 225 * 1024;
+const MAX_JS_GZIP_BYTES = 64 * 1024;
+const MAX_CSS_RAW_BYTES = 120 * 1024;
+const MAX_CSS_GZIP_BYTES = 30 * 1024;
 const MAX_ROUTE_CSS_RAW_BYTES = 75 * 1024;
 const MAX_ROUTE_CSS_GZIP_BYTES = 20 * 1024;
 
@@ -96,7 +97,7 @@ test('Issue 10.3: Orcamento enxuto de scripts JS, CSS modular, zero dependencias
   assert.ok(baseCss.includes('overscroll-behavior-x: none;'), 'base.css deve bloquear rubber-band horizontal');
   assert.ok(baseCss.includes('font-size: 16px;'), 'Campos de formulario devem usar >= 16px sem auto-zoom iOS');
 
-  for (const pageFile of ['home.html', 'index.html', 'funnel.html', '404.html']) {
+  for (const pageFile of ['home.html', 'index.html', 'funnel.html', 'visual.html', '404.html']) {
     const html = await readFile(path.join(SRC_DIR, pageFile), 'utf8');
     const sheetRefs = [
       ...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["'](?:\.?\/)styles\/([^"']+\.css)["'][^>]*>/gi),
@@ -125,9 +126,10 @@ test('Issue 10.3: Orcamento enxuto de scripts JS, CSS modular, zero dependencias
 });
 
 test('Issue 10.4: Auditoria WCAG 2.2 AA (landmarks, hierarquia de headings, alvos >= 44px, labels, foco e aria-live)', async () => {
-  const [homeHtml, funnelHtml, notFoundHtml, indexHtml, baseCss, layoutCss] = await Promise.all([
+  const [homeHtml, funnelHtml, visualHtml, notFoundHtml, indexHtml, baseCss, layoutCss] = await Promise.all([
     readFile(path.join(SRC_DIR, 'home.html'), 'utf8'),
     readFile(path.join(SRC_DIR, 'funnel.html'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'visual.html'), 'utf8'),
     readFile(path.join(SRC_DIR, '404.html'), 'utf8'),
     readFile(path.join(SRC_DIR, 'index.html'), 'utf8'),
     readFile(path.join(SRC_DIR, 'styles', 'base.css'), 'utf8'),
@@ -137,6 +139,7 @@ test('Issue 10.4: Auditoria WCAG 2.2 AA (landmarks, hierarquia de headings, alvo
   for (const [fileName, html] of [
     ['home.html', homeHtml],
     ['funnel.html', funnelHtml],
+    ['visual.html', visualHtml],
     ['404.html', notFoundHtml],
     ['index.html', indexHtml],
   ]) {
@@ -193,6 +196,10 @@ test('Issue 10.4: Auditoria WCAG 2.2 AA (landmarks, hierarquia de headings, alvo
   assert.ok(
     indexHtml.includes('role="status" aria-live="polite" data-catalog-status'),
     'Regiao aria-live="polite" ausente em #catalogo de src/index.html'
+  );
+  assert.ok(
+    visualHtml.includes('role="status" aria-live="polite" data-visual-status'),
+    'Regiao aria-live="polite" ausente em #topo de src/visual.html'
   );
   assert.ok(baseCss.includes(':focus-visible'), 'Estilo :focus-visible ausente em base.css');
   assert.match(baseCss, /:focus-visible\s*\{[^}]*outline:\s*2px solid/i, 'Contorno de foco insuficiente');

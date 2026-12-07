@@ -26,6 +26,15 @@
   }
 }
 
+/* Reduz carga simultanea de backdrop-filter sobre GPU mobile preservando vidro translucido no cabecalho */
+@media (max-width: 768px) {
+  .glass:not(.header-bar) {
+    background-color: rgba(14, 14, 36, 0.86);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .glass-interactive:hover {
     transform: translateY(-3px) scale3d(1.01, 1.01, 1);
@@ -648,8 +657,9 @@
   overflow: hidden;
   overscroll-behavior: contain;
   background-color: rgba(3, 4, 15, 0);
-  backdrop-filter: blur(0px);
-  transition-property: background-color, backdrop-filter, display, overlay;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition-property: background-color, display, overlay;
   transition-duration: 240ms;
   transition-timing-function: var(--ease-out-strong);
   transition-behavior: allow-discrete;
@@ -672,11 +682,9 @@
 
   &::backdrop {
     background-color: rgba(3, 4, 15, 0.78);
-    backdrop-filter: blur(6px);
 
     @starting-style {
       background-color: rgba(3, 4, 15, 0);
-      backdrop-filter: blur(0px);
     }
   }
 }
@@ -1069,6 +1077,56 @@
 @media (hover: hover) and (pointer: fine) {
   .footer-privacy-btn:hover {
     border-color: var(--color-magenta);
+    color: var(--color-cyan);
+  }
+}
+
+/* =========================================================================
+   Seletor Segmentado de Lente (Engenharia | Visual)
+   ========================================================================= */
+.lens-switcher {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-cyan-32t);
+  background: rgba(12, 11, 32, 0.64);
+  box-shadow: 0 8px 24px rgba(5, 6, 23, 0.45);
+}
+
+.lens-switcher-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-title);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 140ms var(--ease-out-strong);
+}
+
+.lens-switcher-link[aria-current="page"] {
+  background: var(--gradient-button);
+  color: var(--color-text);
+  text-shadow: 0 1px 2px rgba(5, 6, 23, 0.72);
+  box-shadow: var(--shadow-cyan);
+}
+
+.lens-switcher-link:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lens-switcher-link:not([aria-current="page"]):hover {
     color: var(--color-cyan);
   }
 }

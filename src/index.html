@@ -35,6 +35,11 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Dula.One — Engenharia, Software &amp; Design em Sinergia" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Serviços &amp; Portfólio de Projetos | Dula.One" />
+  <meta
+    name="twitter:description"
+    content="Engenharia de Produção, Software, Automação RPA/IA e Design integrados: R$ 2B+ em governança CAPEX, -88% no tempo de inventário e sistemas sob medida."
+  />
   <meta name="twitter:image" content="https://dula.one/assets/brand/og-dula-one.jpg" />
 
   <link rel="preload" as="image" href="./assets/backgrounds/bg-hero-d.webp" fetchpriority="high" />
@@ -61,7 +66,7 @@
     "name": "Dula.One",
     "url": "https://dula.one/projetos/",
     "mainEntityOfPage": "https://dula.one/projetos/",
-    "logo": "https://dula.one/projetos/assets/brand/logo-dula-one.svg",
+    "logo": "https://dula.one/assets/brand/logo-dula-one.svg",
     "email": "ajudae@dula.one",
     "telephone": "+55-11-94265-9089",
     "founder": {
@@ -103,7 +108,6 @@
             width="156"
             height="43"
             decoding="sync"
-            fetchpriority="high"
           />
         </a>
 
@@ -115,6 +119,7 @@
           <a href="#servicos" class="nav-link" data-i18n="header.nav.services">Serviços</a>
           <a href="#metodo" class="nav-link" data-i18n="header.nav.method">Método</a>
           <a href="#lideranca" class="nav-link" data-i18n="header.nav.leadership">Liderança</a>
+          <a href="../visual/" class="nav-link" data-visual-link data-i18n="header.nav.visual">Visual</a>
           <a
             href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Vim%20pela%20p%C3%A1gina%20dula.one%2Fprojetos%20e%20quero%20solicitar%20um%20diagn%C3%B3stico."
             target="_blank"
@@ -173,6 +178,19 @@
     <section id="topo" class="hero-section">
       <div class="container">
         <div class="projects-hero-stage">
+          <nav
+            class="lens-switcher"
+            aria-label="Alternar perspectiva do portfólio"
+            data-i18n-aria-label="header.lens.aria"
+          >
+            <a href="./" class="lens-switcher-link" aria-current="page" data-i18n="header.lens.engineering">
+              Engenharia
+            </a>
+            <a href="../visual/" class="lens-switcher-link" data-visual-link data-i18n="header.lens.visual">
+              Visual
+            </a>
+          </nav>
+
           <h1 class="hero-title">
             <span data-i18n="hero.titlePrefix">Engenharia, Software e Design integrados para tirar </span>
             <span class="gradient-text-hero" data-i18n="hero.titleHighlight">operações e ideias do papel.</span>
@@ -209,7 +227,7 @@
             <span class="projects-domain-name" data-i18n="hero.domains.industrial">Indústria, SAP &amp; PMO</span>
           </button>
           <button type="button" class="projects-domain-item" data-quick-category="systems-rpa">
-            <span class="projects-domain-count" data-quick-count>9 entregas</span>
+            <span class="projects-domain-count" data-quick-count>10 entregas</span>
             <span class="projects-domain-name" data-i18n="hero.domains.systems-rpa">Sistemas, SaaS &amp; RPA</span>
           </button>
           <button type="button" class="projects-domain-item" data-quick-category="web-ux">
@@ -284,7 +302,7 @@
     <!-- ===================================================================
          2. CASES EM DESTAQUE — DOSSIE EDITORIAL ASSIMETRICO
          =================================================================== -->
-    <section id="cases-ancora" class="page-section">
+    <section id="cases-ancora" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title gradient-text-section" data-i18n="featuredCases.title">Cases em Destaque</h2>
@@ -472,7 +490,7 @@
     <!-- ===================================================================
          3. PORTFOLIO COMPLETO FILTRAVEL (33 ENTREGAS REAIS)
          =================================================================== -->
-    <section id="catalogo" class="page-section">
+    <section id="catalogo" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title gradient-text-section" data-i18n="catalog.title">Portfólio Completo por Categoria</h2>
@@ -528,7 +546,7 @@
     <!-- ===================================================================
          4. SERVICOS RAPIDOS & DIAGNOSTICO EM 3 CLIQUES (BANCADA UNIFICADA)
          =================================================================== -->
-    <section id="servicos-rapidos" class="page-section">
+    <section id="servicos-rapidos" class="page-section page-section--deferred">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title gradient-text-section" data-i18n="quickWins.title">Serviços Rápidos Dula.One</h2>
@@ -1064,7 +1082,7 @@
               <span>Lean / PDCA</span>
               <span>CAPEX</span>
               <span>PMO</span>
-              <span>PDM / Taxonomia</span>
+              <span data-i18n="method.stackItems.pdmTaxonomy">PDM / Taxonomia</span>
               <span>AutoCAD</span>
             </div>
           </article>
@@ -1095,11 +1113,11 @@
           <article class="stack-card">
             <h3 class="stack-card-title" data-i18n="method.stackGroups.ai-data">IA &amp; Ciência de Dados</h3>
             <div class="projects-inline-tags">
-              <span>IA Generativa</span>
+              <span data-i18n="method.stackItems.generativeAi">IA Generativa</span>
               <span>Copilot Studio</span>
               <span>Azure OpenAI</span>
               <span>Databricks</span>
-              <span>Visão Computacional</span>
+              <span data-i18n="method.stackItems.computerVision">Visão Computacional</span>
             </div>
           </article>
 
@@ -1238,6 +1256,7 @@
             <li><a href="../" class="footer-link" data-home-link data-i18n="footer.nav.home">Página Inicial (dula.one)</a></li>
             <li><a href="#cases-ancora" class="footer-link" data-i18n="footer.nav.featuredCases">Cases de Impacto</a></li>
             <li><a href="#catalogo" class="footer-link" data-i18n="footer.nav.catalog">Portfólio Filtrável</a></li>
+            <li><a href="../visual/" class="footer-link" data-visual-link data-i18n="footer.visualShowcase">Vitrine Visual</a></li>
             <li><a href="#servicos-rapidos" class="footer-link" data-i18n="footer.nav.quickWins">Serviços Rápidos</a></li>
             <li><a href="#servicos" class="footer-link" data-i18n="footer.nav.services">Catálogo de Serviços</a></li>
             <li><a href="#metodo" class="footer-link" data-i18n="footer.nav.method">Método Dula.One</a></li>
@@ -1319,7 +1338,7 @@
     hidden
   >
     <p class="consent-bar-text" data-i18n="consent.text">
-      Utilizamos métricas analíticas essenciais para mensurar desempenho de carregamento e idiomas da página conforme a LGPD.
+      Usamos Google Analytics (GA4) e Microsoft Clarity para medir visitas, desempenho e melhorar a navegação, somente com o seu consentimento (LGPD).
       Você pode aceitar ou manter apenas o funcionamento essencial a qualquer momento.
     </p>
     <div class="consent-bar-actions">

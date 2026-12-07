@@ -295,21 +295,39 @@ export class NotFoundSceneController {
       return;
     }
 
+    let canvasRect = canvas.getBoundingClientRect();
+    let resizeTimerId = null;
+
+    const refreshCanvasRect = () => {
+      canvasRect = canvas.getBoundingClientRect();
+    };
+
     const updatePointer = (clientX, clientY) => {
-      const rect = canvas.getBoundingClientRect();
-      this.pointer.x = clientX - rect.left;
-      this.pointer.y = clientY - rect.top;
+      this.pointer.x = clientX - canvasRect.left;
+      this.pointer.y = clientY - canvasRect.top;
       this.pointer.active = true;
     };
 
-    canvas.addEventListener('pointermove', (event) => updatePointer(event.clientX, event.clientY));
-    canvas.addEventListener('pointerdown', (event) => {
-      updatePointer(event.clientX, event.clientY);
-      this.pointer.pulse = 1;
+    canvas.addEventListener('pointerenter', refreshCanvasRect, { passive: true });
+    canvas.addEventListener('pointermove', (event) => updatePointer(event.clientX, event.clientY), {
+      passive: true,
     });
-    canvas.addEventListener('pointerleave', () => {
-      this.pointer.active = false;
-    });
+    canvas.addEventListener(
+      'pointerdown',
+      (event) => {
+        refreshCanvasRect();
+        updatePointer(event.clientX, event.clientY);
+        this.pointer.pulse = 1;
+      },
+      { passive: true }
+    );
+    canvas.addEventListener(
+      'pointerleave',
+      () => {
+        this.pointer.active = false;
+      },
+      { passive: true }
+    );
 
     const tick = () => {
       if (!this.root.hidden) {
@@ -326,9 +344,26 @@ export class NotFoundSceneController {
       }
     });
 
-    this.windowObj.addEventListener('resize', () => {
-      bounds = buildTargets();
-    });
+    this.windowObj.addEventListener('scroll', refreshCanvasRect, { passive: true });
+    this.windowObj.addEventListener(
+      'resize',
+      () => {
+        if (resizeTimerId !== null) {
+          this.windowObj.clearTimeout?.(resizeTimerId);
+        }
+        const rebuild = () => {
+          resizeTimerId = null;
+          bounds = buildTargets();
+          refreshCanvasRect();
+        };
+        if (typeof this.windowObj.setTimeout === 'function') {
+          resizeTimerId = this.windowObj.setTimeout(rebuild, 150);
+        } else {
+          rebuild();
+        }
+      },
+      { passive: true }
+    );
 
     this.rafId = this.windowObj.requestAnimationFrame(tick);
   }

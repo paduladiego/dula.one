@@ -21,19 +21,34 @@ const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
 test('Folha effects.css e folhas especificas devem estar vinculadas sem transition: all e com guard reduced-motion', async () => {
-  const [effectsCss, projectsCss, funnelCss, notFoundCss, homeHtml, funnelHtml, notFoundHtml, indexHtml] = await Promise.all([
+  const [
+    effectsCss,
+    projectsCss,
+    funnelCss,
+    visualCss,
+    notFoundCss,
+    homeHtml,
+    funnelHtml,
+    visualHtml,
+    notFoundHtml,
+    indexHtml,
+  ] = await Promise.all([
     readFile(path.join(SRC_DIR, 'styles', 'effects.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'styles', 'projects.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'styles', 'funnel.css'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'styles', 'visual.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'styles', 'notfound.css'), 'utf8'),
     readFile(path.join(SRC_DIR, 'home.html'), 'utf8'),
     readFile(path.join(SRC_DIR, 'funnel.html'), 'utf8'),
+    readFile(path.join(SRC_DIR, 'visual.html'), 'utf8'),
     readFile(path.join(SRC_DIR, '404.html'), 'utf8'),
     readFile(path.join(SRC_DIR, 'index.html'), 'utf8'),
   ]);
 
   assert.ok(homeHtml.includes('href="./styles/effects.css"'), 'src/home.html deve carregar ./styles/effects.css');
   assert.ok(funnelHtml.includes('href="./styles/effects.css"'), 'src/funnel.html deve carregar ./styles/effects.css');
+  assert.ok(visualHtml.includes('href="./styles/visual.css"'), 'src/visual.html deve carregar ./styles/visual.css');
+  assert.ok(visualHtml.includes('href="./styles/effects.css"'), 'src/visual.html deve carregar ./styles/effects.css');
   assert.ok(notFoundHtml.includes('href="/styles/effects.css"'), 'src/404.html deve carregar /styles/effects.css');
   assert.ok(indexHtml.includes('href="./styles/projects.css"'), 'src/index.html deve carregar ./styles/projects.css');
   assert.ok(indexHtml.includes('href="./styles/effects.css"'), 'src/index.html deve carregar ./styles/effects.css');
@@ -41,6 +56,7 @@ test('Folha effects.css e folhas especificas devem estar vinculadas sem transiti
   const effectsWithoutComments = effectsCss.replace(/\/\*[\s\S]*?\*\//g, '');
   const projectsWithoutComments = projectsCss.replace(/\/\*[\s\S]*?\*\//g, '');
   const funnelWithoutComments = funnelCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const visualWithoutComments = visualCss.replace(/\/\*[\s\S]*?\*\//g, '');
   const notFoundWithoutComments = notFoundCss.replace(/\/\*[\s\S]*?\*\//g, '');
 
   assert.doesNotMatch(
@@ -59,6 +75,11 @@ test('Folha effects.css e folhas especificas devem estar vinculadas sem transiti
     'src/styles/funnel.css nao deve usar transition: all'
   );
   assert.doesNotMatch(
+    visualWithoutComments,
+    /transition\s*:\s*all\b/i,
+    'src/styles/visual.css nao deve usar transition: all'
+  );
+  assert.doesNotMatch(
     notFoundWithoutComments,
     /transition\s*:\s*all\b/i,
     'src/styles/notfound.css nao deve usar transition: all'
@@ -67,8 +88,9 @@ test('Folha effects.css e folhas especificas devem estar vinculadas sem transiti
     effectsCss.includes('prefers-reduced-motion: reduce') &&
       projectsCss.includes('prefers-reduced-motion: reduce') &&
       funnelCss.includes('prefers-reduced-motion: reduce') &&
+      visualCss.includes('prefers-reduced-motion: reduce') &&
       notFoundCss.includes('prefers-reduced-motion: reduce'),
-    'src/styles/effects.css, projects.css, funnel.css e notfound.css devem respeitar prefers-reduced-motion: reduce'
+    'src/styles/effects.css, projects.css, funnel.css, visual.css e notfound.css devem respeitar prefers-reduced-motion: reduce'
   );
   assert.ok(
     effectsCss.includes('.home-process-track::after'),

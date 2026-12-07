@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="manager-title manager-desc">
+  <title id="manager-title">Duszt iinocKids Manager — Sistema Proprietário BNCC &amp; Produção Audiovisual</title>
+  <desc id="manager-desc">Interface da aplicação local em Python e SQLite para gerenciar matriz curricular da BNCC do 1º ano do Fundamental ao 3º ano do Ensino Médio, etapas de música, vídeo e publicação no YouTube.</desc>
+  <defs>
+    <linearGradient id="mgr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="mgr-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00d4ff" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#mgr-bg)" />
+
+  <rect x="72" y="56" width="1136" height="688" rx="20" fill="#090f22" stroke="#00d4ff" stroke-opacity="0.35" stroke-width="2" />
+  <rect x="72" y="56" width="1136" height="54" rx="20" fill="#0f172a" />
+  <circle cx="112" cy="83" r="7" fill="#ff245c" />
+  <circle cx="138" cy="83" r="7" fill="#f59e0b" />
+  <circle cx="164" cy="83" r="7" fill="#10b981" />
+  <text x="640" y="88" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Duszt iinocKids Manager • Python + SQLite + Zero Deps</text>
+
+  <rect x="96" y="132" width="272" height="584" rx="14" fill="#0b132b" stroke="#1e293b" stroke-width="1.5" />
+  <text x="122" y="168" fill="#00d4ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">MATRIZ BNCC (MEC)</text>
+  <rect x="120" y="188" width="224" height="44" rx="10" fill="#162347" stroke="#00d4ff" stroke-opacity="0.55" stroke-width="1" />
+  <text x="136" y="215" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="14" font-weight="600">1º ao 5º Ano • Fundamental I</text>
+  <rect x="120" y="244" width="224" height="44" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="136" y="271" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14">6º ao 9º Ano • Fundamental II</text>
+  <rect x="120" y="300" width="224" height="44" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="136" y="327" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14">1º ao 3º Ano • Ensino Médio</text>
+
+  <text x="122" y="388" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13" font-weight="700">SYNC AUTOMÁTICO</text>
+  <rect x="120" y="406" width="224" height="72" rx="10" fill="#0f172a" stroke="#10b981" stroke-opacity="0.4" stroke-width="1" />
+  <text x="136" y="432" fill="#34d399" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Planos (.md) + Mídias</text>
+  <text x="136" y="456" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">.mp3 e .mp4 indexados no SQLite</text>
+
+  <rect x="392" y="132" width="792" height="116" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+  <text x="420" y="166" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Linha de Produção Pedagógica &amp; Audiovisual</text>
+  <text x="420" y="192" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Canal • Ano Escolar • Disciplina • Bimestre • Rastreio ponta a ponta</text>
+  <rect x="420" y="208" width="128" height="26" rx="13" fill="#00d4ff" fill-opacity="0.18" />
+  <text x="484" y="226" text-anchor="middle" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="12" font-weight="700">1. Letra BNCC</text>
+  <rect x="562" y="208" width="128" height="26" rx="13" fill="#6366f1" fill-opacity="0.22" />
+  <text x="626" y="226" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="12" font-weight="700">2. Música IA</text>
+  <rect x="704" y="208" width="128" height="26" rx="13" fill="#ec4899" fill-opacity="0.2" />
+  <text x="768" y="226" text-anchor="middle" fill="#fbcfe8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">3. Vídeo 3D</text>
+  <rect x="846" y="208" width="144" height="26" rx="13" fill="#10b981" fill-opacity="0.22" />
+  <text x="918" y="226" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="12" font-weight="700">4. Publicação YT</text>
+
+  <rect x="392" y="272" width="792" height="128" rx="14" fill="#0b132b" stroke="#00d4ff" stroke-opacity="0.35" stroke-width="1.5" />
+  <text x="420" y="306" fill="#00d4ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EF03CI04 • CIÊNCIAS • 2º BIMESTRE</text>
+  <text x="420" y="334" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Ciclo da Vida &amp; Ecossistemas — Canção Original</text>
+  <rect x="420" y="352" width="188" height="32" rx="8" fill="url(#mgr-accent)" />
+  <text x="514" y="373" text-anchor="middle" fill="#050816" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Copiar Título Oficial</text>
+  <rect x="622" y="352" width="188" height="32" rx="8" fill="#1e293b" stroke="#00d4ff" stroke-opacity="0.45" stroke-width="1" />
+  <text x="716" y="373" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Copiar Prompt Musical</text>
+  <rect x="824" y="352" width="188" height="32" rx="8" fill="#1e293b" stroke="#10b981" stroke-opacity="0.5" stroke-width="1" />
+  <text x="918" y="373" text-anchor="middle" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Copiar Letra YouTube</text>
+
+  <rect x="392" y="420" width="792" height="128" rx="14" fill="#0b132b" stroke="#334155" stroke-width="1.5" />
+  <text x="420" y="454" fill="#a855f7" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EF05MA07 • MATEMÁTICA • 1º BIMESTRE</text>
+  <text x="420" y="482" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Frações em Ritmo &amp; Movimento 3D</text>
+  <rect x="420" y="502" width="520" height="12" rx="6" fill="#1e293b" />
+  <rect x="420" y="502" width="416" height="12" rx="6" fill="url(#mgr-accent)" />
+  <text x="960" y="513" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13" font-weight="600">80% Concluído</text>
+
+  <rect x="392" y="568" width="792" height="148" rx="14" fill="#0b132b" stroke="#334155" stroke-width="1.5" />
+  <text x="420" y="604" fill="#10b981" font-family="system-ui, sans-serif" font-size="13" font-weight="700">ARQUITETURA LIMPA LOCAL</text>
+  <text x="420" y="636" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Python + SQLite + HTML/CSS/JS Modernos</text>
+  <text x="420" y="666" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Execução instantânea em janela dedicada, sem dependências externas.</text>
+</svg>

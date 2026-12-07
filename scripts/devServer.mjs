@@ -15,14 +15,17 @@ import { BrandRepository } from '../src/js/data/BrandRepository.js';
 import { QuickWinsRepository } from '../src/js/data/QuickWinsRepository.js';
 import { ServicesRepository } from '../src/js/data/ServicesRepository.js';
 import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
+import { VisualShowcaseRepository } from '../src/js/data/VisualShowcaseRepository.js';
 import {
   loadAllDictionaries,
   prerenderFunnelHtml,
   prerenderHomeHtml,
   prerenderNotFoundHtml,
   prerenderProjectsHtml,
+  prerenderVisualHtml,
 } from './lib/i18nPrerender.mjs';
 import { buildRobotsTxt, buildSitemapXml } from './lib/seoFilesGenerator.mjs';
+import { buildVisualGalleryManifest } from './lib/visualManifestBuilder.mjs';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
@@ -33,6 +36,7 @@ const brandRepository = new BrandRepository();
 const quickWinsRepository = new QuickWinsRepository();
 const servicesRepository = new ServicesRepository();
 const portfolioRepository = new PortfolioRepository();
+const visualRepository = new VisualShowcaseRepository();
 
 const MIME_TYPES = Object.freeze({
   '.html': 'text/html; charset=utf-8',
@@ -72,6 +76,9 @@ function resolveRequestTarget(rawUrl) {
     pathname === '/comecar' ||
     pathname === '/comecar/en' ||
     pathname === '/comecar/es' ||
+    pathname === '/visual' ||
+    pathname === '/visual/en' ||
+    pathname === '/visual/es' ||
     pathname === '/projetos' ||
     pathname === '/projetos/en' ||
     pathname === '/projetos/es'
@@ -99,6 +106,16 @@ function resolveRequestTarget(rawUrl) {
     return { pageKind: 'funnel', localeHtml: 'es' };
   }
 
+  if (pathname === '/visual/' || pathname === '/visual/index.html') {
+    return { pageKind: 'visual', localeHtml: 'pt-BR' };
+  }
+  if (pathname === '/visual/en/' || pathname === '/visual/en/index.html') {
+    return { pageKind: 'visual', localeHtml: 'en' };
+  }
+  if (pathname === '/visual/es/' || pathname === '/visual/es/index.html') {
+    return { pageKind: 'visual', localeHtml: 'es' };
+  }
+
   if (pathname === '/projetos/' || pathname === '/projetos/index.html') {
     return { pageKind: 'projects', localeHtml: 'pt-BR' };
   }
@@ -112,6 +129,13 @@ function resolveRequestTarget(rawUrl) {
   let relativeSubpath = '';
   if (pathname.startsWith('/comecar/')) {
     relativeSubpath = pathname.slice('/comecar/'.length);
+    if (relativeSubpath.startsWith('en/')) {
+      relativeSubpath = relativeSubpath.slice('en/'.length);
+    } else if (relativeSubpath.startsWith('es/')) {
+      relativeSubpath = relativeSubpath.slice('es/'.length);
+    }
+  } else if (pathname.startsWith('/visual/')) {
+    relativeSubpath = pathname.slice('/visual/'.length);
     if (relativeSubpath.startsWith('en/')) {
       relativeSubpath = relativeSubpath.slice('en/'.length);
     } else if (relativeSubpath.startsWith('es/')) {
@@ -171,10 +195,13 @@ const server = http.createServer(async (req, res) => {
           ? 'home.html'
           : resolved.pageKind === 'funnel'
             ? 'funnel.html'
-            : 'index.html';
-      const [templateHtml, dictionaries] = await Promise.all([
+            : resolved.pageKind === 'visual'
+              ? 'visual.html'
+              : 'index.html';
+      const [templateHtml, dictionaries, visualManifest] = await Promise.all([
         readFile(path.join(SOURCE_DIR, templateName), 'utf8'),
         loadAllDictionaries(PROJECT_ROOT),
+        resolved.pageKind === 'visual' ? buildVisualGalleryManifest(PROJECT_ROOT) : Promise.resolve(null),
       ]);
 
       const renderedHtml =
@@ -195,16 +222,26 @@ const server = http.createServer(async (req, res) => {
                 brandRepository,
                 quickWinsRepository,
               })
-            : prerenderProjectsHtml({
-                templateHtml,
-                locale: resolved.localeHtml,
-                dictionary: dictionaries[resolved.localeHtml],
-                fallbackDictionary: dictionaries['pt-BR'],
-                brandRepository,
-                servicesRepository,
-                portfolioRepository,
-                quickWinsRepository,
-              });
+            : resolved.pageKind === 'visual'
+              ? prerenderVisualHtml({
+                  templateHtml,
+                  locale: resolved.localeHtml,
+                  dictionary: dictionaries[resolved.localeHtml],
+                  fallbackDictionary: dictionaries['pt-BR'],
+                  brandRepository,
+                  visualRepository,
+                  visualManifest,
+                })
+              : prerenderProjectsHtml({
+                  templateHtml,
+                  locale: resolved.localeHtml,
+                  dictionary: dictionaries[resolved.localeHtml],
+                  fallbackDictionary: dictionaries['pt-BR'],
+                  brandRepository,
+                  servicesRepository,
+                  portfolioRepository,
+                  quickWinsRepository,
+                });
 
       res.writeHead(200, {
         'Content-Type': 'text/html; charset=utf-8',
@@ -217,6 +254,17 @@ const server = http.createServer(async (req, res) => {
 
     if (!resolved.filePath) {
       await sendInteractiveNotFound(req.url || '/', res);
+      return;
+    }
+
+    if (resolved.filePath.endsWith(`${path.sep}js${path.sep}data${path.sep}visualGalleryManifest.json`)) {
+      const liveManifest = await buildVisualGalleryManifest(PROJECT_ROOT);
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+        'X-Content-Type-Options': 'nosniff',
+      });
+      res.end(JSON.stringify(liveManifest, null, 2), 'utf8');
       return;
     }
 
@@ -297,6 +345,9 @@ server.listen(PORT, '127.0.0.1', () => {
   console.log(`[dev-server] Funil PT-BR: http://127.0.0.1:${PORT}/comecar/`);
   console.log(`[dev-server] Funil EN:    http://127.0.0.1:${PORT}/comecar/en/`);
   console.log(`[dev-server] Funil ES:    http://127.0.0.1:${PORT}/comecar/es/`);
+  console.log(`[dev-server] Visual PT: http://127.0.0.1:${PORT}/visual/`);
+  console.log(`[dev-server] Visual EN: http://127.0.0.1:${PORT}/visual/en/`);
+  console.log(`[dev-server] Visual ES: http://127.0.0.1:${PORT}/visual/es/`);
   console.log(`[dev-server] Proj PT-BR:  http://127.0.0.1:${PORT}/projetos/`);
   console.log(`[dev-server] Proj EN:     http://127.0.0.1:${PORT}/projetos/en/`);
   console.log(`[dev-server] Proj ES:     http://127.0.0.1:${PORT}/projetos/es/`);

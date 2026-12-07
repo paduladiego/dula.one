@@ -15,6 +15,7 @@ import { BrandRepository } from '../src/js/data/BrandRepository.js';
 import { QuickWinsRepository } from '../src/js/data/QuickWinsRepository.js';
 import { ServicesRepository } from '../src/js/data/ServicesRepository.js';
 import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
+import { VisualShowcaseRepository } from '../src/js/data/VisualShowcaseRepository.js';
 import {
   SUPPORTED_LOCALES,
   loadAllDictionaries,
@@ -22,8 +23,10 @@ import {
   prerenderHomeHtml,
   prerenderNotFoundHtml,
   prerenderProjectsHtml,
+  prerenderVisualHtml,
 } from './lib/i18nPrerender.mjs';
 import { buildRobotsTxt, buildSitemapXml } from './lib/seoFilesGenerator.mjs';
+import { writeVisualGalleryManifest } from './lib/visualManifestBuilder.mjs';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
@@ -31,6 +34,7 @@ const SOURCE_DIR = path.join(PROJECT_ROOT, 'src');
 const DIST_ROOT_DIR = path.join(PROJECT_ROOT, '00_Dist');
 const DIST_TARGET_DIR = path.join(DIST_ROOT_DIR, 'projetos');
 const DIST_FUNNEL_DIR = path.join(DIST_ROOT_DIR, 'comecar');
+const DIST_VISUAL_DIR = path.join(DIST_ROOT_DIR, 'visual');
 
 const FORBIDDEN_FILE_PATTERNS = [
   /^\.env/i,
@@ -79,8 +83,11 @@ function minifyCssContent(cssSource) {
     .trim();
 }
 
+const INLINE_HTML_TAGS = /^(?:span|strong|em|b|i|a|code|small|abbr|mark|time|sup|sub)$/i;
+
 /**
- * Minifica documentos HTML5 preservando conteudo textual e atributos.
+ * Minifica documentos HTML5 preservando conteudo textual, atributos e espaco
+ * significativo entre tags inline adjacentes (ex.: `</span> <span ...>`).
  *
  * @param {string} htmlSource Conteudo HTML original.
  * @returns {string} Conteudo HTML otimizado para producao.
@@ -88,7 +95,21 @@ function minifyCssContent(cssSource) {
 function minifyHtmlContent(htmlSource) {
   return htmlSource
     .replace(/<!--(?!\[if)[\s\S]*?-->/g, '')
-    .replace(/>\s+</g, '><')
+    .replace(/>\s+</g, (match, offset, fullSource) => {
+      const before = fullSource.slice(Math.max(0, offset - 16), offset + 1);
+      const after = fullSource.slice(offset + match.length - 1, offset + match.length + 16);
+      const closeMatch = before.match(/<\/([a-z0-9]+)>$/i);
+      const openMatch = after.match(/^<([a-z0-9]+)(?=[\s/>])/i);
+      if (
+        closeMatch &&
+        openMatch &&
+        INLINE_HTML_TAGS.test(closeMatch[1]) &&
+        INLINE_HTML_TAGS.test(openMatch[1])
+      ) {
+        return '> <';
+      }
+      return '><';
+    })
     .replace(/\s{2,}/g, ' ')
     .trim();
 }
@@ -174,12 +195,26 @@ function minifySvgContent(svgSource) {
 }
 
 /**
- * Gera o arquivo `.htaccess` de endurecimento HTTP (hardening) e cache para a subpasta
- * fisica `/projetos/` na Hostinger, bloqueando execucao de scripts e listagem de diretorios.
+ * Gera o arquivo `.htaccess` de endurecimento HTTP (hardening), redirecionamento canonico
+ * HTTPS/non-www na raiz e politicas modernas de cache/compressao (`text/javascript` RFC 9239).
  *
+ * @param {{ isRoot?: boolean }} [options={}] Define se inclui regras canonicas de dominio raiz.
  * @returns {string} Regras Apache `.htaccess` prontas para deploy.
  */
-function buildHardenedHtaccessContent() {
+function buildHardenedHtaccessContent({ isRoot = false } = {}) {
+  const rewriteBlock = isRoot
+    ? [
+        '<IfModule mod_rewrite.c>',
+        '  RewriteEngine On',
+        '  RewriteCond %{HTTP_HOST} ^(?:www\\.)?dula\\.one$ [NC]',
+        '  RewriteCond %{HTTPS} !=on [OR]',
+        '  RewriteCond %{HTTP_HOST} ^www\\. [NC]',
+        '  RewriteRule ^ https://dula.one%{REQUEST_URI} [R=301,L]',
+        '</IfModule>',
+        '',
+      ]
+    : [];
+
   return [
     '# Dula.One - Hardening de Seguranca e Performance',
     'Options -Indexes -ExecCGI',
@@ -187,6 +222,7 @@ function buildHardenedHtaccessContent() {
     'DirectoryIndex index.html',
     'ErrorDocument 404 /404.html',
     '',
+    ...rewriteBlock,
     '<FilesMatch "\\.(php|phtml|phar|cgi|pl|py|sh|env|sql|sqlite|md|log)$">',
     '  Require all denied',
     '</FilesMatch>',
@@ -196,21 +232,34 @@ function buildHardenedHtaccessContent() {
     '  Header always set X-Frame-Options "SAMEORIGIN"',
     '  Header always set Referrer-Policy "strict-origin-when-cross-origin"',
     '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"',
+    '  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"',
+    '  <FilesMatch "\\.(webp|jpg|jpeg|png|avif|svg|woff2)$">',
+    '    Header set Cache-Control "public, max-age=31536000, immutable"',
+    '  </FilesMatch>',
+    '  <FilesMatch "\\.(css|js)$">',
+    '    Header set Cache-Control "public, max-age=604800, stale-while-revalidate=86400"',
+    '  </FilesMatch>',
+    '  <FilesMatch "\\.html$">',
+    '    Header set Cache-Control "no-cache, must-revalidate"',
+    '  </FilesMatch>',
     '</IfModule>',
     '',
     '<IfModule mod_expires.c>',
     '  ExpiresActive On',
     '  ExpiresByType text/html "access plus 0 seconds"',
-    '  ExpiresByType text/css "access plus 1 month"',
-    '  ExpiresByType application/javascript "access plus 1 month"',
+    '  ExpiresByType text/css "access plus 7 days"',
+    '  ExpiresByType application/javascript "access plus 7 days"',
+    '  ExpiresByType text/javascript "access plus 7 days"',
+    '  ExpiresByType application/json "access plus 1 hour"',
     '  ExpiresByType image/webp "access plus 1 year"',
     '  ExpiresByType image/jpeg "access plus 1 year"',
+    '  ExpiresByType image/png "access plus 1 year"',
     '  ExpiresByType image/avif "access plus 1 year"',
     '  ExpiresByType image/svg+xml "access plus 1 year"',
     '</IfModule>',
     '',
     '<IfModule mod_deflate.c>',
-    '  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json application/xml image/svg+xml',
+    '  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript text/javascript application/json application/xml image/svg+xml',
     '</IfModule>',
     '',
   ].join('\n');
@@ -221,13 +270,27 @@ function buildHardenedHtaccessContent() {
  * arquivos permitidos para o diretorio de distribuicao correspondente.
  *
  * @param {string} currentSourceDir Diretorio atual de leitura dentro de `src/`.
- * @param {string} currentTargetDir Diretorio atual de escrita dentro de `00_Dist/projetos/`.
+ * @param {string} currentTargetDir Diretorio atual de escrita dentro de `00_Dist/`.
+ * @param {{ includeVisualAssets?: boolean, visualWhitelist?: Set<string> | null }} [options={}]
  * @returns {Promise<number>} Quantidade total de arquivos processados.
  */
-async function copyAndOptimizeDirectory(currentSourceDir, currentTargetDir) {
+async function copyAndOptimizeDirectory(currentSourceDir, currentTargetDir, options = {}) {
+  const { includeVisualAssets = true, visualWhitelist = null } = options;
   await mkdir(currentTargetDir, { recursive: true });
   const entries = await readdir(currentSourceDir, { withFileTypes: true });
   let processedCount = 0;
+
+  const visualAssetsRoot = path.join(SOURCE_DIR, 'assets', 'visual');
+  const isVisualDir =
+    currentSourceDir === visualAssetsRoot ||
+    currentSourceDir.startsWith(`${visualAssetsRoot}${path.sep}`);
+  const webpStems = isVisualDir
+    ? new Set(
+        entries
+          .filter((entry) => entry.isFile() && path.extname(entry.name).toLowerCase() === '.webp')
+          .map((entry) => path.parse(entry.name).name.toLowerCase())
+      )
+    : null;
 
   for (const entry of entries) {
     if (isForbiddenInDistribution(entry.name)) {
@@ -238,6 +301,7 @@ async function copyAndOptimizeDirectory(currentSourceDir, currentTargetDir) {
       (entry.name === 'index.html' ||
         entry.name === 'home.html' ||
         entry.name === 'funnel.html' ||
+        entry.name === 'visual.html' ||
         entry.name === '404.html')
     ) {
       continue;
@@ -247,11 +311,39 @@ async function copyAndOptimizeDirectory(currentSourceDir, currentTargetDir) {
     const targetPath = path.join(currentTargetDir, entry.name);
 
     if (entry.isDirectory()) {
-      processedCount += await copyAndOptimizeDirectory(sourcePath, targetPath);
+      if (sourcePath === visualAssetsRoot && !includeVisualAssets) {
+        continue;
+      }
+      if (
+        visualWhitelist instanceof Set &&
+        (isVisualDir || sourcePath === visualAssetsRoot)
+      ) {
+        const subdirRel = path.relative(visualAssetsRoot, sourcePath).replace(/\\/g, '/');
+        const prefix = subdirRel ? `${subdirRel}/` : '';
+        const hasMatch = [...visualWhitelist].some((item) => item.startsWith(prefix));
+        if (!hasMatch) {
+          continue;
+        }
+      }
+      processedCount += await copyAndOptimizeDirectory(sourcePath, targetPath, options);
       continue;
     }
 
+    if (isVisualDir && visualWhitelist instanceof Set) {
+      const relInsideVisual = path.relative(visualAssetsRoot, sourcePath).replace(/\\/g, '/');
+      if (!visualWhitelist.has(relInsideVisual)) {
+        continue;
+      }
+    }
+
     const extension = path.extname(entry.name).toLowerCase();
+    if (
+      webpStems &&
+      (extension === '.png' || extension === '.jpg' || extension === '.jpeg') &&
+      webpStems.has(path.parse(entry.name).name.toLowerCase())
+    ) {
+      continue;
+    }
 
     if (extension === '.html') {
       const raw = await readFile(sourcePath, 'utf8');
@@ -335,25 +427,58 @@ async function runBuildPipeline() {
     return;
   }
 
-  const [homeFiles, funnelFiles, projectFiles] = await Promise.all([
-    copyAndOptimizeDirectory(SOURCE_DIR, DIST_ROOT_DIR),
-    copyAndOptimizeDirectory(SOURCE_DIR, DIST_FUNNEL_DIR),
-    copyAndOptimizeDirectory(SOURCE_DIR, DIST_TARGET_DIR),
+  const { manifest: visualManifest } = await writeVisualGalleryManifest(PROJECT_ROOT);
+
+  // Carrega templates e dicionarios antes da copia para podar mídias visuais nao referenciadas em cada rota
+  const [
+    homeTemplateHtml,
+    funnelTemplateHtml,
+    visualTemplateHtml,
+    projectsTemplateHtml,
+    notFoundTemplateHtml,
+    dictionaries,
+  ] = await Promise.all([
+    readFile(path.join(SOURCE_DIR, 'home.html'), 'utf8'),
+    readFile(path.join(SOURCE_DIR, 'funnel.html'), 'utf8'),
+    readFile(path.join(SOURCE_DIR, 'visual.html'), 'utf8'),
+    readFile(path.join(SOURCE_DIR, 'index.html'), 'utf8'),
+    readFile(path.join(SOURCE_DIR, '404.html'), 'utf8'),
+    loadAllDictionaries(PROJECT_ROOT),
   ]);
 
-  // Gera as rotas estaticas pre-renderizadas da Home (`/`, `/en/`, `/es/`), Funil (`/comecar/`, `/comecar/en/`, `/comecar/es/`), Projetos (`/projetos/`, `/projetos/en/`, `/projetos/es/`) e `/404.html`
-  const [homeTemplateHtml, funnelTemplateHtml, projectsTemplateHtml, notFoundTemplateHtml, dictionaries] =
-    await Promise.all([
-      readFile(path.join(SOURCE_DIR, 'home.html'), 'utf8'),
-      readFile(path.join(SOURCE_DIR, 'funnel.html'), 'utf8'),
-      readFile(path.join(SOURCE_DIR, 'index.html'), 'utf8'),
-      readFile(path.join(SOURCE_DIR, '404.html'), 'utf8'),
-      loadAllDictionaries(PROJECT_ROOT),
-    ]);
+  const homeVisualWhitelist = new Set(
+    [...homeTemplateHtml.matchAll(/\.\/assets\/visual\/([^"'\s)]+)/g)]
+      .map((match) => match[1].replace(/\\/g, '/').replace(/^\/+/, ''))
+      .filter(Boolean)
+  );
+  const allVisualWhitelist = new Set(
+    Object.values(visualManifest?.items || {})
+      .flat()
+      .map((photo) => String(photo?.src || '').replace(/^\.?\/?assets\/visual\//i, '').replace(/\\/g, '/'))
+      .filter(Boolean)
+  );
+
+  const [homeFiles, funnelFiles, visualFiles, projectFiles] = await Promise.all([
+    copyAndOptimizeDirectory(SOURCE_DIR, DIST_ROOT_DIR, {
+      includeVisualAssets: true,
+      visualWhitelist: homeVisualWhitelist,
+    }),
+    copyAndOptimizeDirectory(SOURCE_DIR, DIST_FUNNEL_DIR, {
+      includeVisualAssets: false,
+    }),
+    copyAndOptimizeDirectory(SOURCE_DIR, DIST_VISUAL_DIR, {
+      includeVisualAssets: true,
+      visualWhitelist: allVisualWhitelist,
+    }),
+    copyAndOptimizeDirectory(SOURCE_DIR, DIST_TARGET_DIR, {
+      includeVisualAssets: false,
+    }),
+  ]);
   const brandRepository = new BrandRepository();
   const quickWinsRepository = new QuickWinsRepository();
   const servicesRepository = new ServicesRepository();
   const portfolioRepository = new PortfolioRepository();
+  const visualRepository = new VisualShowcaseRepository();
 
   let prerenderedPages = 0;
   for (const locale of SUPPORTED_LOCALES) {
@@ -382,6 +507,20 @@ async function runBuildPipeline() {
     await writeFile(path.join(funnelOutDir, 'index.html'), minifyHtmlContent(renderedFunnel), 'utf8');
     prerenderedPages += 1;
 
+    const renderedVisual = prerenderVisualHtml({
+      templateHtml: visualTemplateHtml,
+      locale,
+      dictionary: dictionaries[locale],
+      fallbackDictionary: dictionaries['pt-BR'],
+      brandRepository,
+      visualRepository,
+      visualManifest,
+    });
+    const visualOutDir = locale === 'pt-BR' ? DIST_VISUAL_DIR : path.join(DIST_VISUAL_DIR, locale);
+    await mkdir(visualOutDir, { recursive: true });
+    await writeFile(path.join(visualOutDir, 'index.html'), minifyHtmlContent(renderedVisual), 'utf8');
+    prerenderedPages += 1;
+
     const renderedProjects = prerenderProjectsHtml({
       templateHtml: projectsTemplateHtml,
       locale,
@@ -408,19 +547,21 @@ async function runBuildPipeline() {
   await writeFile(path.join(DIST_ROOT_DIR, '404.html'), minifyHtmlContent(renderedNotFound), 'utf8');
   prerenderedPages += 1;
 
-  const htaccessContent = buildHardenedHtaccessContent();
+  const rootHtaccessContent = buildHardenedHtaccessContent({ isRoot: true });
+  const sectionHtaccessContent = buildHardenedHtaccessContent({ isRoot: false });
   const robotsTxtContent = buildRobotsTxt();
   const sitemapXmlContent = buildSitemapXml();
   await Promise.all([
-    writeFile(path.join(DIST_ROOT_DIR, '.htaccess'), htaccessContent, 'utf8'),
-    writeFile(path.join(DIST_FUNNEL_DIR, '.htaccess'), htaccessContent, 'utf8'),
-    writeFile(path.join(DIST_TARGET_DIR, '.htaccess'), htaccessContent, 'utf8'),
+    writeFile(path.join(DIST_ROOT_DIR, '.htaccess'), rootHtaccessContent, 'utf8'),
+    writeFile(path.join(DIST_FUNNEL_DIR, '.htaccess'), sectionHtaccessContent, 'utf8'),
+    writeFile(path.join(DIST_VISUAL_DIR, '.htaccess'), sectionHtaccessContent, 'utf8'),
+    writeFile(path.join(DIST_TARGET_DIR, '.htaccess'), sectionHtaccessContent, 'utf8'),
     writeFile(path.join(DIST_ROOT_DIR, 'robots.txt'), robotsTxtContent, 'utf8'),
     writeFile(path.join(DIST_ROOT_DIR, 'sitemap.xml'), sitemapXmlContent, 'utf8'),
   ]);
 
   console.log(
-    `[build] Pacote pronto em 00_Dist (${homeFiles + funnelFiles + projectFiles} arquivos estaticos + ${prerenderedPages} rotas i18n pre-renderizadas + robots.txt + sitemap.xml + .htaccess de seguranca).`
+    `[build] Pacote pronto em 00_Dist (${homeFiles + funnelFiles + visualFiles + projectFiles} arquivos estaticos + ${prerenderedPages} rotas i18n pre-renderizadas + robots.txt + sitemap.xml + .htaccess de seguranca).`
   );
 }
 

@@ -14,18 +14,21 @@ import { BrandRepository } from '../src/js/data/BrandRepository.js';
 import { QuickWinsRepository } from '../src/js/data/QuickWinsRepository.js';
 import { ServicesRepository } from '../src/js/data/ServicesRepository.js';
 import { PortfolioRepository } from '../src/js/data/PortfolioRepository.js';
+import { VisualShowcaseRepository } from '../src/js/data/VisualShowcaseRepository.js';
 import { HeaderController } from '../src/js/navigation/HeaderController.js';
 import { I18nService } from '../src/js/i18n/I18nService.js';
 import {
   FUNNEL_LOCALE_META,
   HOME_LOCALE_META,
   LOCALE_META,
+  VISUAL_LOCALE_META,
   SUPPORTED_LOCALES,
   loadAllDictionaries,
   prerenderFunnelHtml,
   prerenderHomeHtml,
   prerenderNotFoundHtml,
   prerenderProjectsHtml,
+  prerenderVisualHtml,
 } from '../scripts/lib/i18nPrerender.mjs';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
@@ -33,18 +36,21 @@ const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const TEMPLATE_PATH = path.join(PROJECT_ROOT, 'src', 'index.html');
 const HOME_TEMPLATE_PATH = path.join(PROJECT_ROOT, 'src', 'home.html');
 const FUNNEL_TEMPLATE_PATH = path.join(PROJECT_ROOT, 'src', 'funnel.html');
+const VISUAL_TEMPLATE_PATH = path.join(PROJECT_ROOT, 'src', 'visual.html');
 const NOT_FOUND_TEMPLATE_PATH = path.join(PROJECT_ROOT, 'src', '404.html');
 
 const dictionaries = await loadAllDictionaries(PROJECT_ROOT);
 const templateHtml = await readFile(TEMPLATE_PATH, 'utf8');
 const homeTemplateHtml = await readFile(HOME_TEMPLATE_PATH, 'utf8');
 const funnelTemplateHtml = await readFile(FUNNEL_TEMPLATE_PATH, 'utf8');
+const visualTemplateHtml = await readFile(VISUAL_TEMPLATE_PATH, 'utf8');
 const notFoundTemplateHtml = await readFile(NOT_FOUND_TEMPLATE_PATH, 'utf8');
 
 const brandRepository = new BrandRepository();
 const quickWinsRepository = new QuickWinsRepository();
 const servicesRepository = new ServicesRepository();
 const portfolioRepository = new PortfolioRepository();
+const visualRepository = new VisualShowcaseRepository();
 
 /**
  * Coleta todas as chaves folha pontuadas e tipos de estrutura (string vs array)
@@ -148,6 +154,7 @@ test('Dicionarios pt-BR.json, en.json e es.json devem ter 100% de paridade integ
   for (const templateKey of new Set([
     ...extractHtmlI18nKeys(homeTemplateHtml),
     ...extractHtmlI18nKeys(funnelTemplateHtml),
+    ...extractHtmlI18nKeys(visualTemplateHtml),
     ...extractHtmlI18nKeys(notFoundTemplateHtml),
     ...extractHtmlI18nKeys(templateHtml),
   ])) {
@@ -175,6 +182,7 @@ test('Dicionarios pt-BR.json, en.json e es.json devem ter 100% de paridade integ
     'home.howWeWork.title',
     'home.results.title',
     'home.idealProjects.title',
+    'home.visualBand.title',
     'home.ctaBanner.title',
     'home.seo.organizationDescription',
     'funnelPage.meta.title',
@@ -182,6 +190,12 @@ test('Dicionarios pt-BR.json, en.json e es.json devem ter 100% de paridade integ
     'funnelPage.steps.title',
     'funnelPage.faq.title',
     'funnelPage.ctaBanner.title',
+    'visualPage.meta.title',
+    'visualPage.hero.titleHighlight',
+    'visualPage.stages.immersiveWeb.title',
+    'visualPage.stages.aiVideo.title',
+    'visualPage.stages.softwareUi.title',
+    'visualPage.bridge.title',
     'notFound.meta.title',
     'notFound.title',
     'notFound.ctaHome',
@@ -780,4 +794,153 @@ test('Pagina 404 pre-renderizada deve atender PT, EN e ES com rotas localizadas,
       `CTA WhatsApp ausente na 404 (${locale})`
     );
   }
+});
+
+test('Vitrine Visual (/visual/) pre-renderizada deve atender /visual/, /visual/en/ e /visual/es/ com SEO/GEO completo e fallback PT-BR', () => {
+  const newDreamsBadge =
+    '<span class="brand-newdreams"><span class="brand-newdreams__new">New</span><span class="brand-newdreams__dreams">Dreams</span></span>';
+
+  for (const locale of SUPPORTED_LOCALES) {
+    const meta = VISUAL_LOCALE_META[locale];
+    const dict = dictionaries[locale];
+    const rendered = prerenderVisualHtml({
+      templateHtml: visualTemplateHtml,
+      locale,
+      dictionary: dict,
+      fallbackDictionary: dictionaries['pt-BR'],
+      brandRepository,
+      visualRepository,
+    });
+
+    assert.ok(rendered.includes(`<html lang="${meta.locale}">`), `lang incorreto em /visual/ (${locale})`);
+    assert.ok(
+      rendered.includes(`<title>${escapeHtmlForAssertion(dict.visualPage.meta.title)}</title>`),
+      `Tag <title> incorreta em /visual/ (${locale})`
+    );
+    assert.ok(
+      rendered.includes(`<meta name="description" content="${escapeHtmlForAssertion(dict.visualPage.meta.description)}" />`),
+      `Meta description incorreta em /visual/ (${locale})`
+    );
+    assert.ok(rendered.includes(`<link rel="canonical" href="${meta.canonicalUrl}" />`), `Canonical incorreto em /visual/ (${locale})`);
+    assert.ok(rendered.includes('<link rel="alternate" hreflang="pt-BR" href="https://dula.one/visual/" />'));
+    assert.ok(rendered.includes('<link rel="alternate" hreflang="en" href="https://dula.one/visual/en/" />'));
+    assert.ok(rendered.includes('<link rel="alternate" hreflang="es" href="https://dula.one/visual/es/" />'));
+    assert.ok(rendered.includes('<link rel="alternate" hreflang="x-default" href="https://dula.one/visual/" />'));
+    assert.ok(rendered.includes(`<meta property="og:locale" content="${meta.ogLocale}" />`));
+    for (const altLocale of meta.ogAlternateLocales) {
+      assert.ok(rendered.includes(`<meta property="og:locale:alternate" content="${altLocale}" />`));
+    }
+    assert.ok(rendered.includes(`<meta property="og:title" content="${escapeHtmlForAssertion(dict.visualPage.meta.ogTitle)}" />`));
+    assert.ok(rendered.includes(`<meta property="og:description" content="${escapeHtmlForAssertion(dict.visualPage.meta.ogDescription)}" />`));
+    assert.ok(rendered.includes(`<meta property="og:url" content="${meta.canonicalUrl}" />`));
+
+    const inlineStyles = rendered.match(/\sstyle\s*=\s*["'][^"']*["']/gi) ?? [];
+    assert.equal(inlineStyles.length, 0, `Estilo inline encontrado em /visual/ pre-renderizado (${locale})`);
+    assert.equal(rendered.includes('&amp;amp;'), false, `Duplo escape HTML em /visual/ (${locale})`);
+    assert.doesNotMatch(rendered, /\bDula(?:\s+|%20)One\b/i);
+    assert.ok(rendered.includes(newDreamsBadge), `Componente NewDreams ausente em /visual/ (${locale})`);
+
+    const jsonLdMatch = rendered.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    assert.ok(jsonLdMatch, `JSON-LD ausente em /visual/ (${locale})`);
+    const graphObj = JSON.parse(jsonLdMatch[1]);
+    assert.ok(Array.isArray(graphObj['@graph']) && graphObj['@graph'].length === 3);
+    const collectionNode = graphObj['@graph'].find((node) => node['@type'] === 'CollectionPage');
+    assert.equal(collectionNode?.url, meta.canonicalUrl);
+    assert.equal(collectionNode?.name, dict.visualPage.seo.pageName);
+    assert.equal(collectionNode?.description, dict.visualPage.meta.description);
+    assert.equal(collectionNode?.inLanguage, meta.locale);
+    assert.equal(collectionNode?.mainEntity?.numberOfItems, 11);
+    assert.ok(rendered.includes('data-visual-open="iinoc-portal"'), `Item iinoc-portal ausente em /visual/ (${locale})`);
+    assert.ok(
+      rendered.includes('data-visual-open="iinockids-manager-app"'),
+      `Item iinockids-manager-app ausente em /visual/ (${locale})`
+    );
+    assert.ok(
+      rendered.includes('data-visual-open="whatslink-app"'),
+      `Item whatslink-app ausente em /visual/ (${locale})`
+    );
+    assert.equal(
+      rendered.includes('data-visual-open="aeropost-saas-ui"'),
+      false,
+      `Item removido aeropost-saas-ui nao deve constar em /visual/ (${locale})`
+    );
+
+    assert.ok(rendered.includes(`href="${meta.homeHref}"`), `Link data-home-link incorreto em /visual/ (${locale})`);
+    assert.ok(rendered.includes(`href="${meta.projectsBase}"`), `Link data-projects-link incorreto em /visual/ (${locale})`);
+    const activeLangMatch = rendered.match(new RegExp(`<a\\b[^>]*data-lang-switch="${locale}"[^>]*>`));
+    assert.ok(activeLangMatch && activeLangMatch[0].includes('aria-current="true"'));
+
+    if (locale !== 'pt-BR') {
+      assert.ok(rendered.includes('href="../styles/visual.css"'));
+      assert.ok(rendered.includes('src="../js/app.js"'));
+    }
+    if (locale === 'en') {
+      assert.ok(rendered.includes('convince at first glance.'));
+    }
+    if (locale === 'es') {
+      assert.ok(rendered.includes('convencen a primera vista.'));
+    }
+  }
+
+  const fallbackVisualRendered = prerenderVisualHtml({
+    templateHtml: visualTemplateHtml,
+    locale: 'en',
+    dictionary: {},
+    fallbackDictionary: dictionaries['pt-BR'],
+    brandRepository,
+    visualRepository,
+  });
+  assert.ok(fallbackVisualRendered.includes('<html lang="en">'));
+  assert.ok(fallbackVisualRendered.includes('convencem no primeiro olhar.'));
+});
+
+test('EN e ES nao devem manter resquicios em portugues nem lacunas de status/stack/twitter nas rotas pre-renderizadas', async () => {
+  const enRaw = await readFile(path.join(PROJECT_ROOT, 'src', 'js', 'i18n', 'translations', 'en.json'), 'utf8');
+  const esRaw = await readFile(path.join(PROJECT_ROOT, 'src', 'js', 'i18n', 'translations', 'es.json'), 'utf8');
+
+  assert.equal(enRaw.includes('Dula, Ajudae!'), false, 'en.json nao deve manter saudacao "Dula, Ajudae!"');
+  assert.equal(esRaw.includes('Dula, Ajudae!'), false, 'es.json nao deve manter saudacao "Dula, Ajudae!"');
+  assert.equal(enRaw.includes('Revista Universo'), false, 'en.json nao deve misturar "Revista" com "Annual"');
+  assert.equal(esRaw.includes('la frente ideal'), false, 'es.json deve usar masculino "el frente ideal"');
+
+  const projectsEn = prerenderProjectsHtml({
+    templateHtml,
+    locale: 'en',
+    dictionary: dictionaries.en,
+    fallbackDictionary: dictionaries['pt-BR'],
+    brandRepository,
+    servicesRepository,
+    portfolioRepository,
+    quickWinsRepository,
+  });
+  assert.ok(projectsEn.includes('PDM / Taxonomy'), '/projetos/en/ deve traduzir PDM / Taxonomy');
+  assert.ok(projectsEn.includes('Generative AI'), '/projetos/en/ deve traduzir Generative AI');
+  assert.ok(projectsEn.includes('Computer Vision'), '/projetos/en/ deve traduzir Computer Vision');
+  assert.ok(projectsEn.includes('name="twitter:title"'), '/projetos/en/ deve conter twitter:title localizado');
+
+  const funnelEn = prerenderFunnelHtml({
+    templateHtml: funnelTemplateHtml,
+    locale: 'en',
+    dictionary: dictionaries.en,
+    fallbackDictionary: dictionaries['pt-BR'],
+    brandRepository,
+    quickWinsRepository,
+  });
+  assert.ok(
+    funnelEn.includes('Showing real case proofs selected for the current focus.'),
+    '/comecar/en/ deve localizar status inicial de provas reais'
+  );
+
+  const visualEn = prerenderVisualHtml({
+    templateHtml: visualTemplateHtml,
+    locale: 'en',
+    dictionary: dictionaries.en,
+    fallbackDictionary: dictionaries['pt-BR'],
+    brandRepository,
+    visualRepository,
+  });
+  assert.ok(
+    visualEn.includes('Showing all 11 visual showcase items.'),
+    '/visual/en/ deve localizar o status sr-only da vitrine visual'
+  );
 });

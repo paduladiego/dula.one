@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title-saas">
+  <title id="title-saas">Corporate SaaS and Digital Protocol Dashboard UI</title>
+  <defs>
+    <linearGradient id="ss-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07091b"/>
+      <stop offset="100%" stop-color="#141134"/>
+    </linearGradient>
+    <linearGradient id="ss-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2ff"/>
+      <stop offset="60%" stop-color="#673de6"/>
+      <stop offset="100%" stop-color="#ff00e5"/>
+    </linearGradient>
+    <linearGradient id="ss-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f2ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#00f2ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#ss-bg)"/>
+
+  <!-- Shell Principal SaaS -->
+  <rect x="74" y="60" width="1132" height="680" rx="24" fill="#0d0f24" stroke="#00f2ff" stroke-opacity="0.32" stroke-width="2"/>
+
+  <!-- Navegacao Lateral Modular -->
+  <rect x="74" y="60" width="224" height="680" rx="24" fill="#121432"/>
+  <rect x="274" y="60" width="24" height="680" fill="#121432"/>
+  <circle cx="122" cy="112" r="18" fill="url(#ss-accent)"/>
+  <rect x="152" y="102" width="106" height="16" rx="8" fill="#f7f7f7" fill-opacity="0.88"/>
+
+  <rect x="98" y="168" width="176" height="44" rx="12" fill="#00f2ff" fill-opacity="0.16" stroke="#00f2ff" stroke-opacity="0.48"/>
+  <rect x="116" y="184" width="108" height="12" rx="6" fill="#00f2ff"/>
+  <rect x="116" y="240" width="128" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.45"/>
+  <rect x="116" y="286" width="114" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.45"/>
+  <rect x="116" y="332" width="136" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.45"/>
+  <rect x="116" y="378" width="96" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.45"/>
+
+  <!-- 3 Cartoes Superiores de Status -->
+  <g>
+    <rect x="330" y="96" width="268" height="132" rx="18" fill="#13173a" stroke="#00f2ff" stroke-opacity="0.28"/>
+    <rect x="356" y="122" width="112" height="12" rx="6" fill="#00f2ff" fill-opacity="0.72"/>
+    <rect x="356" y="152" width="160" height="28" rx="10" fill="#f7f7f7" fill-opacity="0.92"/>
+    <rect x="356" y="196" width="96" height="10" rx="5" fill="#00f2ff" fill-opacity="0.42"/>
+
+    <rect x="618" y="96" width="268" height="132" rx="18" fill="#13173a" stroke="#673de6" stroke-opacity="0.42"/>
+    <rect x="644" y="122" width="124" height="12" rx="6" fill="#a88cff"/>
+    <rect x="644" y="152" width="142" height="28" rx="10" fill="#f7f7f7" fill-opacity="0.92"/>
+    <rect x="644" y="196" width="118" height="10" rx="5" fill="#673de6" fill-opacity="0.6"/>
+
+    <rect x="906" y="96" width="268" height="132" rx="18" fill="#13173a" stroke="#ff00e5" stroke-opacity="0.32"/>
+    <rect x="932" y="122" width="108" height="12" rx="6" fill="#ff7cf2"/>
+    <rect x="932" y="152" width="150" height="28" rx="10" fill="#f7f7f7" fill-opacity="0.92"/>
+    <rect x="932" y="196" width="104" height="10" rx="5" fill="#ff00e5" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Grafico de Fluxo Operacional -->
+  <rect x="330" y="252" width="556" height="286" rx="18" fill="#0a0c1e" stroke="#ffffff" stroke-opacity="0.1"/>
+  <path d="M366 476 C440 460, 480 390, 560 402 C630 412, 680 326, 760 338 C812 346, 836 296, 862 292 L862 508 L366 508 Z" fill="url(#ss-area)"/>
+  <path d="M366 476 C440 460, 480 390, 560 402 C630 412, 680 326, 760 338 C812 346, 836 296, 862 292" fill="none" stroke="url(#ss-accent)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="560" cy="402" r="7" fill="#00f2ff"/>
+  <circle cx="760" cy="338" r="7" fill="#673de6"/>
+  <circle cx="862" cy="292" r="8" fill="#ff00e5"/>
+
+  <!-- Painel de Assinatura Digital e Protocolo -->
+  <rect x="906" y="252" width="268" height="286" rx="18" fill="#121638" stroke="#00f2ff" stroke-opacity="0.34"/>
+  <rect x="932" y="278" width="156" height="12" rx="6" fill="#00f2ff" fill-opacity="0.8"/>
+  <rect x="932" y="314" width="216" height="132" rx="14" fill="#080a19" stroke="#ffffff" stroke-opacity="0.16"/>
+  <path d="M960 398 C988 352, 1004 416, 1044 366 C1068 338, 1084 406, 1122 374" fill="none" stroke="#00f2ff" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="932" y="468" width="216" height="44" rx="12" fill="url(#ss-accent)"/>
+
+  <!-- Lista Inferior de Registros Auditaveis -->
+  <rect x="330" y="560" width="844" height="148" rx="18" fill="#111430" stroke="#ffffff" stroke-opacity="0.09"/>
+  <rect x="360" y="586" width="784" height="38" rx="10" fill="#171b40"/>
+  <circle cx="384" cy="605" r="7" fill="#00f2ff"/>
+  <rect x="410" y="599" width="220" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.86"/>
+  <rect x="1030" y="595" width="94" height="20" rx="10" fill="#00f2ff" fill-opacity="0.22"/>
+
+  <rect x="360" y="640" width="784" height="38" rx="10" fill="#15193a"/>
+  <circle cx="384" cy="659" r="7" fill="#ff00e5"/>
+  <rect x="410" y="653" width="256" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.72"/>
+  <rect x="1030" y="649" width="94" height="20" rx="10" fill="#ff00e5" fill-opacity="0.22"/>
+</svg>

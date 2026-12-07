@@ -22,6 +22,10 @@ export const APP_EVENTS = Object.freeze({
   CONSENT_CHANGED: 'privacy:consent-changed',
   CTA_WHATSAPP_CLICKED: 'cta:whatsapp-clicked',
   PROJECTS_BRIDGE_CLICKED: 'navigation:projects-bridge-clicked',
+  VISUAL_BRIDGE_CLICKED: 'navigation:visual-bridge-clicked',
+  VISUAL_FILTER_CHANGED: 'visual:filter-changed',
+  VISUAL_LIGHTBOX_OPENED: 'visual-lightbox:opened',
+  VISUAL_LIGHTBOX_CLOSED: 'visual-lightbox:closed',
 });
 
 /**

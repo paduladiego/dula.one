@@ -33,7 +33,12 @@ export class CosmicBackdropCanvas {
     this.logicalHeight = 720;
     this.rafId = null;
     this.lastFrameMs = 0;
+    this.lastDrawMs = 0;
     this.isTabVisible = true;
+    this.isHeroVisible = true;
+    this.heroCoordsSettled = false;
+    this.heroObserver = null;
+    this.resizeTimerId = null;
     this.targetX = 0;
     this.targetY = 0;
     this.smoothX = 0;
@@ -75,6 +80,23 @@ export class CosmicBackdropCanvas {
     this.heroElement = this.root.querySelector(this.heroSelector);
     this.scrollY = this.windowObj.scrollY || 0;
 
+    if (this.heroElement && typeof this.windowObj.IntersectionObserver === 'function') {
+      this.heroObserver = new this.windowObj.IntersectionObserver(
+        (entries) => {
+          this.isHeroVisible = entries.some((entry) => entry.isIntersecting);
+          if (this.isHeroVisible) {
+            this.heroCoordsSettled = false;
+          }
+        },
+        { threshold: 0 }
+      );
+      this.heroObserver.observe(this.heroElement);
+      this.cleanupCallbacks.push(() => {
+        this.heroObserver?.disconnect();
+        this.heroObserver = null;
+      });
+    }
+
     this.bindInteractionListeners();
     this.syncAnimationLoop();
     this.scheduleStageTwoMount();
@@ -92,10 +114,12 @@ export class CosmicBackdropCanvas {
         const h = this.windowObj.innerHeight || 1;
         this.targetX = Math.max(-1, Math.min(1, (event.clientX / w) * 2 - 1));
         this.targetY = Math.max(-1, Math.min(1, (event.clientY / h) * 2 - 1));
+        this.heroCoordsSettled = false;
       };
       const onLeave = () => {
         this.targetX = 0;
         this.targetY = 0;
+        this.heroCoordsSettled = false;
       };
       this.windowObj.addEventListener('pointermove', onMove, { passive: true });
       this.root.addEventListener('pointerleave', onLeave, { passive: true });
@@ -176,11 +200,33 @@ export class CosmicBackdropCanvas {
     this.seedStarfield();
 
     const onResize = () => {
-      this.resizeCanvas();
-      this.seedStarfield();
+      if (this.resizeTimerId !== null) {
+        this.windowObj.clearTimeout?.(this.resizeTimerId);
+      }
+      const applyResize = () => {
+        this.resizeTimerId = null;
+        const nextW = Math.max(this.windowObj.innerWidth || this.hostElement?.clientWidth || 1, 1);
+        const nextH = Math.max(this.windowObj.innerHeight || this.hostElement?.clientHeight || 1, 1);
+        if (nextW === this.logicalWidth && Math.abs(nextH - this.logicalHeight) < 90) {
+          return;
+        }
+        this.resizeCanvas();
+        this.seedStarfield();
+      };
+      if (typeof this.windowObj.setTimeout === 'function') {
+        this.resizeTimerId = this.windowObj.setTimeout(applyResize, 150);
+      } else {
+        applyResize();
+      }
     };
     this.windowObj.addEventListener('resize', onResize, { passive: true });
-    this.cleanupCallbacks.push(() => this.windowObj.removeEventListener('resize', onResize));
+    this.cleanupCallbacks.push(() => {
+      if (this.resizeTimerId !== null) {
+        this.windowObj.clearTimeout?.(this.resizeTimerId);
+        this.resizeTimerId = null;
+      }
+      this.windowObj.removeEventListener('resize', onResize);
+    });
 
     this.windowObj.requestAnimationFrame(() => canvas.classList.add('is-ready'));
     this.syncAnimationLoop();
@@ -251,13 +297,28 @@ export class CosmicBackdropCanvas {
         this.smoothX += (this.targetX - this.smoothX) * 0.05;
         this.smoothY += (this.targetY - this.smoothY) * 0.05;
 
-        if (this.heroElement?.style) {
+        const isConverged =
+          Math.abs(this.targetX - this.smoothX) <= 0.001 &&
+          Math.abs(this.targetY - this.smoothY) <= 0.001;
+
+        if (this.heroElement?.style && this.isHeroVisible && !this.heroCoordsSettled) {
+          if (isConverged) {
+            this.smoothX = this.targetX;
+            this.smoothY = this.targetY;
+            this.heroCoordsSettled = true;
+          }
           this.heroElement.style.setProperty('--space-mx', `${(-this.smoothX * 14).toFixed(2)}px`);
           this.heroElement.style.setProperty('--space-my', `${(-this.smoothY * 10).toFixed(2)}px`);
         }
 
         if (this.ctx) {
-          this.drawFrame(ts || 0, dt);
+          const isMobileOrCoarse = (this.logicalWidth || 1200) < 768 || !this.hasFinePointer();
+          const minIntervalMs = isMobileOrCoarse ? 32 : 0;
+          if (!minIntervalMs || ts - this.lastDrawMs >= minIntervalMs) {
+            const drawDt = this.lastDrawMs ? Math.min((ts - this.lastDrawMs) / 1000, 0.05) : dt;
+            this.lastDrawMs = ts;
+            this.drawFrame(ts || 0, drawDt);
+          }
         }
 
         const keepRunning = this.isTabVisible && (Boolean(this.ctx) || (Boolean(this.heroElement) && this.hasFinePointer()));

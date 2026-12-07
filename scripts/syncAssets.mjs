@@ -7,9 +7,10 @@
  * que arquivos editaveis pesados (.cdr, .zip, .png brutos) entrem na arvore de codigo-fonte.
  */
 
-import { copyFile, mkdir, rm, stat } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeVisualGalleryManifest } from './lib/visualManifestBuilder.mjs';
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
@@ -60,15 +61,95 @@ const CURATED_ASSET_MANIFEST = Object.freeze([
 ]);
 
 /**
- * Executa a sincronizacao limpa dos ativos curados para `src/assets/`.
+ * Copia apenas arquivos ausentes de `00_DevInfo/Assets/Visual/` para `src/assets/visual/`
+ * sem apagar ou sobrescrever capturas reais e multiplas fotos ja adicionadas pelo usuario.
  *
- * Efeitos colaterais: recria `src/assets/` contendo estritamente os itens do manifesto.
- * Excecoes: lanca erro caso algum arquivo-fonte esperado nao exista em `00_DevInfo/Assets/`.
+ * @param {string} sourceDir Diretorio de origem em `00_DevInfo/Assets/Visual`.
+ * @param {string} targetDir Diretorio de destino em `src/assets/visual`.
+ * @returns {Promise<{ copied: number, bytes: number }>} Resumo aditivo da sincronizacao.
+ */
+async function syncVisualAssetsAdditive(sourceDir, targetDir) {
+  await mkdir(targetDir, { recursive: true });
+  let entries;
+  try {
+    entries = await readdir(sourceDir, { withFileTypes: true });
+  } catch {
+    return { copied: 0, bytes: 0 };
+  }
+
+  const existingStems = new Set();
+  try {
+    const existingTargets = await readdir(targetDir, { withFileTypes: true });
+    for (const existing of existingTargets) {
+      if (existing.isFile()) {
+        const stem = path.parse(existing.name).name.toLowerCase();
+        if (stem) {
+          existingStems.add(stem);
+        }
+      }
+    }
+  } catch {
+    // Segue sem radicais previos caso diretorio tenha acabado de ser criado
+  }
+
+  let copied = 0;
+  let bytes = 0;
+
+  for (const entry of entries) {
+    const srcPath = path.join(sourceDir, entry.name);
+    const dstPath = path.join(targetDir, entry.name);
+
+    if (entry.isDirectory()) {
+      const sub = await syncVisualAssetsAdditive(srcPath, dstPath);
+      copied += sub.copied;
+      bytes += sub.bytes;
+      continue;
+    }
+
+    if (!entry.isFile()) {
+      continue;
+    }
+
+    const srcStem = path.parse(entry.name).name.toLowerCase();
+    let targetExists = existingStems.has(srcStem);
+    if (!targetExists) {
+      try {
+        const targetInfo = await stat(dstPath);
+        targetExists = targetInfo.isFile() && targetInfo.size > 0;
+      } catch {
+        targetExists = false;
+      }
+    }
+
+    if (!targetExists) {
+      const sourceInfo = await stat(srcPath);
+      if (!sourceInfo.isFile()) {
+        continue;
+      }
+      await copyFile(srcPath, dstPath);
+      existingStems.add(srcStem);
+      copied += 1;
+      bytes += sourceInfo.size;
+    }
+  }
+
+  return { copied, bytes };
+}
+
+/**
+ * Executa a sincronizacao idempotente dos ativos curados para `src/assets/`
+ * preservando capturas e galerias adicionadas pelo usuario em `src/assets/visual/`.
+ *
+ * Efeitos colaterais: recria `brand/`, `backgrounds/` e `icons/` e completa
+ * `visual/` aditivamente, regenerando `src/js/data/visualGalleryManifest.json`.
+ * Excecoes: lanca erro caso algum arquivo-fonte obrigatorio nao exista em `00_DevInfo/Assets/`.
  *
  * @returns {Promise<void>}
  */
 async function syncCuratedAssets() {
-  await rm(TARGET_ASSETS_ROOT, { recursive: true, force: true });
+  for (const managedDir of ['brand', 'backgrounds', 'icons']) {
+    await rm(path.join(TARGET_ASSETS_ROOT, managedDir), { recursive: true, force: true });
+  }
 
   let totalBytes = 0;
 
@@ -86,8 +167,19 @@ async function syncCuratedAssets() {
     totalBytes += fileInfo.size;
   }
 
+  const visualSyncResult = await syncVisualAssetsAdditive(
+    path.join(DEV_ASSETS_ROOT, 'Visual'),
+    path.join(TARGET_ASSETS_ROOT, 'visual')
+  );
+  totalBytes += visualSyncResult.bytes;
+
+  const { manifest } = await writeVisualGalleryManifest(PROJECT_ROOT);
+  const galleryPhotosCount = Object.values(manifest.items).reduce((acc, list) => acc + list.length, 0);
+
   const totalKb = (totalBytes / 1024).toFixed(1);
-  console.log(`[sync-assets] ${CURATED_ASSET_MANIFEST.length} ativos sincronizados em src/assets (${totalKb} KB totais).`);
+  console.log(
+    `[sync-assets] ${CURATED_ASSET_MANIFEST.length} ativos fixos + ${visualSyncResult.copied} novos itens visuais sincronizados (${totalKb} KB totais). Galeria /visual/ indexou ${galleryPhotosCount} imagens.`
+  );
 }
 
 syncCuratedAssets().catch((error) => {

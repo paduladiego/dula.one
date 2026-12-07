@@ -147,21 +147,49 @@ export class TelemetryService {
         source_section: String(payload?.sourceSection || ''),
       });
     });
+
+    this.eventBus.on(APP_EVENTS.VISUAL_BRIDGE_CLICKED, (payload) => {
+      this.trackEvent('bridge_to_visual_click', {
+        target_path: String(payload?.targetPath || ''),
+        source_section: String(payload?.sourceSection || ''),
+      });
+    });
+
+    this.eventBus.on(APP_EVENTS.VISUAL_FILTER_CHANGED, (payload) => {
+      this.trackEvent('visual_filter', {
+        stage: String(payload?.stage || 'all'),
+      });
+    });
+
+    this.eventBus.on(APP_EVENTS.VISUAL_LIGHTBOX_OPENED, (payload) => {
+      this.trackEvent('visual_lightbox_open', {
+        item_id: String(payload?.itemId || ''),
+        stage: String(payload?.stage || ''),
+      });
+    });
   }
 
   /**
-   * Identifica se o contexto ativo pertence a Home (`home`), pagina funil (`funnel`), `not-found` ou `/projetos/` (`projects`).
+   * Identifica se o contexto ativo pertence a Home (`home`), pagina funil (`funnel`), vitrine visual (`visual`), `not-found` ou `/projetos/` (`projects`).
    *
-   * @returns {'home' | 'funnel' | 'not-found' | 'projects'} Classificacao normalizada da pagina ativa.
+   * @returns {'home' | 'funnel' | 'visual' | 'not-found' | 'projects'} Classificacao normalizada da pagina ativa.
    */
   resolvePageKind() {
     const pageType = this.documentObj?.body?.dataset?.page;
-    if (pageType === 'home' || pageType === 'funnel' || pageType === 'not-found') {
+    if (
+      pageType === 'home' ||
+      pageType === 'funnel' ||
+      pageType === 'visual' ||
+      pageType === 'not-found'
+    ) {
       return pageType;
     }
     const pathname = String(this.windowObj?.location?.pathname || '/projetos/');
     if (/^\/comecar(?:\/|$)/i.test(pathname)) {
       return 'funnel';
+    }
+    if (/^\/visual(?:\/|$)/i.test(pathname)) {
+      return 'visual';
     }
     if (/^\/(?:(?:en|es)\/)?(?:index\.html)?$/i.test(pathname)) {
       return 'home';

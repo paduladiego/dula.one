@@ -122,6 +122,13 @@ const PORTFOLIO_PROJECTS_DATA = Object.freeze([
     externalUrl: 'https://apps.dula.one/fracta/',
   },
   {
+    id: 'iinockids-manager-app',
+    category: 'systems-rpa',
+    isFeatured: false,
+    icon: './assets/icons/ico-code-400.webp',
+    externalUrl: null,
+  },
+  {
     id: 'newdreams-studio-web',
     category: 'web-ux',
     isFeatured: false,

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title-fracta">
+  <title id="title-fracta">Fracta Visual Media Processor Software UI</title>
+  <defs>
+    <linearGradient id="fr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090b1d"/>
+      <stop offset="100%" stop-color="#131032"/>
+    </linearGradient>
+    <linearGradient id="fr-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2ff"/>
+      <stop offset="52%" stop-color="#673de6"/>
+      <stop offset="100%" stop-color="#ff00e5"/>
+    </linearGradient>
+    <radialGradient id="fr-orb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f2ff" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#673de6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#090b1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#fr-bg)"/>
+  <circle cx="710" cy="380" r="320" fill="url(#fr-orb)"/>
+
+  <!-- Janela Principal do Software Fracta -->
+  <rect x="64" y="54" width="1152" height="692" rx="24" fill="#0d0f26" fill-opacity="0.94" stroke="#00f2ff" stroke-opacity="0.34" stroke-width="2"/>
+
+  <!-- Topbar do App -->
+  <rect x="64" y="54" width="1152" height="58" rx="24" fill="#141738"/>
+  <rect x="64" y="88" width="1152" height="24" fill="#141738"/>
+  <circle cx="104" cy="83" r="6" fill="#ff477e"/>
+  <circle cx="126" cy="83" r="6" fill="#ffbe3d"/>
+  <circle cx="148" cy="83" r="6" fill="#00f2ff"/>
+  <rect x="460" y="72" width="360" height="22" rx="11" fill="#090b1d" stroke="#00f2ff" stroke-opacity="0.25"/>
+  <rect x="1056" y="69" width="132" height="28" rx="14" fill="url(#fr-wave)"/>
+
+  <!-- Sidebar Esquerda (Fila de Midia) -->
+  <rect x="86" y="132" width="236" height="590" rx="16" fill="#111430" stroke="#ffffff" stroke-opacity="0.09"/>
+  <g>
+    <rect x="104" y="154" width="200" height="88" rx="12" fill="#182046" stroke="#00f2ff" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="118" y="170" width="56" height="56" rx="8" fill="#00f2ff" fill-opacity="0.24"/>
+    <rect x="188" y="178" width="96" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.9"/>
+    <rect x="188" y="202" width="68" height="9" rx="4.5" fill="#00f2ff" fill-opacity="0.65"/>
+
+    <rect x="104" y="258" width="200" height="88" rx="12" fill="#121636" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="118" y="274" width="56" height="56" rx="8" fill="#673de6" fill-opacity="0.32"/>
+    <rect x="188" y="282" width="88" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.7"/>
+    <rect x="188" y="306" width="60" height="9" rx="4.5" fill="#f7f7f7" fill-opacity="0.32"/>
+
+    <rect x="104" y="362" width="200" height="88" rx="12" fill="#121636" stroke="#ffffff" stroke-opacity="0.08"/>
+    <rect x="118" y="378" width="56" height="56" rx="8" fill="#ff00e5" fill-opacity="0.24"/>
+    <rect x="188" y="386" width="92" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.7"/>
+    <rect x="188" y="410" width="64" height="9" rx="4.5" fill="#f7f7f7" fill-opacity="0.32"/>
+  </g>
+
+  <!-- Canvas Central Espectral -->
+  <rect x="342" y="132" width="584" height="414" rx="18" fill="#070917" stroke="#00f2ff" stroke-opacity="0.22"/>
+  <!-- Curvas espectrais e prismas Fracta -->
+  <polygon points="634,194 748,340 634,476 520,340" fill="url(#fr-wave)" fill-opacity="0.16" stroke="url(#fr-wave)" stroke-width="2.5"/>
+  <polygon points="634,238 712,340 634,434 556,340" fill="#00f2ff" fill-opacity="0.12" stroke="#00f2ff" stroke-opacity="0.75" stroke-width="1.5"/>
+  <path d="M366 340 C430 250, 490 420, 560 330 C620 255, 675 430, 742 328 C802 240, 854 385, 902 340" fill="none" stroke="url(#fr-wave)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Timeline / Barras Inferiores -->
+  <rect x="342" y="564" width="584" height="158" rx="16" fill="#111430" stroke="#ffffff" stroke-opacity="0.09"/>
+  <g fill="url(#fr-wave)" fill-opacity="0.82">
+    <rect x="374" y="622" width="14" height="62" rx="7"/>
+    <rect x="402" y="598" width="14" height="86" rx="7"/>
+    <rect x="430" y="614" width="14" height="70" rx="7"/>
+    <rect x="458" y="586" width="14" height="98" rx="7"/>
+    <rect x="486" y="608" width="14" height="76" rx="7"/>
+    <rect x="514" y="592" width="14" height="92" rx="7"/>
+    <rect x="542" y="628" width="14" height="56" rx="7"/>
+    <rect x="570" y="596" width="14" height="88" rx="7"/>
+    <rect x="598" y="584" width="14" height="100" rx="7"/>
+    <rect x="626" y="612" width="14" height="72" rx="7"/>
+    <rect x="654" y="600" width="14" height="84" rx="7"/>
+    <rect x="682" y="626" width="14" height="58" rx="7"/>
+    <rect x="710" y="590" width="14" height="94" rx="7"/>
+    <rect x="738" y="606" width="14" height="78" rx="7"/>
+    <rect x="766" y="620" width="14" height="64" rx="7"/>
+    <rect x="794" y="596" width="14" height="88" rx="7"/>
+    <rect x="822" y="610" width="14" height="74" rx="7"/>
+    <rect x="850" y="628" width="14" height="56" rx="7"/>
+    <rect x="878" y="602" width="14" height="82" rx="7"/>
+  </g>
+
+  <!-- Painel Direito de Parametros -->
+  <rect x="946" y="132" width="248" height="590" rx="16" fill="#111430" stroke="#ffffff" stroke-opacity="0.09"/>
+  <g>
+    <rect x="970" y="164" width="128" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.86"/>
+    <rect x="970" y="196" width="200" height="8" rx="4" fill="#1e244d"/>
+    <rect x="970" y="196" width="144" height="8" rx="4" fill="#00f2ff"/>
+    <circle cx="1114" cy="200" r="10" fill="#f7f7f7"/>
+
+    <rect x="970" y="246" width="148" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.86"/>
+    <rect x="970" y="278" width="200" height="8" rx="4" fill="#1e244d"/>
+    <rect x="970" y="278" width="112" height="8" rx="4" fill="#673de6"/>
+    <circle cx="1082" cy="282" r="10" fill="#f7f7f7"/>
+
+    <rect x="970" y="328" width="118" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.86"/>
+    <rect x="970" y="360" width="200" height="8" rx="4" fill="#1e244d"/>
+    <rect x="970" y="360" width="170" height="8" rx="4" fill="#ff00e5"/>
+    <circle cx="1140" cy="364" r="10" fill="#f7f7f7"/>
+
+    <rect x="970" y="424" width="200" height="118" rx="14" fill="#0b0d22" stroke="#00f2ff" stroke-opacity="0.28"/>
+    <rect x="990" y="446" width="90" height="10" rx="5" fill="#00f2ff" fill-opacity="0.72"/>
+    <rect x="990" y="472" width="154" height="10" rx="5" fill="#f7f7f7" fill-opacity="0.48"/>
+    <rect x="990" y="496" width="128" height="10" rx="5" fill="#f7f7f7" fill-opacity="0.34"/>
+
+    <rect x="970" y="644" width="200" height="52" rx="12" fill="url(#fr-wave)"/>
+  </g>
+</svg>

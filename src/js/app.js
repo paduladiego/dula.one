@@ -12,23 +12,15 @@ import { EventBus } from './core/EventBus.js';
 import { DomSanitizer } from './core/DomSanitizer.js';
 import { I18nService } from './i18n/I18nService.js';
 import { BrandRepository } from './data/BrandRepository.js';
-import { QuickWinsRepository } from './data/QuickWinsRepository.js';
-import { PortfolioRepository } from './data/PortfolioRepository.js';
-import { PortfolioQueryService } from './portfolio/PortfolioQueryService.js';
-import { CaseDialogController } from './portfolio/CaseDialogController.js';
-import { PortfolioCatalogView } from './portfolio/PortfolioCatalogView.js';
 import { HeaderController } from './navigation/HeaderController.js';
 import { CounterAnimator } from './effects/CounterAnimator.js';
 import { MotionEffectsController } from './effects/MotionEffectsController.js';
 import { CosmicBackdropCanvas } from './effects/CosmicBackdropCanvas.js';
-import { NotFoundSceneController } from './effects/NotFoundSceneController.js';
-import { FunnelPageView } from './funnel/FunnelPageView.js';
-import { QuickWinFunnelController } from './funnel/QuickWinFunnelController.js';
 import { ConsentManager } from './telemetry/ConsentManager.js';
 import { TelemetryService } from './telemetry/TelemetryService.js';
 
 /**
- * Inicializa todos os modulos da aplicacao de forma desacoplada e segura.
+ * Inicializa todos os modulos da aplicacao de forma desacoplada, progressiva e sob demanda.
  *
  * @returns {Promise<void>}
  */
@@ -37,29 +29,88 @@ async function bootstrapApplication() {
 
   const eventBus = new EventBus();
   const domSanitizer = new DomSanitizer();
-
-  const resolvedLocale = I18nService.resolveLocaleFromPath(window.location.pathname);
-  const activeLocale =
-    document.body?.dataset?.page === 'not-found'
-      ? resolvedLocale
-      : document.documentElement.getAttribute('lang') || resolvedLocale;
-
-  const { dictionary, fallbackDictionary } = await I18nService.loadWithFallback(activeLocale);
-
   const brandRepository = new BrandRepository({ domSanitizer });
   const brandConfig = brandRepository.getConfig();
 
+  const pageType = document.body?.dataset?.page;
+  const resolvedLocale = I18nService.resolveLocaleFromPath(window.location.pathname);
+  const htmlLang = document.documentElement.getAttribute('lang');
+  const activeLocale = pageType === 'not-found' ? resolvedLocale : htmlLang || resolvedLocale;
+
+  const counterAnimator = new CounterAnimator({ root: document });
+  counterAnimator.init();
+
+  const motionEffectsController = new MotionEffectsController({
+    root: document,
+    windowObj: window,
+  });
+  motionEffectsController.init();
+
+  if (pageType === 'home' || pageType === 'projects' || pageType === 'funnel' || pageType === 'visual') {
+    const cosmicBackdrop = new CosmicBackdropCanvas({
+      hostSelector: 'body',
+      heroSelector: pageType === 'projects' || pageType === 'visual' ? '#topo' : '#inicio',
+      root: document,
+      windowObj: window,
+    });
+    cosmicBackdrop.init();
+  }
+
+  const catalogGrid = document.querySelector('[data-portfolio-grid]');
+  const dialogElement = document.getElementById('case-detail-dialog');
+  const quickFunnelEl = document.getElementById('diagnostico-rapido');
+  const needsPortfolioRepo = Boolean(catalogGrid || pageType === 'funnel');
+  const needsQuickWinsRepo = Boolean(pageType === 'funnel' || quickFunnelEl);
+
+  // Carrega dicionarios e modulos exclusivos da rota ativa em paralelo (sem baixar codigo ocioso)
+  const [
+    i18nPayload,
+    caseDialogMod,
+    portfolioRepoMod,
+    quickWinsRepoMod,
+    queryServiceMod,
+    catalogViewMod,
+    funnelViewMod,
+    quickWinFunnelMod,
+    visualRepoMod,
+    visualLightboxMod,
+    visualShowcaseMod,
+    visualManifest,
+    notFoundSceneMod,
+  ] = await Promise.all([
+    I18nService.loadWithFallback(activeLocale),
+    dialogElement ? import('./portfolio/CaseDialogController.js') : null,
+    needsPortfolioRepo ? import('./data/PortfolioRepository.js') : null,
+    needsQuickWinsRepo ? import('./data/QuickWinsRepository.js') : null,
+    catalogGrid ? import('./portfolio/PortfolioQueryService.js') : null,
+    catalogGrid ? import('./portfolio/PortfolioCatalogView.js') : null,
+    pageType === 'funnel' ? import('./funnel/FunnelPageView.js') : null,
+    quickFunnelEl ? import('./funnel/QuickWinFunnelController.js') : null,
+    pageType === 'visual' ? import('./data/VisualShowcaseRepository.js') : null,
+    pageType === 'visual' ? import('./visual/VisualLightboxController.js') : null,
+    pageType === 'visual' ? import('./visual/VisualShowcaseView.js') : null,
+    pageType === 'visual'
+      ? import('./data/VisualShowcaseRepository.js').then((mod) =>
+          mod.VisualShowcaseRepository.loadGalleryManifest()
+        )
+      : null,
+    pageType === 'not-found' ? import('./effects/NotFoundSceneController.js') : null,
+  ]);
+
+  const { dictionary, fallbackDictionary } = i18nPayload;
   const i18nService = new I18nService({
     locale: activeLocale,
     dictionary,
     fallbackDictionary,
   });
   i18nService.applyDocumentMetadata(document);
-  i18nService.applyToDocument(document, domSanitizer, brandRepository);
 
-  const quickWinsRepository = new QuickWinsRepository();
-  const portfolioRepository = new PortfolioRepository();
-  const queryService = new PortfolioQueryService();
+  // Pula reescrita completa de textos quando o HTML estatico ja chegou pre-renderizado no idioma correto
+  const needsClientDocumentTranslation =
+    pageType === 'not-found' || !htmlLang || htmlLang !== resolvedLocale;
+  if (needsClientDocumentTranslation) {
+    i18nService.applyToDocument(document, domSanitizer, brandRepository);
+  }
 
   const consentManager = new ConsentManager({
     eventBus,
@@ -92,28 +143,8 @@ async function bootstrapApplication() {
   });
   headerController.init();
 
-  const counterAnimator = new CounterAnimator({ root: document });
-  counterAnimator.init();
-
-  const motionEffectsController = new MotionEffectsController({
-    root: document,
-    windowObj: window,
-  });
-  motionEffectsController.init();
-
-  const pageType = document.body?.dataset?.page;
-  if (pageType === 'home' || pageType === 'projects' || pageType === 'funnel') {
-    const cosmicBackdrop = new CosmicBackdropCanvas({
-      hostSelector: 'body',
-      heroSelector: pageType === 'projects' ? '#topo' : '#inicio',
-      root: document,
-      windowObj: window,
-    });
-    cosmicBackdrop.init();
-  }
-
-  if (document.body?.dataset?.page === 'not-found') {
-    const notFoundScene = new NotFoundSceneController({
+  if (notFoundSceneMod) {
+    const notFoundScene = new notFoundSceneMod.NotFoundSceneController({
       i18nService,
       domSanitizer,
       brandRepository,
@@ -123,13 +154,14 @@ async function bootstrapApplication() {
     notFoundScene.init();
   }
 
-  const catalogGrid = document.querySelector('[data-portfolio-grid]');
-  const dialogElement = document.getElementById('case-detail-dialog');
+  const quickWinsRepository = quickWinsRepoMod ? new quickWinsRepoMod.QuickWinsRepository() : null;
+  const portfolioRepository = portfolioRepoMod ? new portfolioRepoMod.PortfolioRepository() : null;
+
   let dialogController = null;
   let portfolioView = null;
 
-  if (dialogElement) {
-    dialogController = new CaseDialogController({
+  if (dialogElement && caseDialogMod) {
+    dialogController = new caseDialogMod.CaseDialogController({
       dialogElement,
       domSanitizer,
       i18nService,
@@ -139,8 +171,9 @@ async function bootstrapApplication() {
     dialogController.init();
   }
 
-  if (catalogGrid && dialogController) {
-    portfolioView = new PortfolioCatalogView({
+  if (catalogGrid && dialogController && portfolioRepository && queryServiceMod && catalogViewMod) {
+    const queryService = new queryServiceMod.PortfolioQueryService();
+    portfolioView = new catalogViewMod.PortfolioCatalogView({
       portfolioRepository,
       queryService,
       i18nService,
@@ -152,8 +185,8 @@ async function bootstrapApplication() {
     portfolioView.init();
   }
 
-  if (document.body?.dataset?.page === 'funnel') {
-    const funnelPageView = new FunnelPageView({
+  if (pageType === 'funnel' && funnelViewMod && quickWinsRepository && portfolioRepository) {
+    const funnelPageView = new funnelViewMod.FunnelPageView({
       quickWinsRepository,
       portfolioRepository,
       i18nService,
@@ -166,8 +199,32 @@ async function bootstrapApplication() {
     funnelPageView.init();
   }
 
-  if (document.getElementById('diagnostico-rapido')) {
-    const funnelController = new QuickWinFunnelController({
+  if (pageType === 'visual' && visualRepoMod && visualLightboxMod && visualShowcaseMod) {
+    const visualRepository = new visualRepoMod.VisualShowcaseRepository();
+    const visualDialogElement = document.getElementById('visual-lightbox-dialog');
+    const visualLightboxController = new visualLightboxMod.VisualLightboxController({
+      dialogElement: visualDialogElement,
+      domSanitizer,
+      i18nService,
+      brandRepository,
+      eventBus,
+    });
+    visualLightboxController.init();
+
+    const visualShowcaseView = new visualShowcaseMod.VisualShowcaseView({
+      visualRepository,
+      i18nService,
+      lightboxController: visualLightboxController,
+      eventBus,
+      visualManifest,
+      root: document,
+      windowObj: window,
+    });
+    visualShowcaseView.init();
+  }
+
+  if (quickFunnelEl && quickWinFunnelMod && quickWinsRepository) {
+    const funnelController = new quickWinFunnelMod.QuickWinFunnelController({
       quickWinsRepository,
       brandRepository,
       i18nService,

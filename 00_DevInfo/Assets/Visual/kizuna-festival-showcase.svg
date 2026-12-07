@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title-kizuna">
+  <title id="title-kizuna">Kizuna Festival do Japao Visual Direction and Mascot Showcase</title>
+  <defs>
+    <linearGradient id="kz-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090720"/>
+      <stop offset="55%" stop-color="#19103c"/>
+      <stop offset="100%" stop-color="#07081a"/>
+    </linearGradient>
+    <radialGradient id="kz-moon" cx="50%" cy="38%" r="34%">
+      <stop offset="0%" stop-color="#ff5e9c" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#673de6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#090720" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kz-lantern-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd28c"/>
+      <stop offset="55%" stop-color="#ff5a79"/>
+      <stop offset="100%" stop-color="#6e1640"/>
+    </radialGradient>
+    <linearGradient id="kz-torii" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2e6e"/>
+      <stop offset="100%" stop-color="#87144b"/>
+    </linearGradient>
+    <linearGradient id="kz-plush-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8e9ff"/>
+    </linearGradient>
+    <linearGradient id="kz-kiosk-screen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2ff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ff00e5" stop-opacity="0.26"/>
+    </linearGradient>
+    <filter id="kz-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#kz-sky)"/>
+  <rect width="1280" height="720" fill="url(#kz-moon)"/>
+
+  <!-- Portal Torii estilizado ao fundo -->
+  <g opacity="0.58">
+    <path d="M350 225 Q640 250 930 225 L948 198 Q640 222 332 198 Z" fill="url(#kz-torii)"/>
+    <rect x="405" y="256" width="470" height="18" rx="6" fill="#ff2e6e" fill-opacity="0.72"/>
+    <rect x="448" y="225" width="24" height="385" fill="#9c164c"/>
+    <rect x="808" y="225" width="24" height="385" fill="#9c164c"/>
+  </g>
+
+  <!-- Fio e lanternas japonesas luminosas -->
+  <path d="M0 95 Q320 155 640 120 Q960 85 1280 140" fill="none" stroke="#ff96b5" stroke-opacity="0.45" stroke-width="2.5"/>
+  <g>
+    <circle cx="190" cy="170" r="56" fill="#ff6d88" fill-opacity="0.28" filter="url(#kz-glow)"/>
+    <rect x="166" y="128" width="48" height="78" rx="22" fill="url(#kz-lantern-glow)" stroke="#ffe5b4" stroke-opacity="0.65" stroke-width="1.5"/>
+    <rect x="174" y="122" width="32" height="8" rx="3" fill="#231238"/>
+    <rect x="174" y="204" width="32" height="8" rx="3" fill="#231238"/>
+
+    <circle cx="385" cy="182" r="46" fill="#ff6d88" fill-opacity="0.22" filter="url(#kz-glow)"/>
+    <rect x="365" y="146" width="40" height="66" rx="18" fill="url(#kz-lantern-glow)" stroke="#ffe5b4" stroke-opacity="0.6" stroke-width="1.5"/>
+
+    <circle cx="910" cy="158" r="48" fill="#ff6d88" fill-opacity="0.24" filter="url(#kz-glow)"/>
+    <rect x="888" y="120" width="44" height="72" rx="20" fill="url(#kz-lantern-glow)" stroke="#ffe5b4" stroke-opacity="0.6" stroke-width="1.5"/>
+
+    <circle cx="1105" cy="184" r="56" fill="#ff6d88" fill-opacity="0.28" filter="url(#kz-glow)"/>
+    <rect x="1081" y="140" width="48" height="78" rx="22" fill="url(#kz-lantern-glow)" stroke="#ffe5b4" stroke-opacity="0.65" stroke-width="1.5"/>
+  </g>
+
+  <!-- Piso reflexivo do evento -->
+  <path d="M0 565 L1280 565 L1280 720 L0 720 Z" fill="#090b22"/>
+  <ellipse cx="640" cy="575" rx="380" ry="38" fill="#00f2ff" fill-opacity="0.16" filter="url(#kz-glow)"/>
+
+  <!-- Totem interativo Kizuna 2026 a direita -->
+  <g transform="translate(790, 232)">
+    <rect x="0" y="0" width="212" height="340" rx="20" fill="#111334" stroke="#00f2ff" stroke-opacity="0.58" stroke-width="2.5"/>
+    <rect x="16" y="18" width="180" height="278" rx="12" fill="url(#kz-kiosk-screen)" stroke="#ffffff" stroke-opacity="0.18"/>
+    <circle cx="106" cy="118" r="46" fill="#00f2ff" fill-opacity="0.22" stroke="#00f2ff" stroke-width="2.5"/>
+    <polygon points="94,98 94,138 130,118" fill="#f7f7f7"/>
+    <rect x="34" y="192" width="144" height="12" rx="6" fill="#f7f7f7" fill-opacity="0.86"/>
+    <rect x="52" y="216" width="108" height="10" rx="5" fill="#00f2ff" fill-opacity="0.56"/>
+    <rect x="44" y="246" width="124" height="28" rx="14" fill="#ff00e5" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Mascote estilizado estilo pelucia em primeiro plano -->
+  <g transform="translate(320, 265)">
+    <ellipse cx="195" cy="316" rx="135" ry="22" fill="#040512" fill-opacity="0.8"/>
+    <!-- Orelhas -->
+    <ellipse cx="122" cy="86" rx="36" ry="64" transform="rotate(-18 122 86)" fill="url(#kz-plush-body)" stroke="#00f2ff" stroke-opacity="0.55" stroke-width="3"/>
+    <ellipse cx="268" cy="86" rx="36" ry="64" transform="rotate(18 268 86)" fill="url(#kz-plush-body)" stroke="#ff245c" stroke-opacity="0.55" stroke-width="3"/>
+    <ellipse cx="122" cy="94" rx="18" ry="38" transform="rotate(-18 122 94)" fill="#ff84b8" fill-opacity="0.65"/>
+    <ellipse cx="268" cy="94" rx="18" ry="38" transform="rotate(18 268 94)" fill="#00d4ff" fill-opacity="0.55"/>
+    <!-- Corpo e Cabeca arredondados -->
+    <ellipse cx="195" cy="242" rx="102" ry="86" fill="url(#kz-plush-body)"/>
+    <ellipse cx="195" cy="252" rx="64" ry="52" fill="#ffffff" fill-opacity="0.9"/>
+    <!-- Laco / Lenco Kizuna -->
+    <path d="M128 206 Q195 238 262 206 L248 232 Q195 256 142 232 Z" fill="#ff245c"/>
+    <circle cx="195" cy="226" r="14" fill="#00d4ff"/>
+    <!-- Cabeca -->
+    <ellipse cx="195" cy="142" rx="108" ry="88" fill="url(#kz-plush-body)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+    <!-- Olhos expressivos -->
+    <ellipse cx="152" cy="144" rx="15" ry="18" fill="#11102a"/>
+    <ellipse cx="238" cy="144" rx="15" ry="18" fill="#11102a"/>
+    <circle cx="147" cy="138" r="5" fill="#ffffff"/>
+    <circle cx="233" cy="138" r="5" fill="#ffffff"/>
+    <ellipse cx="125" cy="164" rx="16" ry="9" fill="#ff749e" fill-opacity="0.65"/>
+    <ellipse cx="265" cy="164" rx="16" ry="9" fill="#ff749e" fill-opacity="0.65"/>
+    <path d="M182 164 Q195 176 208 164" fill="none" stroke="#11102a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Petalas de Sakura luminosas -->
+  <g fill="#ffb6d9" fill-opacity="0.78">
+    <ellipse cx="142" cy="340" rx="8" ry="4" transform="rotate(30 142 340)"/>
+    <ellipse cx="260" cy="480" rx="7" ry="3.5" transform="rotate(-25 260 480)"/>
+    <ellipse cx="645" cy="195" rx="9" ry="4.5" transform="rotate(42 645 195)"/>
+    <ellipse cx="745" cy="390" rx="7" ry="3.5" transform="rotate(-18 745 390)"/>
+    <ellipse cx="1090" cy="360" rx="8" ry="4" transform="rotate(24 1090 360)"/>
+    <ellipse cx="1178" cy="495" rx="9" ry="4" transform="rotate(-35 1178 495)"/>
+  </g>
+</svg>
