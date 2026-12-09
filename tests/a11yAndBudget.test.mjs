@@ -18,13 +18,15 @@ const CURRENT_FILE = fileURLToPath(import.meta.url);
 const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
 const SRC_DIR = path.join(PROJECT_ROOT, 'src');
 
-// Teto agregado das 5 paginas em src/js/ (Home, /projetos/, /comecar/, /visual/ com galeria multi-imagem e 404)
-const MAX_JS_RAW_BYTES = 225 * 1024;
-const MAX_JS_GZIP_BYTES = 64 * 1024;
-const MAX_CSS_RAW_BYTES = 120 * 1024;
-const MAX_CSS_GZIP_BYTES = 30 * 1024;
-const MAX_ROUTE_CSS_RAW_BYTES = 75 * 1024;
-const MAX_ROUTE_CSS_GZIP_BYTES = 20 * 1024;
+// Tetos agregados das 5 paginas + tema sob demanda em src/js/ e src/styles/
+const MAX_JS_RAW_BYTES = 250 * 1024;
+const MAX_JS_GZIP_BYTES = 75 * 1024;
+const MAX_CSS_RAW_BYTES = 160 * 1024;
+const MAX_CSS_GZIP_BYTES = 38 * 1024;
+const MAX_ROUTE_CSS_RAW_BYTES = 85 * 1024;
+const MAX_ROUTE_CSS_GZIP_BYTES = 22 * 1024;
+const MAX_MINIMAL_THEME_RAW_BYTES = 16 * 1024;
+const MAX_MINIMAL_THEME_GZIP_BYTES = Math.round(4.5 * 1024);
 
 /**
  * Soma os bytes brutos e comprimidos (Gzip) de todos os arquivos com determinada extensao.
@@ -123,6 +125,17 @@ test('Issue 10.3: Orcamento enxuto de scripts JS, CSS modular, zero dependencias
       `CSS comprimido carregado por src/${pageFile} (${routeGzipBytes} B) excede teto por rota (${MAX_ROUTE_CSS_GZIP_BYTES} B)`
     );
   }
+
+  const minimalThemeBuffer = await readFile(path.join(SRC_DIR, 'styles', 'minimal-mode.css'));
+  const minimalThemeGzipBytes = gzipSync(minimalThemeBuffer).length;
+  assert.ok(
+    minimalThemeBuffer.length <= MAX_MINIMAL_THEME_RAW_BYTES,
+    `Tema sob demanda minimal-mode.css (${minimalThemeBuffer.length} B) excede orcamento bruto (${MAX_MINIMAL_THEME_RAW_BYTES} B)`
+  );
+  assert.ok(
+    minimalThemeGzipBytes <= MAX_MINIMAL_THEME_GZIP_BYTES,
+    `Tema sob demanda minimal-mode.css comprimido (${minimalThemeGzipBytes} B) excede orcamento (${MAX_MINIMAL_THEME_GZIP_BYTES} B)`
+  );
 });
 
 test('Issue 10.4: Auditoria WCAG 2.2 AA (landmarks, hierarquia de headings, alvos >= 44px, labels, foco e aria-live)', async () => {

@@ -1,6 +1,6 @@
 # Controle de Progresso e Tarefas — `dula.one` e `dula.one/projetos`
 
-> **Regra Operacional `PT-BR First` + Fallback Automático:** Toda nova página, seção ou ajuste é construído e validado primeiro **100% em `PT-BR`**, deixando o fechamento das traduções `EN` e `ES` para depois que o site inteiro (incluindo a nova Home e o toque final unificado de animações, performance e acessibilidade) estiver pronto. Na ausência de idioma ou chave em `en.json`/`es.json`, o sistema exibe automaticamente o original em `pt-BR.json`.
+> **Regra Operacional Permanente (`PT-BR First` + Multi-Idioma `PT|EN|ES` + Dois Estados Visuais `Futurista` e `Minimalista`):** Toda nova página, seção, card ou ajuste é construído primeiro **100% em `PT-BR`**, deve receber **100% de paridade nos dicionários `PT`, `EN` e `ES`** (com fallback automático para `pt-BR.json` na ausência de chaves) e **deve ser estilizado e validado obrigatoriamente nos dois estados visuais** — **Futurista** (padrão `.glass`/neon) e **Minimalista / Engenharia** (`html[data-visual-mode="minimal"]` em grafite `#1A2023`/`#222A2E`, zero `#FFFFFF` e zero vazamento de cores antigas, tanto em desktop quanto em mobile).
 
 ## Resumo de Progresso
 
@@ -21,6 +21,7 @@
 | **Milestone 13** | Páginas Funil Dedicadas, Página 404 Interativa & Guia Interno B2B | In Progress | `3 / 4` entregas técnicas |
 | **Milestone 14** | Suíte Final de Qualidade, Homologação e Geração Autorizada de `00_Dist/` | Done | `3 / 3` |
 | **Milestone 15** | Vitrine Visual (`/visual/`), Lente Dupla (`Engenharia \| Visual`) & Faixa Visual na Home | Done | `6 / 6` |
+| **Milestone 16** | Modo Duplo Visual (`Futurista` Padrão \| `Minimalista / Engenharia`), Seletor Inicial e Regressão | Done | `6 / 6` |
 
 ---
 
@@ -229,6 +230,23 @@
   - *Critério de pronto:* Varredura recursiva de `src/assets/visual/` reconhecendo subpastas e prefixos em `.webp`/`.jpg`/`.png`/`.svg`, Lightbox interativo com navegação por setas/miniaturas/teclado e rolagem integral sem bordas laterais para capturas de página inteira, remoção temporária de AeroPost em `/visual/`, adição de `iinoc.com` (com aviso de fase alicerce) e `Duszt iinocKids Manager` (em `/visual/` e `/projetos/`), além de sincronização aditiva que preserva capturas do usuário.
 - [x] **Issue 15.6 — Homologar todas as capturas reais em `/visual/` nas 5 resoluções e regenerar `00_Dist/`**
   - *Critério de pronto:* Execução de `npm run sync-assets`, `npm run build` e `npm test` concluída sem falhas (`40 / 40` testes aprovados), com as 11 peças reais homologadas (incluindo `NE.ON(E) Pong` e `WhatsLink` separados e `youtubeId: 'WXmMPx1fg5U'` ativo em `Kizuna 2026`), pacote publicado em `00_Dist/` e validado no ar.
+
+---
+
+## Milestone 16 — Modo Duplo Visual (`Futurista` Padrão | `Minimalista / Engenharia`), Seletor de Entrada e Garantia de Regressão
+
+- [x] **Issue 16.0 — Validar suíte baseline e blindar contrato do site atual (Modo Futurista Padrão) antes das alterações visuais**
+  - *Critério de pronto:* Suíte atual (`npm test`, `40 / 40`) confirmada na branch `feat/minimal-engineering-mode` e testes automatizados de contrato adicionados/validados garantindo que o comportamento padrão vigente permaneça intacto por default (sem `data-visual-mode="minimal"` na abertura, ativos espaciais `bg-hero-d.webp`/`bg-loop.webp`, `CosmicBackdropCanvas`, `MotionEffectsController`, barra LGPD, rotas canônicas pré-renderizadas, filtros e modais operando sem regressão).
+- [x] **Issue 16.1 — Arquitetar `VisualModeManager` (OOP + `EventBus`), persistência funcional e pré-carregamento anti-FOUC sem script inline**
+  - *Critério de pronto:* Novo módulo OOP (`VisualModeManager`) gerenciando `'futuristic'` (padrão) e `'minimal'`, persistindo preferência de UI em `localStorage` (`dula_one_visual_mode_v1`) sem depender do aceite analítico LGPD, aplicando `data-visual-mode` em `<html>` antes da pintura inicial via script externo compatível com `cwvPerformance.test.mjs`, sincronizando `theme-color` e pausando/reativando `CosmicBackdropCanvas` e `MotionEffectsController` em tempo real sem vazamento de memória.
+- [x] **Issue 16.2 — Construir o tema sóbrio de Engenharia (`minimal-mode.css` + tokens semânticos) conforme `design-taste-frontend`, `emil-design-eng` e `modern-web-guidance`**
+  - *Critério de pronto:* Folha dedicada `src/styles/minimal-mode.css` vinculada às 5 páginas (`home.html`, `index.html`, `funnel.html`, `visual.html`, `404.html`), removendo no estado `html[data-visual-mode="minimal"]` o fundo espacial, glows neon, gradientes saturados, `backdrop-filter` pesado, `Orbitron` de destaque, `Spotlight`/`Glare` e loops contínuos; entregando estética sóbria de engenharia com alto contraste WCAG AA, bordas finas, micro-interações quietas e respeito integral ao orçamento de peso (`<= 75 KB` CSS por rota / `<= 120 KB` agregado).
+- [x] **Issue 16.3 — Implementar Popup de Escolha na Entrada (sem impactar LCP/LGPD) + Seletor Permanente no Header (`PT`/`EN`/`ES`)**
+  - *Critério de pronto:* Seletor inicial exibido apenas quando não houver preferência gravada (após pintura da dobra inicial e coordenado com `#lgpd-consent-bar` sem sobreposição de foco/camada), permitindo escolher entre **Futurista (Imersivo)** e **Minimalista (Engenharia)**; somado a botão/pill acessível no `.header-bar` ao lado de `PT | EN | ES` para alternar em tempo real em todas as páginas, com 100% de paridade nos dicionários `pt-BR.json`, `en.json`, `es.json` e evento desacoplado no `EventBus`.
+- [x] **Issue 16.4 — Estender a suíte automatizada (`npm test`) para cobrir ambos os modos, paridade i18n, CWV, WCAG 2.2 AA e orçamentos**
+  - *Critério de pronto:* Testes unitários e estruturais garantindo: (1) modo padrão `futuristic` preservado sem regressões visuais/funcionais; (2) alternância determinística `futuristic` ↔ `minimal`, pausa de canvas/efeitos e persistência em `VisualModeManager`; (3) paridade 100% nas traduções `PT`/`EN`/`ES` e marca `Dula.One` / `NewDreams`; (4) zero `style` inline, zero `<script>` executável inline, piso tipográfico `>= 0.875rem` e orçamentos JS/CSS/WCAG aprovados.
+- [x] **Issue 16.5 — Homologar visualmente os dois modos (`Desktop` + `Mobile` nas 5 páginas), sincronizar docs e gerar pacote `00_Dist/`**
+  - *Critério de pronto:* Fluxo completo validado ao vivo (`npm run dev`) em `/`, `/projetos/`, `/comecar/`, `/visual/` e `404` nos dois modos visuais (Desktop + Mobile), suíte `npm test` (`47 / 47`) e `npm run build` (`303` arquivos estáticos + `13` rotas pré-renderizadas em `00_Dist/`) 100% aprovados, e regra permanente (multi-idioma `PT | EN | ES` + dois estados visuais `Futurista` e `Minimalista`) sincronizada em `FileMap.md`, `INFRASTRUCTURE.md`, `INFRASTRUCTURE-LANDING.md` e `TASKS.md` antes do merge na `main`.
 
 ---
 

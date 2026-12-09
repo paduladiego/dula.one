@@ -30,6 +30,22 @@
       "visual": "Visual"
     }
   },
+  "visualMode": {
+    "header": {
+      "futuristicLabel": "Futurista",
+      "minimalLabel": "Minimal",
+      "switchToMinimalAria": "Modo Futurista ativo. Alternar para modo Minimalista (Engenharia)",
+      "switchToFuturisticAria": "Modo Minimalista ativo. Alternar para modo Futurista"
+    },
+    "prompt": {
+      "regionAria": "Escolha o estilo visual de navegação",
+      "title": "Escolha como prefere navegar",
+      "description": "O padrão é Futurista. Prefere uma leitura técnica limpa sem efeitos visuais?",
+      "futuristicChoice": "Futurista (Padrão)",
+      "minimalChoice": "Minimalista (Engenharia)",
+      "closeAria": "Manter visual padrão e fechar aviso"
+    }
+  },
   "hero": {
     "eyebrow": "Serviços Ofertados & Portfólio Comprovado",
     "titlePrefix": "Engenharia, Software e Design integrados para tirar ",

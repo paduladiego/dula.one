@@ -28,14 +28,15 @@ DulaOne/
 │   └── build.mjs                                         # Limpeza, poda seletiva de ativos (283 arquivos), pre-renderizacao (13 rotas), minificacao, SEO e .htaccess em 00_Dist/
 ├── src/                                                  # Codigo-fonte modular do ecossistema estatico Dula.One (/ e /projetos/)
 │   ├── assets/                                           # Ativos de producao sincronizados
-│   │   ├── backgrounds/                                  # Fundos espaciais (bg-hero-d.webp, bg-loop.webp)
+│   │   ├── backgrounds/                                  # Fundos espaciais (bg-hero-d.webp, bg-loop.webp) e fundos grafite engenharia (bg-engineering-minimal.jpg, bg-engineering-minimal-mobile.jpg)
 │   │   ├── brand/                                        # Logos vetoriais e card social Open Graph (logo-dula-one.svg, logo-dula-one-mono.svg, favicon-dula.svg, og-dula-one.jpg)
 │   │   ├── icons/                                        # 22 icones 3D neon/glass (.webp) de pilares, metodo, cases e canais
 │   │   └── visual/                                       # Acervo dinamico (.webp/.jpg/.png/.svg) e subpastas dos 11 projetos da vitrine /visual/
 │   ├── js/                                               # Arquitetura modular OOP/SOLID/CQS em ES Modules (i18n-ready)
 │   │   ├── core/                                         # Nucleo compartilhado e seguranca DOM
 │   │   │   ├── EventBus.js                               # Barramento desacoplado de eventos de dominio e UI
-│   │   │   └── DomSanitizer.js                           # Formatacao segura de DOM (NewDreams bicolor) e validacao HTTPS/WhatsApp
+│   │   │   ├── DomSanitizer.js                           # Formatacao segura de DOM (NewDreams bicolor) e validacao HTTPS/WhatsApp
+│   │   │   └── VisualModePreload.js                      # Pre-carregamento sincrono anti-FOUC do modo visual no <head> (zero script inline)
 │   │   ├── data/                                         # Repositorios estruturais neutros de idioma
 │   │   │   ├── BrandRepository.js                        # Canais oficiais, redes sociais, CNPJ e metricas numericas da Dula.One
 │   │   │   ├── QuickWinsRepository.js                    # Ofertas rapidas, slugs de campanha ?foco=... e urgencias do diagnostico
@@ -55,6 +56,8 @@ DulaOne/
 │   │   │   └── CaseDialogController.js                   # Controlador OOP do modal nativo <dialog> Top-Layer
 │   │   ├── navigation/
 │   │   │   └── HeaderController.js                       # Menu movel acessivel e controle de teclado Escape
+│   │   ├── ui/
+│   │   │   └── VisualModeManager.js                      # Gestor OOP do Modo Duplo (Futurista padrao | Minimalista / Engenharia) e card inicial
 │   │   ├── funnel/
 │   │   │   ├── FunnelPageView.js                         # Visao OOP da Pagina Funil Single-CTA (/comecar/) e provas reais por foco
 │   │   │   └── QuickWinFunnelController.js               # Orquestrador de ?foco=..., destaques e diagnostico em 3 cliques
@@ -80,7 +83,8 @@ DulaOne/
 │   │   ├── funnel.css                                    # Estilos dedicados da Pagina Funil Single-CTA (/comecar/) e FAQ nativo
 │   │   ├── visual.css                                    # Camada editorial 90% Visual-First exclusiva de /visual/ e Lightbox <dialog>
 │   │   ├── notfound.css                                  # Palco interativo da pagina 404 (Canvas gravitacional + cartao de atalhos)
-│   │   └── effects.css                                   # Micro-interacoes GPU reactbits-style, feixe pontilhado e reduced-motion
+│   │   ├── effects.css                                   # Micro-interacoes GPU reactbits-style, feixe pontilhado e reduced-motion
+│   │   └── minimal-mode.css                              # Tema sobrio Minimalista / Engenharia em grafite fosco (#1A2023, Petroleo + Ambar, zero #FFFFFF)
 │   ├── 404.html                                          # Pagina 404 interativa (Canvas 2D) com suporte PT/EN/ES via ErrorDocument
 │   ├── home.html                                         # Template semantico da Home oficial (PT-BR First) pre-renderizada para /, /en/ e /es/
 │   ├── funnel.html                                       # Template semantico da Pagina Funil Single-CTA pre-renderizada para /comecar/*
@@ -95,7 +99,9 @@ DulaOne/
 │   ├── telemetryConsent.test.mjs                         # Conformidade LGPD, Consent Mode v2, revogacao e disparo GA4/Clarity pos-LCP
 │   ├── motionEffects.test.mjs                            # Micro-interacoes GPU, pontilhado animado, prefers-reduced-motion e zero transition: all
 │   ├── cwvPerformance.test.mjs                           # Guardrails de Core Web Vitals (LCP, CLS e INP) nas 5 paginas (Home, Funil, Visual, Projetos e 404)
-│   └── a11yAndBudget.test.mjs                            # Orcamento JS/CSS, fluidez movel e auditoria WCAG 2.2 AA (40 testes no total em npm test)
+│   ├── a11yAndBudget.test.mjs                            # Orcamento JS/CSS, fluidez movel e auditoria WCAG 2.2 AA
+│   ├── baselineBehavior.test.mjs                         # Suite baseline de contrato do modo Futurista padrao (Issue 16.0)
+│   └── visualMode.test.mjs                               # Validacao OOP, paleta, anti-FOUC e i18n do Modo Duplo Visual (Issue 16.4)
 ├── .gitignore                                            # Regras de exclusao Git (node_modules, 00_Dist, caches e segredos)
 ├── package.json                                          # Manifesto ESM (zero dependencias externas) com sync-assets, clean, build e test
 ├── README.md                                             # Ponto de entrada do repositorio com atalho direto para 00_DevInfo/TASKS.md

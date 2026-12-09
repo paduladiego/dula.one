@@ -143,7 +143,8 @@
   }
 }
 
-.primary-nav .nav-cta-mobile {
+.primary-nav .nav-cta-mobile,
+.primary-nav .nav-mobile-controls {
   display: none;
 }
 
@@ -592,6 +593,22 @@
 
   .primary-nav[hidden] {
     display: none;
+  }
+
+  .header-bar:not(.funnel-header-bar) .header-actions > .lang-switcher,
+  .header-bar:not(.funnel-header-bar) .header-actions > .visual-mode-toggle {
+    display: none;
+  }
+
+  .primary-nav .nav-mobile-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-white-16t);
   }
 
   .nav-link {

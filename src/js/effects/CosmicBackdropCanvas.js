@@ -65,6 +65,10 @@ export class CosmicBackdropCanvas {
    * @returns {void}
    */
   init() {
+    if (this.cleanupCallbacks.length > 0 || this.canvas) {
+      this.destroy();
+    }
+
     if (this.windowObj?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
       return;
     }

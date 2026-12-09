@@ -1,0 +1,463 @@
+/**
+ * Tema Minimalista / Engenharia Sobria em Grafite da `Dula.One` (`html[data-visual-mode="minimal"]`).
+ *
+ * Responsabilidade: substituir integralmente a camada espacial, neon e `.glass` por
+ * estetica tecnica em grafite fosco (`#1A2023` / `#222A2E`), Petroleo/Teal
+ * (`#044F58` / `#1C7C84` / `#2A9DA6` / `#38B2BC`) e Ambar Industrial (`#FC931F` / `#F67608`),
+ * textos Off-White Mineral (`#E6ECEE`, zero `#FFFFFF`), fundo fixo 1:1 desktop/mobile
+ * e zero `transition: all`.
+ */
+
+html[data-visual-mode="minimal"] {
+  color-scheme: dark;
+
+  --color-cyan: #38b2bc;
+  --color-purple: #1c7c84;
+  --color-lavender: #2a9da6;
+  --color-magenta: #fc931f;
+  --color-dark: #222a2e;
+  --color-void: #1a2023;
+
+  --color-text: #e6ecee;
+  --color-text-muted: #b6c4c8;
+  --color-text-soft: #90a4aa;
+
+  --color-cyan-14t: rgba(56, 178, 188, 0.14);
+  --color-cyan-20t: rgba(42, 157, 166, 0.22);
+  --color-cyan-32t: rgba(42, 157, 166, 0.34);
+  --color-cyan-44t: rgba(56, 178, 188, 0.46);
+  --color-cyan-50t: rgba(56, 178, 188, 0.54);
+  --color-purple-36t: rgba(28, 124, 132, 0.34);
+  --color-magenta-16t: rgba(252, 147, 31, 0.16);
+  --color-magenta-28t: rgba(252, 147, 31, 0.3);
+  --color-magenta-50t: rgba(246, 118, 8, 0.58);
+  --color-dark-56t: rgba(26, 32, 35, 0.78);
+  --color-dark-82t: rgba(34, 42, 46, 0.94);
+  --color-white-16t: rgba(230, 236, 238, 0.14);
+  --color-white-24t: rgba(230, 236, 238, 0.24);
+
+  --gradient-primary: none;
+  --gradient-button: linear-gradient(180deg, #fc931f 0%, #f67608 100%);
+  --gradient-hero-highlight: none;
+  --gradient-divider: linear-gradient(90deg, rgba(42, 157, 166, 0.42) 0%, rgba(28, 124, 132, 0.14) 100%);
+  --gradient-glass: none;
+
+  --shadow-cyan: 0 2px 10px rgba(2, 12, 15, 0.34);
+  --shadow-magenta: 0 2px 10px rgba(2, 12, 15, 0.38);
+  --shadow-purple: 0 1px 6px rgba(2, 12, 15, 0.3);
+  --shadow-text-cyan: none;
+  --shadow-glass: 0 2px 10px rgba(2, 12, 15, 0.28);
+
+  --font-accent: "Space Grotesk", system-ui, -apple-system, sans-serif;
+}
+
+/* Fundo tecnico grafite fosco fixo 1:1 (desktop 16:9 + portrait 9:16 sem esticar) */
+html[data-visual-mode="minimal"] body {
+  background-color: #1a2023;
+  background-image: none;
+  color: var(--color-text);
+}
+
+html[data-visual-mode="minimal"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #1a2023;
+  background-image: url("../assets/backgrounds/bg-engineering-minimal.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px), (orientation: portrait) {
+  html[data-visual-mode="minimal"] body::before {
+    background-image: url("../assets/backgrounds/bg-engineering-minimal-mobile.jpg");
+  }
+}
+
+html[data-visual-mode="minimal"] body > main,
+html[data-visual-mode="minimal"] body > footer {
+  position: relative;
+  z-index: 2;
+}
+
+html[data-visual-mode="minimal"] ::-webkit-scrollbar-track {
+  background: #161c1f;
+}
+
+html[data-visual-mode="minimal"] ::-webkit-scrollbar-thumb {
+  background: #3b535b;
+}
+
+html[data-visual-mode="minimal"] ::-webkit-scrollbar-thumb:hover {
+  background: #2a9da6;
+}
+
+html[data-visual-mode="minimal"] :focus-visible {
+  outline: 2px solid #fc931f;
+  outline-offset: 3px;
+}
+
+html[data-visual-mode="minimal"] .skip-link {
+  background: #fc931f;
+  color: #020c0f;
+}
+
+/* Remocao da camada espacial, reflexos, glows e animacoes infinitas */
+html[data-visual-mode="minimal"] .cosmic-backdrop-canvas,
+html[data-visual-mode="minimal"] .home-process-track::after,
+html[data-visual-mode="minimal"] .glass-interactive::before,
+html[data-visual-mode="minimal"] .glass-interactive::after,
+html[data-visual-mode="minimal"] .section-divider::after,
+html[data-visual-mode="minimal"] .hero-section::before,
+html[data-visual-mode="minimal"] .hero-section::after {
+  display: none !important;
+  animation: none !important;
+}
+
+html[data-visual-mode="minimal"] .hero-section {
+  background-image: none;
+}
+
+html[data-visual-mode="minimal"] .hero-title--home .hero-title-highlight,
+html[data-visual-mode="minimal"] .gradient-text-hero,
+html[data-visual-mode="minimal"] body[data-page="home"] .hero-copy > *,
+html[data-visual-mode="minimal"] body[data-page="projects"] .projects-hero-stage > *,
+html[data-visual-mode="minimal"] body[data-page="visual"] .visual-hero-stage > *,
+html[data-visual-mode="minimal"] .home-process-step .home-process-orb {
+  animation: none !important;
+  filter: none;
+}
+
+html[data-visual-mode="minimal"].motion-ready [data-reveal-target] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Tipografia Hero, secoes e 404 sem gradiente neon */
+html[data-visual-mode="minimal"] .hero-title--home .hero-title-highlight,
+html[data-visual-mode="minimal"] .gradient-text-hero,
+html[data-visual-mode="minimal"] .gradient-text-section,
+html[data-visual-mode="minimal"] .notfound-fallback-code {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+html[data-visual-mode="minimal"] .hero-title--home .hero-title-highlight,
+html[data-visual-mode="minimal"] .gradient-text-hero,
+html[data-visual-mode="minimal"] .eyebrow {
+  color: #38b2bc;
+  text-shadow: none;
+}
+
+html[data-visual-mode="minimal"] .gradient-text-section,
+html[data-visual-mode="minimal"] .notfound-fallback-code {
+  color: #e6ecee;
+}
+
+html[data-visual-mode="minimal"] .eyebrow {
+  letter-spacing: 0.1em;
+}
+
+html[data-visual-mode="minimal"] .section-divider {
+  background: #2a9da6;
+  opacity: 0.7;
+}
+
+html[data-visual-mode="minimal"] .notfound-canvas {
+  display: none;
+}
+
+/* Superficies foscas em Grafite Elevado (#222A2E) e Grafite Profundo (#171D20 / #161C1F) */
+html[data-visual-mode="minimal"] .glass,
+html[data-visual-mode="minimal"] .projects-case-card,
+html[data-visual-mode="minimal"] body[data-page="projects"] .portfolio-card,
+html[data-visual-mode="minimal"] .funnel-proof-card,
+html[data-visual-mode="minimal"] .funnel-diagnostic-panel,
+html[data-visual-mode="minimal"] .case-dialog,
+html[data-visual-mode="minimal"] .visual-lightbox,
+html[data-visual-mode="minimal"] .consent-bar,
+html[data-visual-mode="minimal"] .visual-mode-prompt {
+  border-radius: var(--radius-sm);
+  border: 1px solid #324148;
+  background-color: #222a2e;
+  background-image: none;
+  color: var(--color-text);
+  box-shadow: 0 4px 16px rgba(2, 12, 15, 0.34);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-visual-mode="minimal"] .header-bar {
+  position: relative;
+  background-color: rgba(26, 32, 35, 0.96);
+  border-color: #324148;
+  box-shadow: 0 6px 20px rgba(2, 12, 15, 0.34);
+}
+
+html[data-visual-mode="minimal"] .lang-switcher,
+html[data-visual-mode="minimal"] .visual-mode-toggle,
+html[data-visual-mode="minimal"] .lens-switcher,
+html[data-visual-mode="minimal"] .visual-filter-tabs,
+html[data-visual-mode="minimal"] .projects-metrics-band,
+html[data-visual-mode="minimal"] .funnel-trust-band,
+html[data-visual-mode="minimal"] .leadership-credentials,
+html[data-visual-mode="minimal"] .visual-app-chrome,
+html[data-visual-mode="minimal"] .visual-gallery-nav,
+html[data-visual-mode="minimal"] .visual-lightbox-box,
+html[data-visual-mode="minimal"] .search-field-wrap,
+html[data-visual-mode="minimal"] .diagnostic-textarea,
+html[data-visual-mode="minimal"] .visual-mode-choice-btn,
+html[data-visual-mode="minimal"] .diagnostic-option-btn,
+html[data-visual-mode="minimal"] body[data-page="projects"] .diagnostic-option-btn,
+html[data-visual-mode="minimal"] body[data-page="funnel"] .diagnostic-option-btn {
+  background: #171d20;
+  border-color: #324148;
+  box-shadow: none;
+}
+
+html[data-visual-mode="minimal"] body[data-page="projects"] .leadership-credentials {
+  background: transparent;
+}
+
+html[data-visual-mode="minimal"] .site-footer,
+html[data-visual-mode="minimal"] .home-visual-media,
+html[data-visual-mode="minimal"] .visual-card-media,
+html[data-visual-mode="minimal"] .visual-lightbox-media-frame,
+html[data-visual-mode="minimal"] .visual-lightbox-scroll-frame,
+html[data-visual-mode="minimal"] .visual-lightbox-video-facade,
+html[data-visual-mode="minimal"] .visual-gallery-thumb {
+  background: #161c1f;
+  border-color: #324148;
+}
+
+html[data-visual-mode="minimal"] .visual-card-meta {
+  background: #1d2529;
+}
+
+html[data-visual-mode="minimal"] .visual-card-count,
+html[data-visual-mode="minimal"] .visual-play-circle,
+html[data-visual-mode="minimal"] .visual-gallery-thumb-play {
+  background: rgba(23, 29, 32, 0.92);
+  border-color: #2a9da6;
+  box-shadow: none;
+}
+
+html[data-visual-mode="minimal"] .visual-play-indicator {
+  background: radial-gradient(circle at center, rgba(2, 12, 15, 0.45) 0%, transparent 65%);
+}
+
+html[data-visual-mode="minimal"] .lang-switcher-link,
+html[data-visual-mode="minimal"] .lens-switcher-link,
+html[data-visual-mode="minimal"] .visual-filter-btn,
+html[data-visual-mode="minimal"] .portfolio-card-client,
+html[data-visual-mode="minimal"] .diagnostic-option-btn {
+  color: #b6c4c8;
+}
+
+html[data-visual-mode="minimal"] .lang-switcher-link[aria-current="true"],
+html[data-visual-mode="minimal"] .lens-switcher-link[aria-current="page"],
+html[data-visual-mode="minimal"] .visual-filter-btn[aria-pressed="true"],
+html[data-visual-mode="minimal"] .filter-chip[aria-pressed="true"],
+html[data-visual-mode="minimal"] .visual-mode-choice-btn[aria-pressed="true"],
+html[data-visual-mode="minimal"] .diagnostic-option-btn[aria-pressed="true"],
+html[data-visual-mode="minimal"] body[data-page="projects"] .diagnostic-option-btn[aria-pressed="true"],
+html[data-visual-mode="minimal"] body[data-page="funnel"] .diagnostic-option-btn[aria-pressed="true"] {
+  background: #044f58;
+  border-color: #2a9da6;
+  color: #e6ecee;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+html[data-visual-mode="minimal"] body[data-page="projects"] .filter-chip {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #b6c4c8;
+}
+
+html[data-visual-mode="minimal"] body[data-page="projects"] .filter-chip[aria-pressed="true"] {
+  background: transparent;
+  border-bottom-color: #38b2bc;
+  color: #38b2bc;
+}
+
+html[data-visual-mode="minimal"] .nav-toggle {
+  background: #171d20;
+  border-color: #3b535b;
+  color: #e6ecee;
+}
+
+@media (max-width: 960px) {
+  html[data-visual-mode="minimal"] .primary-nav {
+    background-color: #1e2629;
+    border: 1px solid #324148;
+    box-shadow: 0 18px 36px rgba(2, 12, 15, 0.55);
+  }
+}
+
+/* Botoes e metricas: Ambar Industrial (#FC931F/#F67608) + aco grafite */
+html[data-visual-mode="minimal"] .btn-primary {
+  background: #fc931f;
+  border: 1px solid #f67608;
+  color: #020c0f;
+  text-shadow: none;
+  box-shadow: 0 2px 6px rgba(2, 12, 15, 0.32);
+}
+
+html[data-visual-mode="minimal"] .btn-secondary,
+html[data-visual-mode="minimal"] .hero-quickwin-link,
+html[data-visual-mode="minimal"] .footer-privacy-btn,
+html[data-visual-mode="minimal"] .filter-chip,
+html[data-visual-mode="minimal"] .visual-gallery-arrow {
+  background: #263136;
+  border: 1px solid #3b535b;
+  color: #e6ecee;
+  box-shadow: none;
+}
+
+html[data-visual-mode="minimal"] .projects-case-metric,
+html[data-visual-mode="minimal"] .dialog-metric {
+  color: #fc931f;
+}
+
+html[data-visual-mode="minimal"] .dialog-steps-list li::before {
+  background: #fc931f;
+  box-shadow: none;
+}
+
+/* Icones e trilho de processo */
+html[data-visual-mode="minimal"] .pillar-icon,
+html[data-visual-mode="minimal"] .home-five-icon,
+html[data-visual-mode="minimal"] .home-feature-icon,
+html[data-visual-mode="minimal"] .stat-icon,
+html[data-visual-mode="minimal"] .method-icon,
+html[data-visual-mode="minimal"] .portfolio-card-icon,
+html[data-visual-mode="minimal"] .quickwin-card-icon,
+html[data-visual-mode="minimal"] .footer-contact-icon,
+html[data-visual-mode="minimal"] .footer-emblem,
+html[data-visual-mode="minimal"] .search-icon {
+  filter: none;
+}
+
+html[data-visual-mode="minimal"] .home-process-orb,
+html[data-visual-mode="minimal"] .projects-process-orb {
+  background-color: #171d20;
+  border-radius: 50%;
+  border: 2px solid #2a9da6;
+  box-shadow: none;
+}
+
+html[data-visual-mode="minimal"] .home-process-track::before,
+html[data-visual-mode="minimal"] .projects-process-track::before {
+  background: rgba(42, 157, 166, 0.36);
+}
+
+html[data-visual-mode="minimal"] .stat-card:not(:last-child)::after {
+  background: #324148;
+  box-shadow: none;
+}
+
+/* Destaques, recomendacoes, inputs e modais */
+html[data-visual-mode="minimal"] .pillar-card--spotlight,
+html[data-visual-mode="minimal"] .cta-banner,
+html[data-visual-mode="minimal"] .quickwin-featured-card {
+  background-color: #1f2b2f;
+  background-image: none;
+  border-color: #1c7c84;
+}
+
+html[data-visual-mode="minimal"] .portfolio-card-metric,
+html[data-visual-mode="minimal"] .quickwin-example-box {
+  background: rgba(42, 157, 166, 0.12);
+  border-color: #2a9da6;
+}
+
+html[data-visual-mode="minimal"] .portfolio-card--recommended,
+html[data-visual-mode="minimal"] .quickwin-card--selected,
+html[data-visual-mode="minimal"] .quickwin-featured-card--selected,
+html[data-visual-mode="minimal"] .visual-gallery-thumb.is-active {
+  border-color: #f67608;
+  box-shadow: 0 0 0 2px rgba(246, 118, 8, 0.3);
+}
+
+html[data-visual-mode="minimal"] .projects-offer-row.quickwin-featured-card--selected,
+html[data-visual-mode="minimal"] .projects-offer-row.quickwin-card--selected {
+  background: rgba(42, 157, 166, 0.12);
+  border-left-color: #fc931f;
+  box-shadow: none;
+}
+
+html[data-visual-mode="minimal"] .portfolio-recommended-badge {
+  background: #044f58;
+  border-color: #2a9da6;
+  color: #fc931f;
+}
+
+html[data-visual-mode="minimal"] .chip-count {
+  background: rgba(2, 12, 15, 0.42);
+  color: inherit;
+}
+
+html[data-visual-mode="minimal"] .case-dialog::backdrop,
+html[data-visual-mode="minimal"] :is(.case-dialog[open]):where(:not([data-closing]))::backdrop,
+html[data-visual-mode="minimal"] .visual-lightbox::backdrop {
+  background: rgba(2, 12, 15, 0.74);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-visual-mode="minimal"] .search-input,
+html[data-visual-mode="minimal"] .diagnostic-textarea,
+html[data-visual-mode="minimal"] .visual-mode-choice-btn {
+  color: #e6ecee;
+}
+
+html[data-visual-mode="minimal"] .search-input::placeholder {
+  color: #90a4aa;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-visual-mode="minimal"] .glass-interactive:hover,
+  html[data-visual-mode="minimal"] .projects-case-card:not(.glass):hover,
+  html[data-visual-mode="minimal"] body[data-page="projects"] .portfolio-card:not(.glass):hover,
+  html[data-visual-mode="minimal"] .funnel-proof-card:hover {
+    transform: translateY(-2px);
+    border-color: #2a9da6;
+    box-shadow: 0 10px 24px rgba(2, 12, 15, 0.36);
+  }
+
+  html[data-visual-mode="minimal"] .btn-primary:hover {
+    background: #f67608;
+    border-color: #fc931f;
+    box-shadow: 0 4px 12px rgba(2, 12, 15, 0.4);
+  }
+
+  html[data-visual-mode="minimal"] .btn-secondary:hover,
+  html[data-visual-mode="minimal"] .hero-quickwin-link:hover,
+  html[data-visual-mode="minimal"] .footer-privacy-btn:hover,
+  html[data-visual-mode="minimal"] .filter-chip:not([aria-pressed="true"]):hover {
+    background: #2e3d43;
+    border-color: #2a9da6;
+    color: #e6ecee;
+    box-shadow: none;
+  }
+
+  html[data-visual-mode="minimal"] .home-project-card:hover .home-project-cta,
+  html[data-visual-mode="minimal"] .visual-gallery-arrow:hover {
+    color: #fc931f;
+    border-color: #fc931f;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-visual-mode="minimal"] * {
+    scroll-behavior: auto;
+  }
+}

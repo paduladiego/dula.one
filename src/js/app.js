@@ -18,6 +18,7 @@ import { MotionEffectsController } from './effects/MotionEffectsController.js';
 import { CosmicBackdropCanvas } from './effects/CosmicBackdropCanvas.js';
 import { ConsentManager } from './telemetry/ConsentManager.js';
 import { TelemetryService } from './telemetry/TelemetryService.js';
+import { VisualModeManager, VISUAL_MODES } from './ui/VisualModeManager.js';
 
 /**
  * Inicializa todos os modulos da aplicacao de forma desacoplada, progressiva e sob demanda.
@@ -44,17 +45,36 @@ async function bootstrapApplication() {
     root: document,
     windowObj: window,
   });
-  motionEffectsController.init();
 
-  if (pageType === 'home' || pageType === 'projects' || pageType === 'funnel' || pageType === 'visual') {
-    const cosmicBackdrop = new CosmicBackdropCanvas({
-      hostSelector: 'body',
-      heroSelector: pageType === 'projects' || pageType === 'visual' ? '#topo' : '#inicio',
-      root: document,
-      windowObj: window,
-    });
-    cosmicBackdrop.init();
-  }
+  const cosmicBackdrop =
+    pageType === 'home' || pageType === 'projects' || pageType === 'funnel' || pageType === 'visual'
+      ? new CosmicBackdropCanvas({
+          hostSelector: 'body',
+          heroSelector: pageType === 'projects' || pageType === 'visual' ? '#topo' : '#inicio',
+          root: document,
+          windowObj: window,
+        })
+      : null;
+
+  let areFuturisticEffectsActive = false;
+  const syncVisualEngines = (mode) => {
+    const wantsFuturistic = mode !== VISUAL_MODES.MINIMAL;
+    if (wantsFuturistic && !areFuturisticEffectsActive) {
+      motionEffectsController.init();
+      cosmicBackdrop?.init();
+      areFuturisticEffectsActive = true;
+    } else if (!wantsFuturistic && areFuturisticEffectsActive) {
+      motionEffectsController.destroy();
+      cosmicBackdrop?.destroy();
+      areFuturisticEffectsActive = false;
+    }
+  };
+
+  const preloadedVisualMode =
+    document.documentElement?.getAttribute('data-visual-mode') === VISUAL_MODES.MINIMAL
+      ? VISUAL_MODES.MINIMAL
+      : VISUAL_MODES.FUTURISTIC;
+  syncVisualEngines(preloadedVisualMode);
 
   const catalogGrid = document.querySelector('[data-portfolio-grid]');
   const dialogElement = document.getElementById('case-detail-dialog');
@@ -142,6 +162,15 @@ async function bootstrapApplication() {
     locationObj: window.location,
   });
   headerController.init();
+
+  const visualModeManager = new VisualModeManager({
+    eventBus,
+    i18nService,
+    root: document,
+    windowObj: window,
+    onModeChange: syncVisualEngines,
+  });
+  visualModeManager.init();
 
   if (notFoundSceneMod) {
     const notFoundScene = new notFoundSceneMod.NotFoundSceneController({

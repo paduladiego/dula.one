@@ -26,6 +26,7 @@ export const APP_EVENTS = Object.freeze({
   VISUAL_FILTER_CHANGED: 'visual:filter-changed',
   VISUAL_LIGHTBOX_OPENED: 'visual-lightbox:opened',
   VISUAL_LIGHTBOX_CLOSED: 'visual-lightbox:closed',
+  VISUAL_MODE_CHANGED: 'ui:visual-mode-changed',
 });
 
 /**

@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="./styles/components.css" />
   <link rel="stylesheet" href="./styles/funnel.css" />
   <link rel="stylesheet" href="./styles/effects.css" />
+  <script src="./js/core/VisualModePreload.js"></script>
 
   <script type="application/ld+json">
   {
@@ -139,6 +140,19 @@
             <a href="./en/" class="lang-switcher-link" data-lang-switch="en" hreflang="en">EN</a>
             <a href="./es/" class="lang-switcher-link" data-lang-switch="es" hreflang="es">ES</a>
           </div>
+
+          <button
+            type="button"
+            class="visual-mode-toggle"
+            data-visual-mode-toggle
+            data-active-mode="futuristic"
+            aria-pressed="false"
+            aria-label="Modo Futurista ativo. Alternar para modo Minimalista (Engenharia)"
+            data-i18n-aria-label="visualMode.header.switchToMinimalAria"
+          >
+            <span class="visual-mode-toggle-dot" aria-hidden="true"></span>
+            <span data-visual-mode-toggle-label data-i18n="visualMode.header.futuristicLabel">Futurista</span>
+          </button>
 
           <a href="../projetos/" class="btn-secondary btn-compact funnel-header-portfolio" data-projects-link data-i18n="funnelPage.header.ctaPortfolio">
             Portfólio Completo
@@ -809,6 +823,51 @@
       </div>
     </div>
   </dialog>
+
+  <aside
+    id="visual-mode-prompt"
+    class="visual-mode-prompt glass"
+    role="region"
+    aria-label="Escolha o estilo visual de navegação"
+    data-i18n-aria-label="visualMode.prompt.regionAria"
+    hidden
+  >
+    <div class="visual-mode-prompt-head">
+      <p class="visual-mode-prompt-title" data-i18n="visualMode.prompt.title">Escolha como prefere navegar</p>
+      <button
+        type="button"
+        class="visual-mode-prompt-close"
+        data-visual-prompt-dismiss
+        aria-label="Manter visual padrão e fechar aviso"
+        data-i18n-aria-label="visualMode.prompt.closeAria"
+      >
+        ×
+      </button>
+    </div>
+    <p class="visual-mode-prompt-text" data-i18n="visualMode.prompt.description">
+      O padrão é Futurista. Prefere uma leitura técnica limpa sem efeitos visuais?
+    </p>
+    <div class="visual-mode-prompt-actions">
+      <button
+        type="button"
+        class="visual-mode-choice-btn"
+        data-visual-mode-choice="futuristic"
+        aria-pressed="true"
+        data-i18n="visualMode.prompt.futuristicChoice"
+      >
+        Futurista (Padrão)
+      </button>
+      <button
+        type="button"
+        class="visual-mode-choice-btn"
+        data-visual-mode-choice="minimal"
+        aria-pressed="false"
+        data-i18n="visualMode.prompt.minimalChoice"
+      >
+        Minimalista (Engenharia)
+      </button>
+    </div>
+  </aside>
 
   <script type="module" src="./js/app.js"></script>
 </body>

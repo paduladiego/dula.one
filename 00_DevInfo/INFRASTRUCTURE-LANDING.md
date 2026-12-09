@@ -67,3 +67,20 @@ Mediçōes oficiais realizadas diretamente sobre o pacote publicado em `https://
 - **Google PageSpeed Insights — Desktop:** Desempenho **`100`** (`FCP 0.4s`, `LCP 0.4s`, `TBT 0ms`, `CLS 0`), Acessibilidade **`100`**, Boas Práticas **`100`**, SEO **`100`**, Navegação Agêntica **`2/2`**.
 - **Google PageSpeed Insights — Mobile:** Desempenho **`99`** (`FCP 1.5s`, `LCP 1.5s`, `TBT 0ms`, `CLS 0.000`), Acessibilidade **`100`**, Boas Práticas **`100`**, SEO **`100`**, Navegação Agêntica **`2/2`**.
 - **Hostinger Speed Test & Chrome Lighthouse:** Desempenho **`96–100`**, Acessibilidade **`100`**, Boas Práticas **`100`**, SEO **`100`**, Navegação Agêntica **`2/2`**.
+
+---
+
+## 5. Modo Duplo Visual (`Futurista` Padrão | `Minimalista / Engenharia` Grafite) e Regra Permanente para Novos Conteúdos
+
+### 5.1 Tokens Oficiais do Modo Minimalista / Engenharia (`html[data-visual-mode="minimal"]`)
+Definidos exclusivamente sob demanda em `src/styles/minimal-mode.css` (injetado via `VisualModePreload.js` ou `VisualModeManager.js` apenas quando ativo):
+- **Canvas e Fundos Dedicados (`body::before` fixo):** `#1A2023` com textura CAD grafite `bg-engineering-minimal.jpg` (`16:9` desktop) e `bg-engineering-minimal-mobile.jpg` (`9:16` em `@media (max-width: 768px), (orientation: portrait)`), mantendo escala `1:1` sem zoom excessivo.
+- **Superfícies Sóbrias:** Cards `#222A2E`, faixas/rodapé/inputs `#171D20` e `#161C1F`, bordas `#324148` (`backdrop-filter: none`, zero glow neon e zero gradientes saturados).
+- **Texto Mineral (Zero Branco Puro `#FFFFFF`):** `#E6ECEE` (títulos e leitura principal), `#B6C4C8` (apoio), `#90A4AA` (legendas/rótulos secundários).
+- **Estrutura Petróleo/Teal e CTAs Âmbar Técnico:** `#044F58`, `#1C7C84`, `#2A9DA6` e `#38B2BC` para estrutura, badges e links; `#FC931F` e `#F67608` para CTAs primários com texto em `#020C0F`.
+- **Navegação Móvel Consistente:** Em `<= 960px`, `PT | EN | ES` e o alternador visual agrupam-se em `.primary-nav .nav-mobile-controls` dentro do menu hambúrguer, e `html[data-visual-mode="minimal"] .header-bar` mantém `position: relative` para alinhar perfeitamente o dropdown sem encostar nas bordas.
+
+### 5.2 Contrato Obrigatório de Evolução (Idiomas + Dois Estados)
+Qualquer nova seção, card, modal, página ou ajuste visual criado na **`Dula.One`** só é considerado concluído quando atender simultaneamente aos dois critérios abaixo:
+1. **Regra dos 3 Idiomas (`PT | EN | ES`):** todo texto visível e atributo acessível deve usar chaves `data-i18n*` com 100% de paridade em `pt-BR.json`, `en.json` e `es.json` (herdando `pt-BR` por fallback automático na pré-renderização e no runtime).
+2. **Regra dos Dois Estados Visuais (`Futurista` + `Minimalista`):** cada novo bloco deve respeitar a estética `.glass`/cósmica padrão **e** possuir cobertura explícita em `src/styles/minimal-mode.css`, garantindo contraste WCAG AA/AAA sem branco puro (`#FFFFFF`), sem vazamento de cores antigas (roxo/magenta/neon) e validação visual em desktop e mobile nos dois modos.
