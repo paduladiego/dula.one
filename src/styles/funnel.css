@@ -427,6 +427,17 @@ body[data-page="funnel"] .diagnostic-option-btn[aria-pressed="true"] {
 }
 
 @media (max-width: 640px) {
+  .funnel-header-bar {
+    flex-wrap: wrap;
+    row-gap: 0.55rem;
+  }
+
+  .funnel-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
   .funnel-header-portfolio {
     display: none;
   }

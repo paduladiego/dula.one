@@ -27,9 +27,11 @@ const CURATED_ASSET_MANIFEST = Object.freeze([
   { source: 'Logos/svg/Logo-RD-D-3.svg', target: 'brand/favicon-dula.svg' },
   { source: 'Logos/og-dula-one.jpg', target: 'brand/og-dula-one.jpg' },
 
-  // Fundos espaciais oficiais do WordPress
+  // Fundos espaciais oficiais do WordPress + fundos sobrios de engenharia (desktop 16:9 e mobile 9:16)
   { source: 'assets/img/bg-hero-d.webp', target: 'backgrounds/bg-hero-d.webp' },
   { source: 'assets/img/bg-loop.webp', target: 'backgrounds/bg-loop.webp' },
+  { source: 'assets/img/bg-engineering-minimal.jpg', target: 'backgrounds/bg-engineering-minimal.jpg' },
+  { source: 'assets/img/bg-engineering-minimal-mobile.jpg', target: 'backgrounds/bg-engineering-minimal-mobile.jpg' },
 
   // Icones dos 6 pilares de servicos
   { source: 'assets/img/ico-consult.webp', target: 'icons/ico-consult.webp' },

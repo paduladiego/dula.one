@@ -12,6 +12,6 @@
     "sync-assets": "node scripts/syncAssets.mjs",
     "clean": "node scripts/build.mjs --clean-only",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/portfolioQuery.test.mjs tests/buildIntegrity.test.mjs tests/htmlStandards.test.mjs tests/ndaCompliance.test.mjs tests/i18nParity.test.mjs tests/telemetryConsent.test.mjs tests/motionEffects.test.mjs tests/cwvPerformance.test.mjs tests/a11yAndBudget.test.mjs"
+    "test": "node --test tests/portfolioQuery.test.mjs tests/buildIntegrity.test.mjs tests/htmlStandards.test.mjs tests/ndaCompliance.test.mjs tests/i18nParity.test.mjs tests/telemetryConsent.test.mjs tests/motionEffects.test.mjs tests/cwvPerformance.test.mjs tests/a11yAndBudget.test.mjs tests/baselineBehavior.test.mjs tests/visualMode.test.mjs"
   }
 }

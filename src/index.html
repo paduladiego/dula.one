@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="./styles/components.css" />
   <link rel="stylesheet" href="./styles/projects.css" />
   <link rel="stylesheet" href="./styles/effects.css" />
+  <script src="./js/core/VisualModePreload.js"></script>
 
   <script type="application/ld+json">
   {
@@ -112,6 +113,30 @@
         </a>
 
         <nav id="primary-navigation" class="primary-nav" aria-label="Navegação da página de projetos" data-i18n-aria-label="header.navAria">
+          <div class="nav-mobile-controls">
+            <div
+              class="lang-switcher"
+              role="group"
+              aria-label="Selecionar idioma da página"
+              data-i18n-aria-label="header.langSwitcherAria"
+            >
+              <a href="./" class="lang-switcher-link" data-lang-switch="pt-BR" hreflang="pt-BR" aria-current="true">PT</a>
+              <a href="./en/" class="lang-switcher-link" data-lang-switch="en" hreflang="en">EN</a>
+              <a href="./es/" class="lang-switcher-link" data-lang-switch="es" hreflang="es">ES</a>
+            </div>
+            <button
+              type="button"
+              class="visual-mode-toggle"
+              data-visual-mode-toggle
+              data-active-mode="futuristic"
+              aria-pressed="false"
+              aria-label="Modo Futurista ativo. Alternar para modo Minimalista (Engenharia)"
+              data-i18n-aria-label="visualMode.header.switchToMinimalAria"
+            >
+              <span class="visual-mode-toggle-dot" aria-hidden="true"></span>
+              <span data-visual-mode-toggle-label data-i18n="visualMode.header.futuristicLabel">Futurista</span>
+            </button>
+          </div>
           <a href="../" class="nav-link" data-home-link data-i18n="header.nav.home">Home</a>
           <a href="#cases-ancora" class="nav-link" data-i18n="header.nav.featuredCases">Cases de Impacto</a>
           <a href="#catalogo" class="nav-link" aria-current="page" data-i18n="header.nav.catalog">Portfólio</a>
@@ -141,6 +166,19 @@
             <a href="./en/" class="lang-switcher-link" data-lang-switch="en" hreflang="en">EN</a>
             <a href="./es/" class="lang-switcher-link" data-lang-switch="es" hreflang="es">ES</a>
           </div>
+
+          <button
+            type="button"
+            class="visual-mode-toggle"
+            data-visual-mode-toggle
+            data-active-mode="futuristic"
+            aria-pressed="false"
+            aria-label="Modo Futurista ativo. Alternar para modo Minimalista (Engenharia)"
+            data-i18n-aria-label="visualMode.header.switchToMinimalAria"
+          >
+            <span class="visual-mode-toggle-dot" aria-hidden="true"></span>
+            <span data-visual-mode-toggle-label data-i18n="visualMode.header.futuristicLabel">Futurista</span>
+          </button>
 
           <a
             href="https://wa.me/5511942659089?text=Dula%2C%20Ajudae!%20Vim%20pela%20p%C3%A1gina%20dula.one%2Fprojetos%20e%20quero%20solicitar%20um%20diagn%C3%B3stico."
@@ -1427,6 +1465,51 @@
       </div>
     </div>
   </dialog>
+
+  <aside
+    id="visual-mode-prompt"
+    class="visual-mode-prompt glass"
+    role="region"
+    aria-label="Escolha o estilo visual de navegação"
+    data-i18n-aria-label="visualMode.prompt.regionAria"
+    hidden
+  >
+    <div class="visual-mode-prompt-head">
+      <p class="visual-mode-prompt-title" data-i18n="visualMode.prompt.title">Escolha como prefere navegar</p>
+      <button
+        type="button"
+        class="visual-mode-prompt-close"
+        data-visual-prompt-dismiss
+        aria-label="Manter visual padrão e fechar aviso"
+        data-i18n-aria-label="visualMode.prompt.closeAria"
+      >
+        ×
+      </button>
+    </div>
+    <p class="visual-mode-prompt-text" data-i18n="visualMode.prompt.description">
+      O padrão é Futurista. Prefere uma leitura técnica limpa sem efeitos visuais?
+    </p>
+    <div class="visual-mode-prompt-actions">
+      <button
+        type="button"
+        class="visual-mode-choice-btn"
+        data-visual-mode-choice="futuristic"
+        aria-pressed="true"
+        data-i18n="visualMode.prompt.futuristicChoice"
+      >
+        Futurista (Padrão)
+      </button>
+      <button
+        type="button"
+        class="visual-mode-choice-btn"
+        data-visual-mode-choice="minimal"
+        aria-pressed="false"
+        data-i18n="visualMode.prompt.minimalChoice"
+      >
+        Minimalista (Engenharia)
+      </button>
+    </div>
+  </aside>
 
   <script type="module" src="./js/app.js"></script>
 </body>

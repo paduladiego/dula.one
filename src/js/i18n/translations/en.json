@@ -30,6 +30,22 @@
       "visual": "Visual"
     }
   },
+  "visualMode": {
+    "header": {
+      "futuristicLabel": "Futuristic",
+      "minimalLabel": "Minimal",
+      "switchToMinimalAria": "Futuristic mode active. Switch to Minimalist (Engineering) mode",
+      "switchToFuturisticAria": "Minimalist mode active. Switch to Futuristic mode"
+    },
+    "prompt": {
+      "regionAria": "Choose visual browsing style",
+      "title": "Choose how you prefer to browse",
+      "description": "Default mode is Futuristic. Prefer a clean engineering layout without visual effects?",
+      "futuristicChoice": "Futuristic (Default)",
+      "minimalChoice": "Minimalist (Clean)",
+      "closeAria": "Keep default theme and close prompt"
+    }
+  },
   "hero": {
     "eyebrow": "Service Offerings & Proven Portfolio",
     "titlePrefix": "Engineering, Software, and Design integrated to turn ",

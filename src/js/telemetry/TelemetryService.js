@@ -167,6 +167,13 @@ export class TelemetryService {
         stage: String(payload?.stage || ''),
       });
     });
+
+    this.eventBus.on(APP_EVENTS.VISUAL_MODE_CHANGED, (payload) => {
+      this.trackEvent('visual_mode_change', {
+        mode: String(payload?.mode || 'futuristic'),
+        source: String(payload?.source || 'unknown'),
+      });
+    });
   }
 
   /**

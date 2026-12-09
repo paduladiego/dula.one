@@ -77,6 +77,10 @@ export class MotionEffectsController {
    * @returns {void}
    */
   init() {
+    if (this.cleanupCallbacks.length > 0 || this.revealObserver) {
+      this.destroy();
+    }
+
     if (this.prefersReducedMotion()) {
       return;
     }
