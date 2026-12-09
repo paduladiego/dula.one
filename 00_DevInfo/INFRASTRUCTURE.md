@@ -1,6 +1,7 @@
 # Infraestrutura e Arquitetura — Dula.One (`/`, `/comecar/`, `/visual/`, `/projetos/` e `404`)
 
 ## 1. Visão Geral e Escopo Arquitetural
+
 Ecossistema web estático unificado de alta performance da **Dula.One**, composto pela Home institucional (`https://dula.one/`, rotas `/`, `/en/`, `/es/` via `src/home.html`), pela **Página Funil de Entrada Rápida** (`https://dula.one/comecar/`, rotas `/comecar/*` via `src/funnel.html`), pela **Vitrine Visual 90% Visual-First** (`https://dula.one/visual/`, rotas `/visual/`, `/visual/en/`, `/visual/es/` via `src/visual.html`) e pela página oficial de **Serviços Ofertados e Portfólio de Engenharia** (`https://dula.one/projetos/`, rotas `/projetos/`, `/projetos/en/`, `/projetos/es/` via `src/index.html`), conectadas pelo seletor de lente **`Engenharia | Visual`**.
 
 A arquitetura substitui o overhead de plugins WordPress/Elementor por HTML5 semântico, CSS moderno e ES Modules OOP puros, preservando 100% da identidade visual em produção com carregamento instantâneo e governança única de código.
@@ -8,6 +9,7 @@ A arquitetura substitui o overhead de plugins WordPress/Elementor por HTML5 sem�
 ---
 
 ## 2. Stack Tecnológica e Runtime Baseline
+
 - **Front-End Runtime (Zero External Dependencies):**
   - **HTML5 Semântico:** Landmarks nativos (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`) e modal nativo Top-Layer (`<dialog>`) para inspeção detalhada de estudos de caso.
   - **Modern CSS (Web Platform Baseline Widely Available + Progressive Enhancement):** CSS Custom Properties (Design Tokens sincronizados com o WordPress em produção), CSS Grid, Flexbox, `:has()`, `aspect-ratio`, `clamp()`, `100svh` e `@supports` para `backdrop-filter` e View Transitions API (`document.startViewTransition`).
@@ -18,7 +20,9 @@ A arquitetura substitui o overhead de plugins WordPress/Elementor por HTML5 sem�
 ---
 
 ## 3. Camadas e Fronteiras de Responsabilidade (Clean Frontend Architecture OOP)
+
 Cada diretório dentro de `src/js/` possui um único dono arquitetural (*One Responsibility = One Clear Owner*), composto por injeção explícita de dependências em `src/js/app.js` (que realiza carregamento dinâmico sob demanda via `import()` dos módulos específicos de cada página em paralelo ao `I18nService` e omite re-hidratação redundante do DOM em rotas pré-renderizadas cujo `<html lang>` já coincide com o idioma ativo):
+
 1. **Núcleo (`core/`):** `EventBus` (comunicação desacoplada entre UI, funil e futura telemetria) e `DomSanitizer` (construção segura de nós DOM via `textContent`, marca bicolor `NewDreams` e validação estrita de URLs `https://` e `wa.me`).
 2. **Dados Estruturais (`data/`):** Repositórios imutáveis e neutros de idioma (`BrandRepository`, `QuickWinsRepository`, `ServicesRepository`, `PortfolioRepository`, `VisualShowcaseRepository`) contendo exclusivamente IDs, slugs estáveis (`?foco=...`), categorias e URLs — sem strings traduzíveis embutidas e sem caminhos hardcoded de mídia visual em `/visual/` (regidos pela ADR-003).
 3. **Internacionalização `PT-BR First` e Pré-Renderização (`i18n/` + `scripts/lib/i18nPrerender.mjs`):** Toda evolução nasce e é homologada integralmente em **`PT-BR`** primeiro (`translations/pt-BR.json`). Os dicionários `pt-BR.json`, `en.json` e `es.json` já possuem **100% de paridade integral** nas **12 rotas canônicas** (`/`, `/comecar/`, `/visual/` e `/projetos/` nos 3 idiomas) + `404.html` localizada (`13` rotas pré-renderizadas via `devServer.mjs` e `build.mjs`), mantendo fallback automático para `pt-BR` sempre que uma chave futura estiver ausente no cliente (`I18nService`) ou no build.
@@ -30,6 +34,7 @@ Cada diretório dentro de `src/js/` possui um único dono arquitetural (*One Res
 ---
 
 ## 4. Topologia de Hospedagem e Distribuição Unificada (Hostinger)
+
 - **Destino de Deploy (Em Produção em `https://dula.one/`):** Diretório raiz `public_html/` na Hostinger contendo a Home (`/`, `/en/`, `/es/`), Funil (`/comecar/`, `/comecar/en/`, `/comecar/es/`), **Vitrine Visual (`/visual/`, `/visual/en/`, `/visual/es/`)**, **Projetos (`/projetos/`, `/projetos/en/`, `/projetos/es/`)** e **`404.html` localizada**, gerados em `00_Dist/` como um pacote enxuto (`303` arquivos estáticos + `13` rotas i18n pré-renderizadas + `robots.txt` + `sitemap.xml` + `.htaccess` endurecido).
 - **Poda Automática de `assets/visual/` por Rota:** Na geração de `00_Dist/`, a Home (`/`) recebe apenas as 3 capas da faixa visual; `/visual/` recebe exclusivamente os arquivos ativos indexados em `visualGalleryManifest.json`; e `/comecar/` e `/projetos/` não recebem `assets/visual/`.
 - **Roteamento Servidor (Apache / LiteSpeed):** Diretórios e arquivos estáticos físicos servidos diretamente pelo servidor web sem execução PHP nem sobrecarga de banco.
@@ -38,7 +43,9 @@ Cada diretório dentro de `src/js/` possui um único dono arquitetural (*One Res
 ---
 
 ## 5. Segurança, Privacidade (LGPD) e Confiabilidade
+
 Alinhado ao padrão **Dula.One Security v2.0**:
+
 - **Superfície de Ataque Zero em Back-End Próprio:** A página não expõe banco de dados, endpoints de escrita nem processamento PHP na subpasta `/projetos/`.
 - **Bloqueio de Execução e Otimização HTTP (`.htaccess`):** O build gera automaticamente regras negando listagem de diretórios (`Options -Indexes -ExecCGI`), bloqueando execução de qualquer script interpretado (`.php`, `.phtml`, `.phar`, `.py`, `.sh`, `.env`, `.sql`), redirecionando canonicamente `301` na raiz (`HTTP`/`www.dula.one` → `https://dula.one`) e servindo `ErrorDocument 404 /404.html`.
 - **Headers HTTP, Compressão e Cache:** `Strict-Transport-Security` (HSTS), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restritiva, compressão `mod_deflate` e `mod_expires` cobrindo `text/javascript` (RFC 9239) e `application/json`, além de `Cache-Control` por tipo de arquivo (`immutable` por 1 ano para imagens/SVG, `7d + stale-while-revalidate` para CSS/JS e `no-cache` para HTML).
@@ -59,6 +66,7 @@ Alinhado ao padrão **Dula.One Security v2.0**:
 ---
 
 ## 6. Pipeline de Distribuição (`00_Dist/`)
+
 - O comando de build limpa integralmente `00_Dist/`, realiza poda seletiva de ativos por rota (`303` arquivos estáticos) a partir de `src/` para a raiz (`00_Dist/`), `/comecar/` (`00_Dist/comecar/`), `/visual/` (`00_Dist/visual/`) e `/projetos/` (`00_Dist/projetos/`), pré-renderiza as `13` rotas (`12` canônicas em `PT`/`EN`/`ES` + `404.html`) com fallback automático para `pt-BR`, minifica HTML (preservando espaços entre tags inline adjacentes `> <`), CSS, JS, JSON e SVG, preserva `.webp`/`.jpg`/`.png`, gera `robots.txt` e `sitemap.xml` e injeta o `.htaccess` de produção.
 - Documentação interna (`00_DevInfo/`), scripts de build, templates HTML brutos (`home.html`, `funnel.html`, `visual.html`), arquivos Markdown e testes são bloqueados por filtro explícito na geração de `00_Dist/`.
 
@@ -67,16 +75,19 @@ Alinhado ao padrão **Dula.One Security v2.0**:
 ## 7. Registros de Decisão Arquitetural (ADRs)
 
 ### ADR-001: Pacote Estático Independente em `/projetos` vs. Página no Elementor
+
 - **Contexto:** O site principal `https://dula.one` utiliza WordPress + Elementor 4.4.1, mas a página de Serviços + Portfólio exige filtragem instantânea de +20 projetos, modais de ficha técnica e máxima nota de Core Web Vitals.
 - **Decisão:** Construir `/projetos` como pacote estático modular puro e publicar diretamente em `public_html/projetos/` mantendo paridade visual absoluta com os tokens CSS do Elementor.
 - **Consequências:** Carregamento instantâneo (zero jQuery/Elementor overhead), controle total de código em Git e fácil manutenção dos projetos via catálogo estruturado; exige manter os links do cabeçalho/rodapé sincronizados com `https://dula.one`.
 
 ### ADR-002: Native-First (Zero Frameworks e Zero GSAP Obrigatório)
+
 - **Contexto:** Havia anteriormente dependência ociosa de `gsap` sem uso real, enquanto as interações necessárias são filtros de estado, hover `.glass`, contadores e modal de detalhes.
 - **Decisão:** Utilizar CSS Transitions em compositor GPU (`transform`, `opacity`), View Transitions API com fallback gracioso, `IntersectionObserver` nativo e `<dialog>` HTML5.
 - **Consequências:** Pacote JS mínimo, zero vulnerabilidades de cadeia de suprimentos npm (`0` dependências em produção) e manutenção simplificada.
 
 ### ADR-003: Fonte Única de Verdade (*Single Source of Truth*) para Mídias da Vitrine `/visual/`
+
 - **Contexto:** Manter caminhos de imagem duplicados manualmente entre HTML (`src/visual.html`, `src/home.html`), repositório JS (`VisualShowcaseRepository.js`) e manifesto JSON exigia múltiplas edições ao trocar um `.svg` por `.webp` ou adicionar novas capturas.
 - **Decisão (Regra Permanente do Projeto):**
   1. **Único dono no disco:** A pasta `src/assets/visual/` é a **única fonte de verdade** para arquivos, formatos (`.webp` > `.png` > `.jpg` > `.svg`), dimensões reais e orientação vertical/horizontal da vitrine `/visual/`.
@@ -85,6 +96,7 @@ Alinhado ao padrão **Dula.One Security v2.0**:
 - **Fiscalização:** A suíte `tests/buildIntegrity.test.mjs` bloqueia regressões garantindo zero referências hardcoded a `assets/visual/` em `VisualShowcaseRepository.js`, ausência de campos derivados no manifesto e consistência integral com os arquivos em disco.
 
 ### ADR-004: Performance em Produção, Carregamento Sob Demanda e Poda de Assets em `00_Dist/`
+
 - **Contexto:** Manter pontuações máximas de Core Web Vitals e Navegação Agêntica na Hostinger com multi-idioma, Lightbox `/visual/` e efeitos visuais em dispositivos móveis de entrada.
 - **Decisão:**
   1. `src/js/app.js` carrega repositórios e controladores de cada página sob demanda via `import()` dinâmico em paralelo ao `I18nService`, evitando re-aplicar `applyToDocument()` quando o `<html lang>` pré-renderizado já coincide com o idioma ativo.
@@ -93,10 +105,11 @@ Alinhado ao padrão **Dula.One Security v2.0**:
 - **Resultado Validado em Produção (2026-12-06):** Suíte `40/40` aprovada; **PageSpeed Insights Desktop `100/100/100/100` + `2/2` Navegação Agêntica**; **PageSpeed Insights Mobile `99/100/100/100` + `2/2` Navegação Agêntica (`TBT 0ms`, `CLS 0.000`, `LCP 1.5s`)**.
 
 ### ADR-005: Modo Duplo Visual (`Futurista` Padrão | `Minimalista / Engenharia` Grafite) Sob Demanda e Regra Permanente de Paridade
+
 - **Contexto:** Visitantes técnicos mais conservadores relataram preferência por leitura sóbria sem efeitos espaciais/neon, enquanto a marca preserva o visual cósmico futurista como assinatura padrão, exigindo também manter orçamento enxuto de CSS/JS na rota inicial e consistência em futuras evoluções.
 - **Decisão:**
   1. **Motor anti-FOUC e carregamento sob demanda:** `src/js/core/VisualModePreload.js` (script clássico externo logo após `effects.css`, zero `<script>` inline) lê `localStorage` (`dula_one_visual_mode_v1`) e, somente quando `'minimal'`, aplica `data-visual-mode="minimal"` em `<html>`, atualiza `theme-color` (`#1A2023`) e injeta `src/styles/minimal-mode.css` antes da primeira pintura — mantendo zero overhead no modo `Futurista` padrão.
   2. **Orquestração OOP e prompt não-bloqueante:** `src/js/ui/VisualModeManager.js` coordena o prompt inicial `#visual-mode-prompt` (exibido na 1ª visita após pintura sem colidir com `#lgpd-consent-bar`, dispensável com `Escape`), sincroniza múltiplos botões alternadores (desktop + `.nav-mobile-controls` dentro do menu hambúrguer em `<= 960px` com `position: relative` na `.header-bar` no modo minimalista) e pausa/reativa `CosmicBackdropCanvas` e `MotionEffectsController` via `src/js/app.js` sem vazamentos.
-  3. **Estética Grafite Sóbria & Fundos Dedicados:** `minimal-mode.css` aplica a paleta grafite fosco (`#1A2023` / `#222A2E` / `#171D20`), petróleo/teal (`#044F58` / `#1C7C84` / `#2A9DA6` / `#38B2BC`), âmbar (`#FC931F` / `#F67608`) e texto mineral `#E6ECEE` (zero `#FFFFFF`), utilizando `body::before` fixo para os fundos CAD grafite (`bg-engineering-minimal.jpg` 16:9 em desktop e `bg-engineering-minimal-mobile.jpg` 9:16 em mobile/retrato).
+  3. **Estética Grafite Sóbria & Fundos Dedicados:** `minimal-mode.css` aplica a paleta grafite fosco (`#1A2023` / `#222A2E` / `#171D20`), petróleo/teal (`#044F58` / `#1C7C84` / `#2A9DA6` / `#38B2BC`), âmbar (`#FC931F` / `#F67608`) e texto mineral `#E6ECEE` (zero `#FFFFFF`), utilizando `body::before` fixo para os fundos CAD grafite (`bg-engineering-minimal.webp` 16:9 em desktop e `bg-engineering-minimal-mobile.webp` 9:16 em mobile/retrato).
   4. **Regra Permanente de Paridade:** Qualquer novo conteúdo, seção ou página só é aceito quando entregue com 100% de paridade nos 3 idiomas (`PT | EN | ES`) e estilizado/validado nos dois estados visuais (`Futurista` e `Minimalista`).
 - **Fiscalização e Resultado Validado:** Suíte `47 / 47` aprovada (`tests/baselineBehavior.test.mjs`, `tests/visualMode.test.mjs`, `tests/i18nParity.test.mjs` e orçamentos em `tests/a11yAndBudget.test.mjs`), mantendo pacote de `303` arquivos estáticos + `13` rotas pré-renderizadas em `00_Dist/`.

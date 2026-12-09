@@ -39,7 +39,11 @@ html[data-visual-mode="minimal"] {
   --gradient-primary: none;
   --gradient-button: linear-gradient(180deg, #fc931f 0%, #f67608 100%);
   --gradient-hero-highlight: none;
-  --gradient-divider: linear-gradient(90deg, rgba(42, 157, 166, 0.42) 0%, rgba(28, 124, 132, 0.14) 100%);
+  --gradient-divider: linear-gradient(
+    90deg,
+    rgba(42, 157, 166, 0.42) 0%,
+    rgba(28, 124, 132, 0.14) 100%
+  );
   --gradient-glass: none;
 
   --shadow-cyan: 0 2px 10px rgba(2, 12, 15, 0.34);
@@ -65,7 +69,7 @@ html[data-visual-mode="minimal"] body::before {
   z-index: 0;
   pointer-events: none;
   background-color: #1a2023;
-  background-image: url("../assets/backgrounds/bg-engineering-minimal.jpg");
+  background-image: url("../assets/backgrounds/bg-engineering-minimal.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -73,7 +77,7 @@ html[data-visual-mode="minimal"] body::before {
 
 @media (max-width: 768px), (orientation: portrait) {
   html[data-visual-mode="minimal"] body::before {
-    background-image: url("../assets/backgrounds/bg-engineering-minimal-mobile.jpg");
+    background-image: url("../assets/backgrounds/bg-engineering-minimal-mobile.webp");
   }
 }
 
@@ -124,8 +128,14 @@ html[data-visual-mode="minimal"] .hero-section {
 html[data-visual-mode="minimal"] .hero-title--home .hero-title-highlight,
 html[data-visual-mode="minimal"] .gradient-text-hero,
 html[data-visual-mode="minimal"] body[data-page="home"] .hero-copy > *,
-html[data-visual-mode="minimal"] body[data-page="projects"] .projects-hero-stage > *,
-html[data-visual-mode="minimal"] body[data-page="visual"] .visual-hero-stage > *,
+html[data-visual-mode="minimal"]
+  body[data-page="projects"]
+  .projects-hero-stage
+  > *,
+html[data-visual-mode="minimal"]
+  body[data-page="visual"]
+  .visual-hero-stage
+  > *,
 html[data-visual-mode="minimal"] .home-process-step .home-process-orb {
   animation: none !important;
   filter: none;
@@ -213,14 +223,20 @@ html[data-visual-mode="minimal"] .search-field-wrap,
 html[data-visual-mode="minimal"] .diagnostic-textarea,
 html[data-visual-mode="minimal"] .visual-mode-choice-btn,
 html[data-visual-mode="minimal"] .diagnostic-option-btn,
-html[data-visual-mode="minimal"] body[data-page="projects"] .diagnostic-option-btn,
-html[data-visual-mode="minimal"] body[data-page="funnel"] .diagnostic-option-btn {
+html[data-visual-mode="minimal"]
+  body[data-page="projects"]
+  .diagnostic-option-btn,
+html[data-visual-mode="minimal"]
+  body[data-page="funnel"]
+  .diagnostic-option-btn {
   background: #171d20;
   border-color: #324148;
   box-shadow: none;
 }
 
-html[data-visual-mode="minimal"] body[data-page="projects"] .leadership-credentials {
+html[data-visual-mode="minimal"]
+  body[data-page="projects"]
+  .leadership-credentials {
   background: transparent;
 }
 
@@ -248,7 +264,11 @@ html[data-visual-mode="minimal"] .visual-gallery-thumb-play {
 }
 
 html[data-visual-mode="minimal"] .visual-play-indicator {
-  background: radial-gradient(circle at center, rgba(2, 12, 15, 0.45) 0%, transparent 65%);
+  background: radial-gradient(
+    circle at center,
+    rgba(2, 12, 15, 0.45) 0%,
+    transparent 65%
+  );
 }
 
 html[data-visual-mode="minimal"] .lang-switcher-link,
@@ -265,8 +285,12 @@ html[data-visual-mode="minimal"] .visual-filter-btn[aria-pressed="true"],
 html[data-visual-mode="minimal"] .filter-chip[aria-pressed="true"],
 html[data-visual-mode="minimal"] .visual-mode-choice-btn[aria-pressed="true"],
 html[data-visual-mode="minimal"] .diagnostic-option-btn[aria-pressed="true"],
-html[data-visual-mode="minimal"] body[data-page="projects"] .diagnostic-option-btn[aria-pressed="true"],
-html[data-visual-mode="minimal"] body[data-page="funnel"] .diagnostic-option-btn[aria-pressed="true"] {
+html[data-visual-mode="minimal"]
+  body[data-page="projects"]
+  .diagnostic-option-btn[aria-pressed="true"],
+html[data-visual-mode="minimal"]
+  body[data-page="funnel"]
+  .diagnostic-option-btn[aria-pressed="true"] {
   background: #044f58;
   border-color: #2a9da6;
   color: #e6ecee;
@@ -281,7 +305,9 @@ html[data-visual-mode="minimal"] body[data-page="projects"] .filter-chip {
   color: #b6c4c8;
 }
 
-html[data-visual-mode="minimal"] body[data-page="projects"] .filter-chip[aria-pressed="true"] {
+html[data-visual-mode="minimal"]
+  body[data-page="projects"]
+  .filter-chip[aria-pressed="true"] {
   background: transparent;
   border-bottom-color: #38b2bc;
   color: #38b2bc;
@@ -386,7 +412,8 @@ html[data-visual-mode="minimal"] .visual-gallery-thumb.is-active {
   box-shadow: 0 0 0 2px rgba(246, 118, 8, 0.3);
 }
 
-html[data-visual-mode="minimal"] .projects-offer-row.quickwin-featured-card--selected,
+html[data-visual-mode="minimal"]
+  .projects-offer-row.quickwin-featured-card--selected,
 html[data-visual-mode="minimal"] .projects-offer-row.quickwin-card--selected {
   background: rgba(42, 157, 166, 0.12);
   border-left-color: #fc931f;
@@ -405,7 +432,8 @@ html[data-visual-mode="minimal"] .chip-count {
 }
 
 html[data-visual-mode="minimal"] .case-dialog::backdrop,
-html[data-visual-mode="minimal"] :is(.case-dialog[open]):where(:not([data-closing]))::backdrop,
+html[data-visual-mode="minimal"]
+  :is(.case-dialog[open]):where(:not([data-closing]))::backdrop,
 html[data-visual-mode="minimal"] .visual-lightbox::backdrop {
   background: rgba(2, 12, 15, 0.74);
   -webkit-backdrop-filter: none;
@@ -425,7 +453,9 @@ html[data-visual-mode="minimal"] .search-input::placeholder {
 @media (hover: hover) and (pointer: fine) {
   html[data-visual-mode="minimal"] .glass-interactive:hover,
   html[data-visual-mode="minimal"] .projects-case-card:not(.glass):hover,
-  html[data-visual-mode="minimal"] body[data-page="projects"] .portfolio-card:not(.glass):hover,
+  html[data-visual-mode="minimal"]
+    body[data-page="projects"]
+    .portfolio-card:not(.glass):hover,
   html[data-visual-mode="minimal"] .funnel-proof-card:hover {
     transform: translateY(-2px);
     border-color: #2a9da6;
@@ -441,7 +471,8 @@ html[data-visual-mode="minimal"] .search-input::placeholder {
   html[data-visual-mode="minimal"] .btn-secondary:hover,
   html[data-visual-mode="minimal"] .hero-quickwin-link:hover,
   html[data-visual-mode="minimal"] .footer-privacy-btn:hover,
-  html[data-visual-mode="minimal"] .filter-chip:not([aria-pressed="true"]):hover {
+  html[data-visual-mode="minimal"]
+    .filter-chip:not([aria-pressed="true"]):hover {
     background: #2e3d43;
     border-color: #2a9da6;
     color: #e6ecee;

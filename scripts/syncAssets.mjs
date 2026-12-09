@@ -7,59 +7,101 @@
  * que arquivos editaveis pesados (.cdr, .zip, .png brutos) entrem na arvore de codigo-fonte.
  */
 
-import { copyFile, mkdir, readdir, rm, stat } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { writeVisualGalleryManifest } from './lib/visualManifestBuilder.mjs';
+import { copyFile, mkdir, readdir, rm, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { writeVisualGalleryManifest } from "./lib/visualManifestBuilder.mjs";
 
 const CURRENT_FILE = fileURLToPath(import.meta.url);
-const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), '..');
-const DEV_ASSETS_ROOT = path.join(PROJECT_ROOT, '00_DevInfo', 'Assets');
-const TARGET_ASSETS_ROOT = path.join(PROJECT_ROOT, 'src', 'assets');
+const PROJECT_ROOT = path.resolve(path.dirname(CURRENT_FILE), "..");
+const DEV_ASSETS_ROOT = path.join(PROJECT_ROOT, "00_DevInfo", "Assets");
+const TARGET_ASSETS_ROOT = path.join(PROJECT_ROOT, "src", "assets");
 
 /**
  * Manifesto imutavel de mapeamento entre origem em `00_DevInfo/Assets/` e destino em `src/assets/`.
  */
 const CURATED_ASSET_MANIFEST = Object.freeze([
   // Identidade de marca (SVGs vetoriais + card social Open Graph)
-  { source: 'Logos/svg/Logo-Dula-One3-negative.svg', target: 'brand/logo-dula-one.svg' },
-  { source: 'Logos/svg/Logo-Dula-One.svg', target: 'brand/logo-dula-one-mono.svg' },
-  { source: 'Logos/svg/Logo-RD-D-3.svg', target: 'brand/favicon-dula.svg' },
-  { source: 'Logos/og-dula-one.jpg', target: 'brand/og-dula-one.jpg' },
+  {
+    source: "Logos/svg/Logo-Dula-One3-negative.svg",
+    target: "brand/logo-dula-one.svg",
+  },
+  {
+    source: "Logos/svg/Logo-Dula-One.svg",
+    target: "brand/logo-dula-one-mono.svg",
+  },
+  { source: "Logos/svg/Logo-RD-D-3.svg", target: "brand/favicon-dula.svg" },
+  { source: "Logos/og-dula-one.jpg", target: "brand/og-dula-one.jpg" },
 
   // Fundos espaciais oficiais do WordPress + fundos sobrios de engenharia (desktop 16:9 e mobile 9:16)
-  { source: 'assets/img/bg-hero-d.webp', target: 'backgrounds/bg-hero-d.webp' },
-  { source: 'assets/img/bg-loop.webp', target: 'backgrounds/bg-loop.webp' },
-  { source: 'assets/img/bg-engineering-minimal.jpg', target: 'backgrounds/bg-engineering-minimal.jpg' },
-  { source: 'assets/img/bg-engineering-minimal-mobile.jpg', target: 'backgrounds/bg-engineering-minimal-mobile.jpg' },
+  { source: "assets/img/bg-hero-d.webp", target: "backgrounds/bg-hero-d.webp" },
+  { source: "assets/img/bg-loop.webp", target: "backgrounds/bg-loop.webp" },
+  {
+    source: "assets/img/bg-engineering-minimal.webp",
+    target: "backgrounds/bg-engineering-minimal.webp",
+  },
+  {
+    source: "assets/img/bg-engineering-minimal-mobile.webp",
+    target: "backgrounds/bg-engineering-minimal-mobile.webp",
+  },
 
   // Icones dos 6 pilares de servicos
-  { source: 'assets/img/ico-consult.webp', target: 'icons/ico-consult.webp' },
-  { source: 'assets/img/ico-autmo-400.webp', target: 'icons/ico-autmo-400.webp' },
-  { source: 'assets/img/ico-code-400.webp', target: 'icons/ico-code-400.webp' },
-  { source: 'assets/img/ico-uiux-400.webp', target: 'icons/ico-uiux-400.webp' },
-  { source: 'assets/img/ico-engr-400.webp', target: 'icons/ico-engr-400.webp' },
-  { source: 'assets/img/ico-cube-400.webp', target: 'icons/ico-cube-400.webp' },
+  { source: "assets/img/ico-consult.webp", target: "icons/ico-consult.webp" },
+  {
+    source: "assets/img/ico-autmo-400.webp",
+    target: "icons/ico-autmo-400.webp",
+  },
+  { source: "assets/img/ico-code-400.webp", target: "icons/ico-code-400.webp" },
+  { source: "assets/img/ico-uiux-400.webp", target: "icons/ico-uiux-400.webp" },
+  { source: "assets/img/ico-engr-400.webp", target: "icons/ico-engr-400.webp" },
+  { source: "assets/img/ico-cube-400.webp", target: "icons/ico-cube-400.webp" },
 
   // Icones das 5 etapas do Metodo Dula One
-  { source: 'assets/img/ico-lupa-400.webp', target: 'icons/ico-lupa-400.webp' },
-  { source: 'assets/img/ico-alvo-400.webp', target: 'icons/ico-alvo-400.webp' },
-  { source: 'assets/img/ico-chip-400.webp', target: 'icons/ico-chip-400.webp' },
-  { source: 'assets/img/ico-rocket-400.webp', target: 'icons/ico-rocket-400.webp' },
-  { source: 'assets/img/ico-cresc-400.webp', target: 'icons/ico-cresc-400.webp' },
+  { source: "assets/img/ico-lupa-400.webp", target: "icons/ico-lupa-400.webp" },
+  { source: "assets/img/ico-alvo-400.webp", target: "icons/ico-alvo-400.webp" },
+  { source: "assets/img/ico-chip-400.webp", target: "icons/ico-chip-400.webp" },
+  {
+    source: "assets/img/ico-rocket-400.webp",
+    target: "icons/ico-rocket-400.webp",
+  },
+  {
+    source: "assets/img/ico-cresc-400.webp",
+    target: "icons/ico-cresc-400.webp",
+  },
 
   // Icones de indicadores, categorias de portfolio, credenciais e canais
-  { source: 'assets/img/ico-ind-400.webp', target: 'icons/ico-ind-400.webp' },
-  { source: 'assets/img/ico-barras-400.webp', target: 'icons/ico-barras-400.webp' },
-  { source: 'assets/img/ico-clock-400.webp', target: 'icons/ico-clock-400.webp' },
-  { source: 'assets/img/ico-shild-400.webp', target: 'icons/ico-shild-400.webp' },
-  { source: 'assets/img/ico-integra-400.webp', target: 'icons/ico-integra-400.webp' },
-  { source: 'assets/img/ico-server-400.webp', target: 'icons/ico-server-400.webp' },
-  { source: 'assets/img/ico-world.webp', target: 'icons/ico-world.webp' },
-  { source: 'assets/img/ico-champion.webp', target: 'icons/ico-champion.webp' },
-  { source: 'assets/img/ico-mail-400.webp', target: 'icons/ico-mail-400.webp' },
-  { source: 'assets/img/ico-phone-400.webp', target: 'icons/ico-phone-400.webp' },
-  { source: 'assets/img/ico-local-400.webp', target: 'icons/ico-local-400.webp' },
+  { source: "assets/img/ico-ind-400.webp", target: "icons/ico-ind-400.webp" },
+  {
+    source: "assets/img/ico-barras-400.webp",
+    target: "icons/ico-barras-400.webp",
+  },
+  {
+    source: "assets/img/ico-clock-400.webp",
+    target: "icons/ico-clock-400.webp",
+  },
+  {
+    source: "assets/img/ico-shild-400.webp",
+    target: "icons/ico-shild-400.webp",
+  },
+  {
+    source: "assets/img/ico-integra-400.webp",
+    target: "icons/ico-integra-400.webp",
+  },
+  {
+    source: "assets/img/ico-server-400.webp",
+    target: "icons/ico-server-400.webp",
+  },
+  { source: "assets/img/ico-world.webp", target: "icons/ico-world.webp" },
+  { source: "assets/img/ico-champion.webp", target: "icons/ico-champion.webp" },
+  { source: "assets/img/ico-mail-400.webp", target: "icons/ico-mail-400.webp" },
+  {
+    source: "assets/img/ico-phone-400.webp",
+    target: "icons/ico-phone-400.webp",
+  },
+  {
+    source: "assets/img/ico-local-400.webp",
+    target: "icons/ico-local-400.webp",
+  },
 ]);
 
 /**
@@ -149,15 +191,18 @@ async function syncVisualAssetsAdditive(sourceDir, targetDir) {
  * @returns {Promise<void>}
  */
 async function syncCuratedAssets() {
-  for (const managedDir of ['brand', 'backgrounds', 'icons']) {
-    await rm(path.join(TARGET_ASSETS_ROOT, managedDir), { recursive: true, force: true });
+  for (const managedDir of ["brand", "backgrounds", "icons"]) {
+    await rm(path.join(TARGET_ASSETS_ROOT, managedDir), {
+      recursive: true,
+      force: true,
+    });
   }
 
   let totalBytes = 0;
 
   for (const item of CURATED_ASSET_MANIFEST) {
-    const sourcePath = path.join(DEV_ASSETS_ROOT, ...item.source.split('/'));
-    const targetPath = path.join(TARGET_ASSETS_ROOT, ...item.target.split('/'));
+    const sourcePath = path.join(DEV_ASSETS_ROOT, ...item.source.split("/"));
+    const targetPath = path.join(TARGET_ASSETS_ROOT, ...item.target.split("/"));
 
     const fileInfo = await stat(sourcePath);
     if (!fileInfo.isFile()) {
@@ -170,21 +215,27 @@ async function syncCuratedAssets() {
   }
 
   const visualSyncResult = await syncVisualAssetsAdditive(
-    path.join(DEV_ASSETS_ROOT, 'Visual'),
-    path.join(TARGET_ASSETS_ROOT, 'visual')
+    path.join(DEV_ASSETS_ROOT, "Visual"),
+    path.join(TARGET_ASSETS_ROOT, "visual"),
   );
   totalBytes += visualSyncResult.bytes;
 
   const { manifest } = await writeVisualGalleryManifest(PROJECT_ROOT);
-  const galleryPhotosCount = Object.values(manifest.items).reduce((acc, list) => acc + list.length, 0);
+  const galleryPhotosCount = Object.values(manifest.items).reduce(
+    (acc, list) => acc + list.length,
+    0,
+  );
 
   const totalKb = (totalBytes / 1024).toFixed(1);
   console.log(
-    `[sync-assets] ${CURATED_ASSET_MANIFEST.length} ativos fixos + ${visualSyncResult.copied} novos itens visuais sincronizados (${totalKb} KB totais). Galeria /visual/ indexou ${galleryPhotosCount} imagens.`
+    `[sync-assets] ${CURATED_ASSET_MANIFEST.length} ativos fixos + ${visualSyncResult.copied} novos itens visuais sincronizados (${totalKb} KB totais). Galeria /visual/ indexou ${galleryPhotosCount} imagens.`,
   );
 }
 
 syncCuratedAssets().catch((error) => {
-  console.error('[sync-assets] Falha ao sincronizar ativos:', error instanceof Error ? error.message : String(error));
+  console.error(
+    "[sync-assets] Falha ao sincronizar ativos:",
+    error instanceof Error ? error.message : String(error),
+  );
   process.exitCode = 1;
 });
