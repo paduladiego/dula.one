@@ -28,7 +28,7 @@ DulaOne/
 │   └── build.mjs                                         # Limpeza, poda seletiva de ativos (283 arquivos), pre-renderizacao (13 rotas), minificacao, SEO e .htaccess em 00_Dist/
 ├── src/                                                  # Codigo-fonte modular do ecossistema estatico Dula.One (/ e /projetos/)
 │   ├── assets/                                           # Ativos de producao sincronizados
-│   │   ├── backgrounds/                                  # Fundos espaciais (bg-hero-d.webp, bg-loop.webp) e fundos grafite engenharia (bg-engineering-minimal.jpg, bg-engineering-minimal-mobile.jpg)
+│   │   ├── backgrounds/                                  # Fundos espaciais (bg-hero-d.webp, bg-loop.webp) e fundos grafite engenharia (bg-engineering-minimal.webp, bg-engineering-minimal-mobile.webp)
 │   │   ├── brand/                                        # Logos vetoriais e card social Open Graph (logo-dula-one.svg, logo-dula-one-mono.svg, favicon-dula.svg, og-dula-one.jpg)
 │   │   ├── icons/                                        # 22 icones 3D neon/glass (.webp) de pilares, metodo, cases e canais
 │   │   └── visual/                                       # Acervo dinamico (.webp/.jpg/.png/.svg) e subpastas dos 11 projetos da vitrine /visual/
