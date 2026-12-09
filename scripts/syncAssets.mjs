@@ -191,15 +191,8 @@ async function syncVisualAssetsAdditive(sourceDir, targetDir) {
  * @returns {Promise<void>}
  */
 async function syncCuratedAssets() {
-  for (const managedDir of ["brand", "backgrounds", "icons"]) {
-    await rm(path.join(TARGET_ASSETS_ROOT, managedDir), {
-      recursive: true,
-      force: true,
-    });
-  }
-
-  let totalBytes = 0;
-
+  // Pre-valida todas as origens antes de remover ativos gerenciados em src/assets/
+  const validatedEntries = [];
   for (const item of CURATED_ASSET_MANIFEST) {
     const sourcePath = path.join(DEV_ASSETS_ROOT, ...item.source.split("/"));
     const targetPath = path.join(TARGET_ASSETS_ROOT, ...item.target.split("/"));
@@ -209,9 +202,22 @@ async function syncCuratedAssets() {
       throw new Error(`Ativo esperado nao e um arquivo valido: ${sourcePath}`);
     }
 
-    await mkdir(path.dirname(targetPath), { recursive: true });
-    await copyFile(sourcePath, targetPath);
-    totalBytes += fileInfo.size;
+    validatedEntries.push({ sourcePath, targetPath, size: fileInfo.size });
+  }
+
+  for (const managedDir of ["brand", "backgrounds", "icons"]) {
+    await rm(path.join(TARGET_ASSETS_ROOT, managedDir), {
+      recursive: true,
+      force: true,
+    });
+  }
+
+  let totalBytes = 0;
+
+  for (const entry of validatedEntries) {
+    await mkdir(path.dirname(entry.targetPath), { recursive: true });
+    await copyFile(entry.sourcePath, entry.targetPath);
+    totalBytes += entry.size;
   }
 
   const visualSyncResult = await syncVisualAssetsAdditive(
